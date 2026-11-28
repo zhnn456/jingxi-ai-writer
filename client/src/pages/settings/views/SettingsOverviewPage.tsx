@@ -1,0 +1,88 @@
+import { useMemo } from "react";
+import { useQuery } from "@tanstack/react-query";
+import { ArrowRight, BookOpenCheck, Bot, Database, MonitorCog, Route, ShieldCheck } from "lucide-react";
+import { Link } from "react-router-dom";
+import {
+  getAPIKeySettings,
+  getModelRoutes,
+  getRagSettings,
+  getStyleEngineRuntimeSettings,
+  getModelRouteConnectivity,
+} from "@/api/settings";
+import { getLicenseStatus } from "@/api/license";
+import { queryKeys } from "@/api/queryKeys";
+import { Button } from "@/components/ui/button";
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
+import SettingsReadinessCard, { buildSettingsReadinessItems } from "../components/SettingsReadinessCard";
+import { SettingsShell } from "../components/SettingsShell";
+import { APP_RUNTIME } from "@/lib/constants";
+
+const entries = [
+  { to: "/settings/models", title: "模型与厂商", description: "添加模型厂商、选择模型并管理连接。", icon: Bot },
+  { to: "/settings/model-routes", title: "模型路由管理", description: "为不同创作任务选择模型并检查连接状态。", icon: Route },
+  { to: "/settings/director", title: "自动导演", description: "安排问题处理、确认偏好与提醒方式。", icon: BookOpenCheck },
+  { to: "/settings/knowledge", title: "知识库与写法", description: "让资料和写法偏好参与后续创作。", icon: Database },
+  { to: "/settings/maintenance", title: "桌面与维护", description: "查看适用于当前设备的更新和数据维护。", icon: MonitorCog },
+  { to: "/settings/license", title: "授权与激活", description: "查看授权状态、输入激活码，或随时用升级码解锁更高级别。", icon: ShieldCheck },
+];
+
+export default function SettingsOverviewPage() {
+  const providersQuery = useQuery({ queryKey: queryKeys.settings.apiKeys, queryFn: getAPIKeySettings });
+  const routesQuery = useQuery({ queryKey: queryKeys.settings.modelRoutes, queryFn: getModelRoutes });
+  const connectivityQuery = useQuery({
+    queryKey: queryKeys.settings.modelRouteConnectivity,
+    queryFn: getModelRouteConnectivity,
+    enabled: routesQuery.isSuccess,
+    refetchOnWindowFocus: false,
+  });
+  const ragQuery = useQuery({ queryKey: queryKeys.settings.rag, queryFn: getRagSettings });
+  const styleQuery = useQuery({ queryKey: queryKeys.settings.styleEngineRuntime, queryFn: getStyleEngineRuntimeSettings });
+  const licenseQuery = useQuery({ queryKey: queryKeys.settings.license, queryFn: getLicenseStatus });
+  const license = licenseQuery.data?.data;
+  const items = useMemo(() => buildSettingsReadinessItems({
+    providers: providersQuery.data?.data ?? [],
+    modelRoutes: routesQuery.data?.data,
+    modelRouteConnectivity: connectivityQuery.data?.data,
+    ragSettings: ragQuery.data?.data,
+    styleSettings: styleQuery.data?.data,
+    isModelRoutesChecking: routesQuery.isLoading || connectivityQuery.isLoading,
+    routeReadFailed: routesQuery.isError || connectivityQuery.isError,
+    isStyleSettingsLoaded: styleQuery.isSuccess,
+  }), [connectivityQuery.data?.data, connectivityQuery.isLoading, connectivityQuery.isError, routesQuery.isError, routesQuery.isLoading, providersQuery.data?.data, ragQuery.data?.data, routesQuery.data?.data, styleQuery.data?.data, styleQuery.isSuccess]);
+  const configuredProvider = providersQuery.data?.data?.find((item) => item.isConfigured && item.isActive);
+  const routeCount = routesQuery.data?.data?.routes.filter((route) => route.provider && route.model).length ?? 0;
+  const rag = ragQuery.data?.data;
+
+  return (
+    <SettingsShell title="系统设置" description="查看创作环境状态，并进入需要调整的设置。">
+      <SettingsReadinessCard items={items} />
+      <div className="grid gap-4 md:grid-cols-2">
+        {entries.map(({ to, title, description, icon: Icon }) => {
+          const summary = title === "模型与厂商"
+            ? configuredProvider ? `${configuredProvider.name} · ${configuredProvider.currentModel || "未选择模型"}` : "尚未配置可用的文本模型"
+            : title === "模型路由管理"
+              ? `${routeCount} 条任务路由已设置`
+            : title === "知识库与写法"
+              ? rag?.enabled ? `资料检索已开启 · ${rag.embeddingModel || "未选择向量模型"}` : "可选增强，暂不影响开始创作"
+              : title === "桌面与维护"
+                ? APP_RUNTIME === "desktop" ? "可检查桌面更新和本机旧数据" : "网页端无需桌面维护"
+                : title === "授权与激活"
+                  ? !license?.activated ? "尚未激活，可邮箱领取 7 天试用" : license.bound ? `已激活 · ${license.edition === "premium" ? "专业版" : license.edition === "trial" ? "试用版" : "标准版"}` : "授权绑定在其他设备"
+                  : "设置确认偏好、问题处理和通知方式";
+          return (
+            <Card key={to} className="min-w-0">
+              <CardHeader>
+                <CardTitle className="flex items-center gap-2 text-base"><Icon className="h-4 w-4" />{title}</CardTitle>
+                <CardDescription>{description}</CardDescription>
+              </CardHeader>
+              <CardContent className="flex items-end justify-between gap-3">
+                <p className="text-sm text-muted-foreground">{summary}</p>
+                <Button asChild variant="outline" size="sm" className="shrink-0"><Link to={to}>打开<ArrowRight className="h-4 w-4" /></Link></Button>
+              </CardContent>
+            </Card>
+          );
+        })}
+      </div>
+    </SettingsShell>
+  );
+}

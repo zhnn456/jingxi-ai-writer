@@ -1,0 +1,428 @@
+---
+title: "自动导演 V1/V2"
+description: "选择导演版本与推进方式，让 AI 持续规划并写出后续章节"
+icon: "wand-magic-sparkles"
+keywords:
+  - "自动导演"
+  - "AI 自动写小说"
+  - "章节规划"
+  - "卷规划"
+  - "长篇创作"
+---
+
+自动导演负责把模糊的想法变成可执行的小说项目，并持续推进世界、角色、卷规划和章节生产。长篇创作需要先从 V1 与 V2 中选定导演版本，再在每次推进时选择运行方式。
+
+<Frame caption="创作工作室：用一句话开始整本书，AI 会整理成可选择的方向">
+  <img
+    src="/images/07-auto-director-179931.png"
+    alt="创作工作室开书页面"
+  />
+</Frame>
+
+<Info>
+  短篇创作有独立的完整成稿流程，不经过自动导演。
+</Info>
+
+## V1 与 V2 怎么选
+
+|  | 导演 V1 | 导演 V2 |
+| --- | --- | --- |
+| 使用入口 | 原导演与小说工作台，保留分阶段创作入口 | 本书导演台，集中阅读目录、正文和资料，并推进下一段创作 |
+| 适合情况 | 继续原有小说，或希望沿用原工作台操作 | 从新书开始，按授权范围连续规划和生成 |
+| 任务与恢复 | 使用自己的任务、检查点与恢复流程 | 使用自己的运行、阶段结果与保存进度 |
+| 默认选择 | 历史小说保留所属版本 | V2 可用时，新书默认优先选择 V2 |
+
+开书页可以选择可用的导演版本。已有小说需要先结束当前创作，再在本书设置切换；已保存正文与历史记录会保留。**切换版本只保存选择，不会自动开始生成，也不会恢复另一个版本的旧任务。**
+
+如需暂时关闭 V2，可显式设置 `DIRECTOR_NEXT_ENABLED=false`。
+
+<Frame caption="导演工作台单本视图：展示故事目录、章节规划、正文编辑与右侧创作状态面板">
+  <img
+    src="/images/42-lab-director-novel-19eb70.png"
+    alt="导演工作台单本页面"
+  />
+</Frame>
+
+## V2 运行模式：全自动与按阶段确认
+
+下面的流程图展示了 V2 本书导演台的核心运行链路：开书后先选择推进方式与授权范围，随后进入连续生成循环；只有在范围完成、遇到暂停原因或用户主动干预时才会停下。
+
+```mermaid
+flowchart TD
+    A[开书并选择<br/>导演版本] --> B{选择推进方式<br/>与授权范围}
+    B -->|全自动推进| C[连续生成规划<br/>正文与保存]
+    B -->|按阶段确认| D[保存阶段结果<br/>等待核对]
+    D --> E[用户确认后<br/>继续执行]
+    C --> F{是否遇到<br/>暂停原因}
+    E --> F
+    F -->|是| G[暂停并记录<br/>检查点]
+    F -->|否| H{当前范围<br/>是否完成}
+    H -->|否| C
+    H -->|是| I[停下等待<br/>下一段授权]
+    G --> J[用户排除原因后<br/>从检查点恢复]
+    J --> C
+```
+
+| 创作方式 | AI 怎样推进 | 你需要做什么 |
+| --- | --- | --- |
+| **全自动推进** | 在本次授权范围内补齐所需规划，写正文、检查和保存，普通阶段结果自动继续 | 先选择方向和范围；遇到明确暂停事项时处理，再从本书导演台继续 |
+| **按阶段确认（半自动）** | 在需要确认的阶段保存结果，等待你核对后继续；正文在批次收尾确认 | 打开本阶段结果，核对后点击确认；无需逐章手动触发整条链 |
+
+书名旁与导演台顶部会显示当前方式，后续正文批次沿用所选模式。
+
+## 开书：故事星图与方向对照
+
+只有模糊的开书感觉时，可以在开书的起始想法阶段打开**故事星图**。AI 会根据已选的题材基底和推进方式，生成七类具体素材：主角开局、题材舞台、金手指 / 核心优势、首章爆点、前期目标、核心阻力和关键关系。
+
+- 每颗星是一条灵感，点开即可阅读完整设定。查看不等于收下，浏览其他星点不会改变已收下的灵感。
+- 每类最多收下一颗。没有收下时，可以直接从正在查看的这颗星开书；收下多颗后，AI 会把它们组合成一段开书想法。
+- 选中的灵感无法自然共存时，AI 会指出具体矛盾并给出取舍建议，你的选择会保留，方便调整后再组合。
+- 「换一组」会重新生成素材，已选的题材和推进方式保持不变。
+
+组合得到的想法会写回想法输入，随后进入**方向候选**。每轮给出两条不同的故事路线：
+
+- 书名下先看人物面临的核心冲突，再并排比较「开篇看什么」和「后面追什么」。
+- 右侧开书助手可以讨论当前方案。勾选想采纳的修改项一起保存，其余内容可在后续讨论中再提。
+- 两套都不合适时，点「都不合适，换一批」填写要求，再点「生成新一轮」。前几轮方案会保留，方便对照。
+- 在方案末尾点「选用这套」确认方向。V2 还提供「选用并逐阶段确认」和「选用并自动准备」两个入口，本书首次运行以此时的选择为准。
+
+<Tip>
+  开书方向和书名的生成规则可以在 [提示词管理](/features/prompt-management) 的「创作流程」中查阅和自定义。
+</Tip>
+
+## 按阶段确认：分阶段审稿
+
+V2 选择「按阶段确认」后，每个确认阶段都可以与 AI 讨论，对照原稿选择要采纳的修改，再确认继续。
+
+| 确认阶段 | 可以做什么 |
+| --- | --- |
+| 角色阵容 | 选择一位角色讨论，可调整性格、故事作用和行动目标；切换角色时保留编辑，最后一次确认整套阵容 |
+| 卷纲 | 切换分卷，逐项采纳本卷故事、读者期待、高潮和下卷引线的建议，也可以只提问 |
+| 章节任务与场景 | 逐章讨论任务和场景，可一起提交多章修改；「确认本批章节并继续写正文」会同时批准这批写作要求 |
+| 本批正文 | 按段落讨论和采纳替换，未修改的段落保留原有缩进、空行和换行；可「只确认本批」或「确认并继续写」下一批 |
+
+- 采纳只更新当前编辑稿，你仍可继续手改。过期的建议不会覆盖你刚写下的内容。
+- 确认后的角色与卷纲修改会带入下一步规划，逐阶段续写沿用已确认的章节任务和场景。
+- 新正文触发待核对人物时，可以在本批正文确认弹窗中直接处理。
+- 写作中途需要调整角色时，可以从下一个未完成章节修改角色状态、行动目标和成长弧。保存前会预览受影响的章节计划，已完成正文不会改动。
+
+## 全书完稿检查
+
+V2 长篇写完全书目标后，来源页和章节书架会指向本书的**完稿检查**。
+
+<Steps>
+  <Step title="启动检查">
+    逐章检查正文以及与前后章的衔接。每个问题都会标出所在段落和原句。
+  </Step>
+  <Step title="带着原句讨论">
+    针对某个问题与 AI 讨论，可以保留原稿，也可以逐项采纳段落替换。
+  </Step>
+  <Step title="确认并导出">
+    全书检查齐备后确认交付稿，导出全书 TXT。导出保留原文的缩进、空行和换行。
+  </Step>
+</Steps>
+
+检查和讨论都由你发起，不占用导演运行。确认后正文再有变化需要重新确认；已确认的版本可以重新下载。
+
+## 导演台阅读
+
+- 左侧目录按卷、节奏段和章节组织，下方按用途分为故事与世界、伏笔与背包、角色资料。
+- 卷纲梗概中会加粗本卷的关键冲突与转折，方便快速浏览各卷主线。
+- 右栏集中显示进度和下一步；宽屏时可以展开伏笔、背包与故事资料。
+- 多栏之间的分隔线可以拖动，栏宽会被记住。
+- **角色关系图**按人物定位分排：主角在前，其后依次是同盟与导师、对手与压力源和其余角色。拖动卡片时连线跟随，刷新后记住摆放位置，也可以随时恢复自动排列。关系图展示全书最新状态，可能包含后续剧情。
+- **角色时间线**区分计划出场与实际出场，连续章节会连成一段。
+
+## 全自动为什么也可能停下
+
+全自动会继续执行你授权的范围，**范围完成后需要你选择下一段**。例如提交第 1 至 3 章，完成后不会擅自写第 4 章。
+
+遇到以下情况系统也会暂停：
+
+- 模型不可用或配额耗尽
+- 需要重新规划
+- 触发单章用量保护
+- 数据完整性问题
+
+普通局部质量问题默认记录为章节提醒并继续；若选择「质量优先」策略，则可能在正文保存后等待人工处理。
+
+暂停、失败或等待确认的作品会显示在首页：当前作品在「推荐下一步」里，其他作品在「创作提醒」里。点「打开导演台」（V2）或「打开作品」，即可回到这本书查看原因并继续。
+
+## 导演推进流程
+
+下面的流程步进器展示了从「确认方案」到「章节执行」的真实阶段顺序。在自动导演中，用户最关键的创作选择是确认方向；确认之后，系统会把后续步骤写入任务队列，持续推进。
+
+<DirectorFlowWidget />
+
+### 流程说明
+
+| 阶段 | 说明 | 是否需要确认 |
+| --- | --- | --- |
+| 灵感对齐 | 系统理解输入、题材偏好、目标章节数 | 否 |
+| 立项定位 | 形成书级定位、卖点和目标读者 | 否 |
+| 方向候选批次 | 生成可选开书方向 | 是 |
+| 书名候选组 | 为选中方向生成标题 | 是 |
+| 创建小说 | 将确认方向变成真实项目 | 否 |
+| 故事宏观 | 生成整本书长期冲突与推进循环 | 随策略 |
+| 书契约 | 写入目标读者、卖点、承诺与硬约束 | 随策略 |
+| 世界搭建 | 生成本书世界骨架、规则与势力 | 随策略 |
+| 角色生成 | 生成角色候选与阵容草案 | 是（质量不过时停下） |
+| 应用角色阵容 | 把通过的角色写入正式资产 | 随策略 |
+| 卷战略 | 生成分卷策略、目标与推进路线 | 是 |
+| 卷骨架 | 生成卷列表与每卷任务 | 随策略 |
+| 节奏板 | 将卷规划拆成可执行的节奏节点 | 随策略 |
+| 章节清单 | 生成章节标题、顺序与基础目标 | 随策略 |
+| 章节同步 | 将任务数据同步到章节记录 | 随策略 |
+| 章节细化 | 生成章节任务单与执行资源 | 随策略 |
+| 章节批次就绪 | 可以开始写这一批章节 | 是 |
+| 章节执行 | 生成正文、审核、修复与状态回灌 | 随策略 |
+
+<Tip>
+  用户侧常把流程简化为「方向、世界、角色、拆章、执行」，但真实后台至少覆盖 17 个阶段。阶段之间可以暂停、恢复和重试。
+</Tip>
+
+<Frame caption="自动导演设置：配置单章 AI 用量上限、暂停提醒与问题处理规则">
+  <img
+    src="/images/24-director-settings-1b3811.png"
+    alt="自动导演设置页面"
+  />
+</Frame>
+
+## 运行模式与适用范围
+
+| 模式 | 自动跑到哪里 | 适合谁 |
+| --- | --- | --- |
+| 先准备到可开写（推荐新手） | 确认方案后自动完成规划、角色、卷和章节任务，停在可开写状态 | 第一次开书、想先看规划是否靠谱 |
+| 全书自动成书 | 确认方案后持续推进规划、写作、审核和修复 | 希望从方案直接跑到小说产出 |
+| 按范围执行 | 只自动执行前 N 章或第 1 卷等指定范围 | 想先验证一段，再扩大范围 |
+| 质量修复开关（叠加） | 章节正文完成后进入去 AI 检测、审核和可修复问题处理 | 想要更完整的自动闭环 |
+
+### 中断后会怎样
+
+「全书自动成书」遇到模型不可用、配额耗尽、连续修复失败、要求重新规划或结构性数据问题时，会**主动停下**等用户处理，而不是无限重试。
+
+下面这张图展示了暂停到恢复的完整处理流程。
+
+```mermaid
+flowchart TD
+    R[正在运行] -->|模型不可用、配额耗尽<br/>需重新规划、修复连续失败<br/>结构性数据问题| P[暂停]
+    R -->|授权范围已完成| S([停下])
+    P -->|查看导演跟进与运行记录| U{用户排查}
+    U -->|外部原因| M[补充额度或切换模型]
+    U -->|等待确认类暂停| K[核对并继续]
+    U -->|局部问题| Q[接受质量债务]
+    M --> C[从检查点恢复]
+    K --> C
+    Q --> C
+    C --> R
+```
+
+处理步骤：
+
+1. 打开导演跟进，看暂停原因
+2. 打开任务中心，确认最新失败任务和错误信息
+3. 排除外部原因（补充配额、切换模型、修复网络）
+4. 在导演跟进点「继续自动导演」，从原检查点恢复
+
+不要直接退出导演模式或删除项目。
+
+## 恢复与重新规划
+
+遇到暂停时按顺序判断：
+
+1. 是否只是等待选择候选、角色或卷规划
+2. 是否有可重试的后台任务
+3. 是否已有可用章节内容
+4. 是否需要局部修复或接受质量债务
+5. 是否明确要求重新规划
+
+只有明确重新规划、不可恢复生成失败、数据完整性风险或系统安全问题，才应停止全局链路。局部质量债务不等于全局失败。
+
+<Tip>
+  暂停原因、继续入口和接管动作的完整说明见 [导演跟进](/features/director-follow-up)；按阶段对照症状和恢复入口见 [按阶段恢复](/guides/recovery-by-phase)。
+</Tip>
+
+## 常见问题
+
+<AccordionGroup>
+  <Accordion title="V1 和 V2 能用同一本小说吗">
+    不能同时运行两个版本的导演。切换前需要先结束当前创作；已保存正文与历史记录会保留。
+  </Accordion>
+
+  <Accordion title="按阶段确认会不会很麻烦">
+    不会。系统只会在关键节点停下，例如方向候选、角色确认、卷战略和章节批次就绪。不需要逐章手动确认。
+  </Accordion>
+
+  <Accordion title="为什么有时候卡住不动了">
+    先看导演跟进的暂停原因，再看任务中心的后台状态。很多情况下只是 waiting approval，而不是失败。
+  </Accordion>
+
+  <Accordion title="中途能改模型吗">
+    可以。在系统设置修正或切换模型后，回到导演跟进继续。已保存正文不会重新生成。
+  </Accordion>
+
+  <Accordion title="运行模式可以随时改吗">
+    可以在导演跟进的「继续自动导演」或接管动作里调整；切换不会丢失已完成的阶段产物。
+  </Accordion>
+</AccordionGroup>
+
+<CardGroup cols={2}>
+  <Card title="小说与开书" icon="book-open" href="/features/novels">
+    创建项目并选择初始方向
+  </Card>
+
+  <Card title="导演跟进" icon="compass" href="/features/director-follow-up">
+    查看暂停原因、继续或接管自动导演
+  </Card>
+
+  <Card title="第一本小说实战" icon="route" href="/guides/first-novel-walkthrough">
+    跟着完整案例从灵感走到成卷
+  </Card>
+
+  <Card title="创作生产链原理" icon="diagram-project" href="/guides/production-pipeline">
+    了解自动导演每一层在做什么
+  </Card>
+</CardGroup>
+
+export const DirectorFlowWidget = () => {
+  const [active, setActive] = useState(0);
+  const [mode, setMode] = useState("auto");
+  const [playing, setPlaying] = useState(false);
+
+  const steps = [
+    { label: "方向候选", detail: "从灵感生成可选书级方向和标题组。", confirm: true },
+    { label: "立项创建", detail: "将确认的方向变成小说项目，写入候选方向、标题和运行参数。", confirm: false },
+    { label: "故事宏观", detail: "生成整本书长期冲突、推进循环和主线结构。", confirm: false },
+    { label: "世界搭建", detail: "生成本书世界骨架、规则、势力和地点。", confirm: false },
+    { label: "角色生成", detail: "生成角色候选和阵容草案。", confirm: true },
+    { label: "卷战略", detail: "生成分卷策略、推进路线和卷目标。", confirm: true },
+    { label: "节奏板", detail: "把卷规划拆成可执行章节任务。", confirm: false },
+    { label: "章节细化", detail: "生成章节任务单、场景卡和目标。", confirm: false },
+    { label: "章节批次就绪", detail: "可以开始写这一批章节。", confirm: true },
+    { label: "正文生成", detail: "按章节任务生成正文草稿。", confirm: false },
+    { label: "质量审核", detail: "检查正文是否满足任务与写法要求。", confirm: false },
+    { label: "修复与回灌", detail: "局部修文、保存正文并同步角色与伏笔状态。", confirm: false },
+  ];
+
+  useEffect(() => {
+    if (!playing) return;
+    const timer = setInterval(() => {
+      setActive((a) => {
+        if (a >= steps.length - 1) {
+          setPlaying(false);
+          return a;
+        }
+        return a + 1;
+      });
+    }, 1000);
+    return () => clearInterval(timer);
+  }, [playing]);
+
+  const navButton = {
+    padding: "6px 14px",
+    borderRadius: 8,
+    border: "1px solid rgba(127,127,127,.35)",
+    background: "transparent",
+    color: "inherit",
+    font: "inherit",
+    cursor: "pointer",
+  };
+
+  return (
+    <div className="not-prose" style={{ border: "1px solid rgba(127,127,127,.25)", borderRadius: 12, padding: 20, fontFamily: "inherit" }}>
+      <style>{`
+        .df-step { transition: all 0.4s ease; }
+        .df-wait { animation: pulse 1.6s infinite; }
+        @keyframes pulse { 0%,100% { opacity: 1; } 50% { opacity: 0.5; } }
+      `}</style>
+
+      <div style={{ display: "flex", alignItems: "center", gap: 10, marginBottom: 14, flexWrap: "wrap" }}>
+        <strong style={{ fontSize: 14 }}>运行模式：</strong>
+        <label style={{ display: "flex", alignItems: "center", gap: 6, fontSize: 14, cursor: "pointer" }}>
+          <input type="radio" checked={mode === "auto"} onChange={() => setMode("auto")} />
+          全自动推进
+        </label>
+        <label style={{ display: "flex", alignItems: "center", gap: 6, fontSize: 14, cursor: "pointer" }}>
+          <input type="radio" checked={mode === "confirm"} onChange={() => setMode("confirm")} />
+          按阶段确认
+        </label>
+      </div>
+
+      <div style={{ display: "flex", gap: 8, marginBottom: 14 }}>
+        <button type="button" style={navButton} onClick={() => { setActive(0); setPlaying(false); }}>
+          重置
+        </button>
+        <button type="button" style={navButton} onClick={() => setPlaying((p) => !p)}>
+          {playing ? "暂停播放" : "自动播放"}
+        </button>
+        <span style={{ fontSize: 12, opacity: 0.7, alignSelf: "center" }}>
+          {active + 1} / {steps.length}
+        </span>
+      </div>
+
+      <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(130px, 1fr))", gap: 8 }}>
+        {steps.map((step, i) => {
+          const isActive = i === active;
+          const isPast = i < active;
+          const isFuture = i > active;
+          const showWait = mode === "confirm" && step.confirm && isActive;
+          return (
+            <button
+              key={i}
+              type="button"
+              onClick={() => { setActive(i); setPlaying(false); }}
+              className="df-step"
+              style={{
+                textAlign: "left",
+                padding: 12,
+                borderRadius: 10,
+                font: "inherit",
+                color: "inherit",
+                cursor: "pointer",
+                border: isActive ? "2px solid #16A34A" : "1px solid rgba(127,127,127,.3)",
+                background: isActive ? "rgba(22,163,74,.12)" : isPast ? "rgba(22,163,74,.06)" : "transparent",
+                opacity: isFuture ? 0.55 : 1,
+              }}
+            >
+              <div style={{ display: "flex", alignItems: "center", gap: 6, marginBottom: 4 }}>
+                <span style={{ fontSize: 12, opacity: 0.7 }}>步骤 {i + 1}</span>
+                {showWait && <span className="df-wait" style={{ fontSize: 11, color: "#16A34A", fontWeight: 600 }}>等待确认</span>}
+              </div>
+              <div style={{ fontWeight: 600, fontSize: 14 }}>{step.label}</div>
+            </button>
+          );
+        })}
+      </div>
+
+      <div
+        className="df-step"
+        style={{
+          marginTop: 16,
+          padding: 14,
+          borderRadius: 10,
+          background: "rgba(127,127,127,.08)",
+          border: "1px solid rgba(127,127,127,.2)",
+        }}
+      >
+        <div style={{ fontWeight: 700, marginBottom: 8, color: "#16A34A" }}>{steps[active].label}</div>
+        <div style={{ lineHeight: 1.7, fontSize: 14 }}>
+          {steps[active].detail}
+          {mode === "confirm" && steps[active].confirm && (
+            <span style={{ display: "block", marginTop: 6, color: "#16A34A", fontWeight: 600 }}>
+              按阶段确认模式下，本阶段完成后会暂停，等待你核对后继续。
+            </span>
+          )}
+        </div>
+      </div>
+
+      <div style={{ display: "flex", gap: 8, marginTop: 14 }}>
+        <button type="button" style={navButton} disabled={active === 0} onClick={() => { setActive(active - 1); setPlaying(false); }}>
+          上一步
+        </button>
+        <button type="button" style={navButton} disabled={active === steps.length - 1} onClick={() => { setActive(active + 1); setPlaying(false); }}>
+          下一步
+        </button>
+      </div>
+    </div>
+  );
+};
