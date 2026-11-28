@@ -57,7 +57,7 @@ export default function NovelProductionExperienceHandoff({
             <BookOpen className="h-4 w-4" />
             开写前准备完成
           </div>
-          <h1 className="mt-4 max-w-3xl text-2xl font-semibold tracking-tight sm:text-3xl">
+          <h1 className="mt-3 max-w-3xl text-2xl font-semibold leading-tight tracking-tight">
             选择《{novelTitle?.trim() || "这本小说"}》的创作界面
           </h1>
           <p className="mt-3 max-w-3xl text-sm leading-6 text-background/70">

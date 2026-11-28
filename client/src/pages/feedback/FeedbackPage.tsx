@@ -63,9 +63,9 @@ export default function FeedbackPage() {
 
   return (
     <div className="mx-auto w-full max-w-4xl px-4 py-6 sm:px-6 lg:px-8">
-      <header className="mb-6 space-y-1">
-        <h1 className="text-2xl font-semibold tracking-tight">客服反馈</h1>
-        <p className="text-sm text-muted-foreground">建议、反馈、意见都可以告诉我们；也可扫码联系开发者。</p>
+      <header className="mb-5 border-b border-border/60 pb-4">
+        <h1 className="truncate text-2xl font-semibold leading-tight tracking-tight">客服反馈</h1>
+        <p className="mt-1 text-sm leading-6 text-muted-foreground">建议、反馈、意见都可以告诉我们；也可扫码联系开发者。</p>
       </header>
 
       <div className="grid gap-6 md:grid-cols-2">

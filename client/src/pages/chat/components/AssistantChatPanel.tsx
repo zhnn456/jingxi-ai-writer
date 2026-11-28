@@ -384,7 +384,7 @@ export default function AssistantChatPanel({
         <ThreadPrimitive.Viewport className="max-h-[52vh] space-y-4 overflow-auto rounded-2xl bg-gradient-to-b from-slate-50 to-slate-100/70 p-4 ring-1 ring-slate-200">
           <ThreadPrimitive.Empty>
             <div className="mx-auto mt-8 max-w-[680px] px-2 text-center">
-              <h3 className="text-4xl font-semibold tracking-tight text-slate-900">你好！</h3>
+              <h3 className="text-2xl font-semibold leading-tight tracking-tight text-slate-900">你好！</h3>
               <p className="mt-2 text-2xl text-slate-500">今天想一起完善哪段剧情？</p>
               <div className="mt-8 grid gap-3 md:grid-cols-2">
                 <ThreadPrimitive.Suggestion

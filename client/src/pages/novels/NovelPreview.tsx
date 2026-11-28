@@ -216,7 +216,7 @@ export default function NovelPreview() {
         <div className="mx-auto max-w-3xl">
           <div className="mb-12 text-center">
           <div className="text-xs tracking-[0.22em] text-muted-foreground">{novel?.status === "published" ? "PUBLISHED" : "DRAFT"}</div>
-          <h1 className="mt-4 text-3xl font-semibold tracking-normal text-foreground sm:text-4xl">{novel?.title ?? "小说预览"}</h1>
+          <h1 className="mt-3 text-2xl font-semibold leading-tight tracking-tight text-foreground">{novel?.title ?? "小说预览"}</h1>
           <p className="mt-3 text-sm text-muted-foreground">{formatCount(totalWordCount)} 字 · {generatedChapters.length}/{chapters.length} 章已生成</p>
           </div>
 

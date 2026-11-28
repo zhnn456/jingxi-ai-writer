@@ -1,13 +1,14 @@
 import { Link } from "react-router-dom";
 import { useState } from "react";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
-import { BookOpen, Castle, ChevronDown, Compass, GitBranch, LibraryBig, MapPin, Pencil, Sparkles, Trash2 } from "lucide-react";
+import { BookOpen, Castle, ChevronDown, Compass, GitBranch, MapPin, Pencil, Sparkles, Trash2 } from "lucide-react";
 import type { WorldStructuredData } from "@ai-novel/shared";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { deleteWorld, getWorldList } from "@/api/world";
 import { queryKeys } from "@/api/queryKeys";
 import { featureFlags } from "@/config/featureFlags";
+import { PageHeader } from "@/components/layout/PageHeader";
 import { toast } from "@/components/ui/toast";
 import LockedRoomLibraryView from "./LockedRoomLibraryView";
 
@@ -245,26 +246,18 @@ export default function WorldList() {
 
   return (
     <div className="space-y-6">
-      <div className="flex flex-col gap-4 lg:flex-row lg:items-start lg:justify-between">
-        <div className="flex min-w-0 items-start gap-3">
-          <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-2xl bg-primary/[0.07] text-primary">
-            <LibraryBig className="h-5 w-5" aria-hidden="true" />
-          </div>
-          <div>
-            <h1 className="text-xl font-semibold tracking-tight">世界样本库</h1>
-            <p className="mt-1 max-w-3xl text-sm leading-6 text-muted-foreground">
-              浏览可复用的世界设定，从中寻找适合新故事的规则、势力、舞台和冲突线索。
-            </p>
-          </div>
-        </div>
-        <div className="flex flex-wrap justify-end gap-2">
-          {featureFlags.worldWizardEnabled && activeTab === "samples" ? (
-            <Button asChild className="rounded-full">
+      <PageHeader
+        breadcrumb="创作资产 / 世界设定"
+        title="世界样本库"
+        description="浏览可复用的世界设定，从中寻找适合新故事的规则、势力、舞台和冲突线索。"
+        actions={
+          featureFlags.worldWizardEnabled && activeTab === "samples" ? (
+            <Button asChild>
               <Link to="/worlds/generator">生成世界样本</Link>
             </Button>
-          ) : null}
-        </div>
-      </div>
+          ) : null
+        }
+      />
 
       <div className="flex flex-wrap gap-2">
         <Button

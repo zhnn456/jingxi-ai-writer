@@ -26,17 +26,17 @@ export default function TitleStudioPage() {
   return (
     <Tabs value={tab} onValueChange={setTab} className="mx-auto w-full max-w-6xl space-y-7 px-4 py-8 sm:px-6 lg:px-8">
       <header>
-        <div className="flex flex-col gap-5 md:flex-row md:items-end md:justify-between">
-          <div className="space-y-2">
-            <h1 className="text-3xl font-semibold tracking-normal text-foreground">标题工坊</h1>
-            <p className="max-w-2xl text-sm leading-6 text-muted-foreground">
+        <div className="flex flex-col gap-4 md:flex-row md:items-start md:justify-between">
+          <div className="min-w-0">
+            <h1 className="truncate text-2xl font-semibold leading-tight tracking-tight text-foreground">标题工坊</h1>
+            <p className="mt-1 max-w-3xl text-sm leading-6 text-muted-foreground">
               用项目资料、作品简报或参考标题生成候选；看中的标题可以复制，也可以沉淀到标题库里反复使用。
             </p>
           </div>
 
-          <TabsList className="grid h-11 w-full grid-cols-2 rounded-full bg-muted/30 p-1 md:w-[300px]">
-            <TabsTrigger value="factory" className="rounded-full">生成候选</TabsTrigger>
-            <TabsTrigger value="library" className="rounded-full">标题库</TabsTrigger>
+          <TabsList className="grid h-10 w-full grid-cols-2 rounded-lg bg-muted/40 p-1 md:w-[280px]">
+            <TabsTrigger value="factory">生成候选</TabsTrigger>
+            <TabsTrigger value="library">标题库</TabsTrigger>
           </TabsList>
         </div>
       </header>

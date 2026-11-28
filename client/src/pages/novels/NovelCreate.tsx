@@ -163,7 +163,7 @@ export default function NovelCreate() {
     <div className="mx-auto max-w-5xl space-y-7 px-3 py-4 sm:px-4 lg:px-0">
       <section className="flex flex-col gap-5 sm:flex-row sm:items-start sm:justify-between">
         <div className="max-w-3xl">
-          <h1 className="text-3xl font-semibold tracking-normal text-foreground">创建小说项目</h1>
+          <h1 className="text-2xl font-semibold leading-tight tracking-tight text-foreground">创建小说项目</h1>
           <p className="mt-3 text-sm leading-6 text-muted-foreground">
             推荐先让 AI 自动导演从一句灵感整理方向、世界、角色和章节准备。需要完全手动填写时，也可以继续使用下方表单。
           </p>

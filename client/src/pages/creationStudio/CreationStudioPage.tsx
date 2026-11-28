@@ -187,7 +187,7 @@ export default function CreationStudioPage() {
         <div className="text-[11px] font-medium uppercase tracking-[0.24em] text-muted-foreground">
           {shortStoryEntry ? "短篇创作 · 3,000—30,000 字" : "AI 创作工作室"}
         </div>
-        <h1 className="mt-4 max-w-3xl text-4xl font-semibold leading-[1.08] tracking-[-0.045em] text-foreground sm:text-5xl lg:text-[3.5rem]">
+        <h1 className="mt-3 max-w-3xl text-2xl font-semibold leading-tight tracking-tight text-foreground">
           {shortStoryEntry ? "从一个念头，抵达完整短篇" : "从一个念头，抵达完整作品"}
         </h1>
         <p className="mt-5 max-w-2xl text-sm leading-7 text-muted-foreground sm:text-base">

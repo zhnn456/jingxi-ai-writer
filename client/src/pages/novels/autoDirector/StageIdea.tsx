@@ -203,7 +203,7 @@ export default function StageIdea({
         transition={{ duration: reducedMotion ? 0 : 0.2 }}
         className="w-full text-center"
       >
-        <h1 className="text-3xl font-semibold tracking-normal text-foreground sm:text-[32px]">
+        <h1 className="text-2xl font-semibold leading-tight tracking-tight text-foreground">
           用一句话，开始你的整本书
         </h1>
         <p className="mt-3 text-sm leading-6 text-muted-foreground sm:text-base">

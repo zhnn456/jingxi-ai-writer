@@ -7,6 +7,7 @@ import type {
 } from "@ai-novel/shared/types/styleEngine";
 import { useNavigate, useSearchParams } from "react-router-dom";
 import OpenInCreativeHubButton from "@/components/creativeHub/OpenInCreativeHubButton";
+import { PageHeader } from "@/components/layout/PageHeader";
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import { getNovelDetail, getNovelList } from "@/api/novel";
 import { queryKeys } from "@/api/queryKeys";
@@ -495,13 +496,12 @@ export default function WritingFormulaPage() {
 
   return (
     <div className="writing-formula-theme flex h-full min-h-0 flex-col gap-4">
-      <div className="flex flex-wrap items-start justify-between gap-3">
-        <div className="space-y-2">
-          <h1 className="text-2xl font-semibold tracking-tight text-foreground">写法引擎</h1>
-          <p className="text-sm leading-6 text-muted-foreground">保存喜欢的叙事风格，让后续正文保持一致的语言、节奏与人物表达。</p>
-        </div>
-        <OpenInCreativeHubButton bindings={{ styleProfileId: selectedProfileId || null }} label="带去创作中枢" variant="ghost" />
-      </div>
+      <PageHeader
+        breadcrumb="创作资产 / 写法"
+        title="写法引擎"
+        description="保存喜欢的叙事风格，让后续正文保持一致的语言、节奏与人物表达。"
+        actions={<OpenInCreativeHubButton bindings={{ styleProfileId: selectedProfileId || null }} label="带去创作中枢" variant="ghost" />}
+      />
 
       {message ? <div role="status" className="rounded-lg bg-muted/30 px-4 py-3 text-sm">{message}</div> : null}
 

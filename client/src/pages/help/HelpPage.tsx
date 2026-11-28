@@ -99,7 +99,7 @@ export default function HelpPage() {
                 {journey.graduated ? "首章已完成" : `第 ${Math.min(journey.completedCount + 1, journey.totalCount)} 步 / 共 ${journey.totalCount} 步`}
               </Badge>
             </div>
-            <h1 className="mt-5 max-w-3xl text-3xl font-semibold leading-tight tracking-normal sm:text-4xl">{journey.headline}</h1>
+            <h1 className="mt-4 max-w-3xl text-2xl font-semibold leading-tight tracking-tight">{journey.headline}</h1>
             <p className="mt-4 max-w-3xl text-sm leading-7 text-slate-300">{journey.description}</p>
             <div className="mt-6 border-l border-sky-300/70 pl-4">
               <div className="text-xs font-medium uppercase tracking-[0.12em] text-sky-200">为什么推荐这一步</div>

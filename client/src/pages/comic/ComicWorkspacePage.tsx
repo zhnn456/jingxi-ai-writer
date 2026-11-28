@@ -8,7 +8,6 @@ import {
   Layers3,
   Plus,
   Sparkles,
-  SquareStack,
 } from "lucide-react";
 import {
   createComicProject,
@@ -21,6 +20,7 @@ import {
 import { ComicImageGenerationNotice } from "@/pages/comic/ComicImageGenerationNotice";
 import { getNovelList } from "@/api/novel/core";
 import { Badge } from "@/components/ui/badge";
+import { PageHeader } from "@/components/layout/PageHeader";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
@@ -526,21 +526,17 @@ export default function ComicWorkspacePage() {
 
   return (
     <div className="mx-auto max-w-4xl space-y-6 px-4 py-6">
-      <div className="flex items-center justify-between">
-        <div>
-          <h1 className="flex items-center gap-2 text-2xl font-semibold">
-            <SquareStack className="h-6 w-6 text-primary" />
-            漫画改编工作台
-          </h1>
-          <p className="mt-1 text-sm text-muted-foreground">
-            将小说或原创故事一键生成条漫分格脚本与图像
-          </p>
-        </div>
-        <Button type="button" onClick={() => setShowWizard((v) => !v)}>
-          <Plus className="h-4 w-4" />
-          新建项目
-        </Button>
-      </div>
+      <PageHeader
+        breadcrumb="创作资产 / 漫画"
+        title="漫画改编工作台"
+        description="将小说或原创故事一键生成条漫分格脚本与图像"
+        actions={
+          <Button type="button" onClick={() => setShowWizard((v) => !v)}>
+            <Plus className="h-4 w-4" />
+            新建项目
+          </Button>
+        }
+      />
 
       <ComicImageGenerationNotice />
 

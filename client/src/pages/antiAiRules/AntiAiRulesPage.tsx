@@ -1,7 +1,7 @@
 import { FormEvent, useEffect, useMemo, useState } from "react";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import type { AntiAiRule } from "@ai-novel/shared/types/styleEngine";
-import { FlaskConical, Plus, ShieldCheck } from "lucide-react";
+import { FlaskConical, Plus } from "lucide-react";
 import {
   createAntiAiRule,
   detectStyleIssues,
@@ -268,11 +268,9 @@ export default function AntiAiRulesPage() {
     <div className="space-y-6">
       <header className="space-y-5 px-1">
         <div className="flex flex-wrap items-start justify-between gap-4">
-          <div className="space-y-2">
-            <h1 className="flex items-center gap-2.5 text-2xl font-semibold tracking-tight">
-              <ShieldCheck aria-hidden="true" className="h-6 w-6 text-primary" />反 AI 规则
-            </h1>
-            <p className="max-w-2xl text-sm leading-6 text-muted-foreground">
+          <div className="min-w-0">
+            <h1 className="truncate text-2xl font-semibold leading-tight tracking-tight">反 AI 规则</h1>
+            <p className="mt-1 max-w-3xl text-sm leading-6 text-muted-foreground">
               减少模板感，保留人物口吻。选择生成规则，再用一段正文试试效果。
             </p>
           </div>

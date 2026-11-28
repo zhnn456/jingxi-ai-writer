@@ -281,8 +281,11 @@ export default function MarketRadarPage() {
 
   return (
     <div className="w-full min-w-0 space-y-6 py-6">
-      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-border/35 pb-4">
-        <h1 className="text-lg font-semibold tracking-tight">热门题材雷达</h1>
+      <div className="flex flex-wrap items-start justify-between gap-3 border-b border-border/60 pb-4">
+        <div className="min-w-0">
+          <h1 className="truncate text-2xl font-semibold leading-tight tracking-tight">热门题材雷达</h1>
+          <p className="mt-1 text-sm text-muted-foreground">扫榜看当下什么题材在涨，再决定开书方向。</p>
+        </div>
         <div className="flex flex-wrap items-center justify-end gap-2">
           {Object.entries(PLATFORM_LABELS).map(([key, label]) => (
             <button key={key} type="button" onClick={() => togglePlatform(key as MarketRadarPlatform)} className={cn("rounded-full border px-3 py-1.5 text-sm transition", platforms.includes(key as MarketRadarPlatform) ? "border-primary bg-primary/10 text-primary" : "border-border text-muted-foreground")}>{label}</button>

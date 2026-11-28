@@ -50,8 +50,8 @@
   border-bottom: 1px solid hsl(var(--border) / .65);
   background: transparent;
   padding: .2rem 0 .65rem;
-  font-family: var(--font-serif, ui-serif), "Songti SC", "SimSun", serif;
-  font-size: clamp(1.5rem, 3cqi, 2rem);
+  font-family: inherit;
+  font-size: 1.5rem;
   font-weight: 600;
   line-height: 1.4;
 }
@@ -149,7 +149,7 @@
 .outline-reading { padding-block: clamp(1.2rem, 3.8cqi, 3rem) 3rem; }
 .outline-reading-meta, .outline-reading-meta > *, .outline-reading-actions, .outline-reading-link, .outline-activity { display: flex; align-items: center; gap: .5rem; }
 .outline-reading-meta { flex-wrap: wrap; justify-content: space-between; margin-bottom: 1.15rem; font-size: .8rem; color: hsl(var(--muted-foreground)); }
-.outline-reading h2 { font-family: var(--font-serif, ui-serif), "Songti SC", SimSun, serif; font-size: clamp(1.75rem, 4.2cqi, 2.55rem); line-height: 1.35; font-weight: 600; letter-spacing: -.035em; overflow-wrap: anywhere; }
+.outline-reading h2 { font-family: inherit; font-size: 1.25rem; line-height: 1.5; font-weight: 600; letter-spacing: -.01em; overflow-wrap: anywhere; }
 .outline-reading-scroll:has(> .outline-local-page) { overflow: visible; scrollbar-gutter: auto; }
 .outline-local-page {
   width: 100%; padding: 0;

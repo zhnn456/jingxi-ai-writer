@@ -37,9 +37,9 @@ export function SettingsShell(props: { title: string; description: string; child
           </div>
         </nav>
         <main className="min-w-0 space-y-6">
-          <header className="space-y-1">
-            <h1 className="text-2xl font-semibold text-foreground">{props.title}</h1>
-            <p className="text-sm leading-6 text-muted-foreground">{props.description}</p>
+          <header className="border-b border-border/60 pb-4">
+            <h1 className="truncate text-2xl font-semibold leading-tight tracking-tight text-foreground">{props.title}</h1>
+            <p className="mt-1 max-w-3xl text-sm leading-6 text-muted-foreground">{props.description}</p>
           </header>
           {props.children}
         </main>

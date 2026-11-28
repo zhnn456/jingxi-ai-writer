@@ -320,7 +320,7 @@ export default function DesktopBootstrapShell({ snapshot, overlay = false }: Des
                   <div className="rounded-[24px] bg-primary/10 p-2 ring-1 ring-primary/20"><DesktopBrandMark className="h-16 w-16" /></div>
                   <div>
                     <div className="text-xs font-medium uppercase tracking-[0.24em] text-info">BIZ NOVEL STUDIO</div>
-                    <h1 className="mt-2 text-2xl font-semibold tracking-tight sm:text-3xl">AI 小说创作工作台</h1>
+                    <h1 className="mt-2 text-2xl font-semibold leading-tight tracking-tight">AI 小说创作工作台</h1>
                   </div>
                 </div>
                 <Badge variant="outline" className="hidden border-info/30 bg-info/10 text-info sm:inline-flex">桌面版 · {resolveStageLabel(snapshot)}</Badge>
@@ -328,7 +328,7 @@ export default function DesktopBootstrapShell({ snapshot, overlay = false }: Des
 
               <div className="mt-20 max-w-xl">
                 <div className="flex items-center gap-2 text-sm font-medium text-info"><span className="h-2 w-2 animate-pulse rounded-full bg-info" />{resolveStateLabel(snapshot)}</div>
-                <h2 className="mt-4 text-4xl font-semibold leading-tight tracking-[-0.04em] sm:text-5xl">{snapshot.title}</h2>
+                <h2 className="mt-3 text-2xl font-semibold leading-tight tracking-tight">{snapshot.title}</h2>
                 <p className="mt-5 max-w-lg text-sm leading-7 text-muted-foreground">{snapshot.detail}</p>
               </div>
             </div>
