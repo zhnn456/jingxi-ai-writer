@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from "react";
+import { PenLine } from "lucide-react";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import type {
   StyleBinding,
@@ -497,6 +498,7 @@ export default function WritingFormulaPage() {
   return (
     <div className="writing-formula-theme flex h-full min-h-0 flex-col gap-4">
       <PageHeader
+        icon={PenLine}
         breadcrumb="创作资产 / 写法"
         title="写法引擎"
         description="保存喜欢的叙事风格，让后续正文保持一致的语言、节奏与人物表达。"

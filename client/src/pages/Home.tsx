@@ -1,4 +1,5 @@
 import { useMemo } from "react";
+import { House } from "lucide-react";
 import { useQuery } from "@tanstack/react-query";
 import { Link } from "react-router-dom";
 import { getNovelList } from "@/api/novel";
@@ -81,6 +82,7 @@ export default function Home() {
   return (
     <div className="home-workbench space-y-6">
       <PageHeader
+        icon={House}
         title="创作现场"
         description="从一个想法到成稿：这里汇总你当前的创作进度、待处理事项与可复用的创作资产。"
       />

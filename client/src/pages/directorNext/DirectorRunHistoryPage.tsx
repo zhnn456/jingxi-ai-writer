@@ -4,7 +4,9 @@ import { useQuery } from "@tanstack/react-query";
 import { Link } from "react-router-dom";
 import { listDirectorRuns, listLegacyDirectorRuns } from "@/api/directorNext";
 import { queryKeys } from "@/api/queryKeys";
+import { History } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { PageHeader } from "@/components/layout/PageHeader";
 import {directorPollInterval} from "./polling";
 
 export default function DirectorRunHistoryPage() {
@@ -13,10 +15,13 @@ export default function DirectorRunHistoryPage() {
   const legacy = useQuery({queryKey:["legacyDirectorHistory"],queryFn:listLegacyDirectorRuns,retry:false});
   return (
     <div className="mx-auto max-w-5xl space-y-6">
-      <header className="flex flex-wrap items-start justify-between gap-4 border-b border-border/60 pb-4">
-        <div className="min-w-0"><h1 className="truncate text-2xl font-semibold leading-tight tracking-tight">导演运行记录</h1><p className="mt-1 text-sm leading-6 text-muted-foreground">查看创作进度和异常，打开对应小说导演台处理下一步。</p></div>
-        <Button asChild variant="outline"><Link to="/lab/director/preview">查看状态预览</Link></Button>
-      </header>
+      <PageHeader
+        icon={History}
+        breadcrumb="创作 / 导演台"
+        title="导演运行记录"
+        description="查看创作进度和异常，打开对应小说导演台处理下一步。"
+        actions={<Button asChild variant="outline"><Link to="/lab/director/preview">查看状态预览</Link></Button>}
+      />
       <div className="flex flex-wrap items-center gap-3">
         <label className="flex items-center gap-2 text-sm"><input type="checkbox" checked={needsAttention} onChange={(event) => setNeedsAttention(event.target.checked)} />只看需要处理</label>
         <Button variant="ghost" disabled={query.isFetching} onClick={() => void query.refetch()}>刷新记录</Button>

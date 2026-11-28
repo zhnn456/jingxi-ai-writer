@@ -1,7 +1,8 @@
 import { FormEvent, useEffect, useMemo, useState } from "react";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import type { AntiAiRule } from "@ai-novel/shared/types/styleEngine";
-import { FlaskConical, Plus } from "lucide-react";
+import { FlaskConical, Plus, ShieldCheck } from "lucide-react";
+import { PageHeader } from "@/components/layout/PageHeader";
 import {
   createAntiAiRule,
   detectStyleIssues,
@@ -266,21 +267,18 @@ export default function AntiAiRulesPage() {
 
   return (
     <div className="space-y-6">
-      <header className="space-y-5 px-1">
-        <div className="flex flex-wrap items-start justify-between gap-4">
-          <div className="min-w-0">
-            <h1 className="truncate text-2xl font-semibold leading-tight tracking-tight">反 AI 规则</h1>
-            <p className="mt-1 max-w-3xl text-sm leading-6 text-muted-foreground">
-              减少模板感，保留人物口吻。选择生成规则，再用一段正文试试效果。
-            </p>
-          </div>
-          <div className="flex items-center gap-2">
-            <Button asChild variant="ghost"><a href="#anti-ai-test-panel"><FlaskConical aria-hidden="true" className="h-4 w-4" />效果测试</a></Button>
-            <Button type="button" onClick={openCreateDialog}><Plus aria-hidden="true" className="h-4 w-4" />新建规则</Button>
-          </div>
-        </div>
+      <PageHeader
+        icon={ShieldCheck}
+        breadcrumb="创作资产 / 写法"
+        title="反 AI 规则"
+        description="减少模板感，保留人物口吻。选择生成规则，再用一段正文试试效果。"
+        actions={<>
+          <Button asChild variant="ghost"><a href="#anti-ai-test-panel"><FlaskConical aria-hidden="true" className="h-4 w-4" />效果测试</a></Button>
+          <Button type="button" onClick={openCreateDialog}><Plus aria-hidden="true" className="h-4 w-4" />新建规则</Button>
+        </>}
+      >
         {rulesQuery.isPending ? <p role="status" className="text-sm text-muted-foreground">正在读取规则…</p> : !rulesQuery.isError ? <AntiAiRuleStats {...stats} /> : null}
-      </header>
+      </PageHeader>
 
       <div className="grid items-start gap-6 xl:grid-cols-[minmax(0,1fr)_380px]">
         <AntiAiRuleList

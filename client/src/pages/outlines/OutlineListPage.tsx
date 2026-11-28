@@ -1,8 +1,9 @@
 import { useState } from "react";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
-import { FileUp, Plus, Sparkles } from "lucide-react";
+import { FileUp, ListTree, Plus, Sparkles } from "lucide-react";
 import { useNavigate } from "react-router-dom";
 import type { OutlineDocument } from "@ai-novel/shared/types/outline";
+import { PageHeader } from "@/components/layout/PageHeader";
 import { Button } from "@/components/ui/button";
 import {
   confirmOutlineImport, createOutline, listOutlines, previewOutlineImport,
@@ -48,11 +49,13 @@ export default function OutlineListPage() {
     <Button variant="ghost" aria-expanded={importOpen} aria-controls="outline-import" onClick={() => setImportOpen(open => !open)}><FileUp size={16} />导入大纲</Button>
   </div>;
   return <div className="outline-catalog">
-    <header className="outline-catalog-heading">
-      <div><h1>大纲工作台</h1>
-        <p>从一句故事想法起草，逐卷安排章节、人物和伏笔。</p></div>
-      {!empty && actions}
-    </header>
+    <PageHeader
+      icon={ListTree}
+      breadcrumb="创作 / 大纲"
+      title="大纲工作台"
+      description="从一句故事想法起草，逐卷安排章节、人物和伏笔。"
+      actions={empty ? undefined : actions}
+    />
     {empty && <section aria-labelledby="outline-empty-heading" className="outline-library-empty">
       <div className="outline-empty-copy">
         <h2 id="outline-empty-heading">写下你的第一份大纲</h2>

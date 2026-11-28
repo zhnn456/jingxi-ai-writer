@@ -27,6 +27,7 @@ import {
 import { queryKeys } from "@/api/queryKeys";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
+import { PageHeader } from "@/components/layout/PageHeader";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Tabs, TabsList, TabsTrigger } from "@/components/ui/tabs";
@@ -281,12 +282,12 @@ export default function MarketRadarPage() {
 
   return (
     <div className="w-full min-w-0 space-y-6 py-6">
-      <div className="flex flex-wrap items-start justify-between gap-3 border-b border-border/60 pb-4">
-        <div className="min-w-0">
-          <h1 className="truncate text-2xl font-semibold leading-tight tracking-tight">热门题材雷达</h1>
-          <p className="mt-1 text-sm text-muted-foreground">扫榜看当下什么题材在涨，再决定开书方向。</p>
-        </div>
-        <div className="flex flex-wrap items-center justify-end gap-2">
+      <PageHeader
+        icon={Radar}
+        breadcrumb="创作 / 选题"
+        title="热门题材雷达"
+        description="扫榜看当下什么题材在涨，再决定开书方向。"
+        actions={<>
           {Object.entries(PLATFORM_LABELS).map(([key, label]) => (
             <button key={key} type="button" onClick={() => togglePlatform(key as MarketRadarPlatform)} className={cn("rounded-full border px-3 py-1.5 text-sm transition", platforms.includes(key as MarketRadarPlatform) ? "border-primary bg-primary/10 text-primary" : "border-border text-muted-foreground")}>{label}</button>
           ))}
@@ -294,8 +295,8 @@ export default function MarketRadarPage() {
             {scanning ? <Loader2 className="h-4 w-4 animate-spin" /> : <RefreshCw className="h-4 w-4" />}
             {scanning ? `正在获取榜单 ${scanningProgress}%` : "重新扫榜"}
           </Button>
-        </div>
-      </div>
+        </>}
+      />
 
       <Tabs value={viewTab} onValueChange={(value) => { const next = value as typeof viewTab; setViewTab(next); setShowAnalysis(next === "analysis"); }}>
         <TabsList className="grid h-auto w-full grid-cols-3 rounded-lg bg-muted/45 p-1">

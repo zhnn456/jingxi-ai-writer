@@ -1,7 +1,8 @@
 import { useMemo, useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
-import { ArrowRight, BookOpenText, FileText, Layers3, Lightbulb, ListVideo, Plus, RefreshCw, Sparkles } from "lucide-react";
+import { Clapperboard, ArrowRight, BookOpenText, FileText, Layers3, Lightbulb, ListVideo, Plus, RefreshCw, Sparkles } from "lucide-react";
+import { PageHeader } from "@/components/layout/PageHeader";
 import {
   assembleDramaSourceBundle,
   createDramaProject,
@@ -311,12 +312,12 @@ export default function DramaWorkspacePage() {
 
   return (
     <div className="space-y-5">
-      <div className="border-b border-border/60 pb-4">
-        <h1 className="truncate text-2xl font-semibold leading-tight tracking-tight">短剧工作台</h1>
-        <p className="mt-1 max-w-3xl text-sm leading-6 text-muted-foreground">
-          从小说、原创灵感或导入文本整理短剧素材，再生成竖屏付费短剧策略和分集台本。
-        </p>
-      </div>
+      <PageHeader
+        icon={Clapperboard}
+        breadcrumb="创作 / 短剧"
+        title="短剧工作台"
+        description="从小说、原创灵感或导入文本整理短剧素材，再生成竖屏付费短剧策略和分集台本。"
+      />
 
       <div className="grid gap-4 xl:grid-cols-[minmax(320px,420px)_1fr]">
         <Card className="rounded-lg">

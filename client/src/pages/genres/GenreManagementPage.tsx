@@ -264,7 +264,7 @@ export default function GenreManagementPage() {
         icon={Tags}
         context="创作资产 / 小说定位"
         title="题材基底库"
-        description="维护小说可复用的题材定位与分类层级。开书时选择合适的题材基底，AI 会据此理解作品类型、读者期待和主要创作方向。"
+        description="维护可复用的题材定位与分类层级，开书时 AI 据此理解作品类型与读者期待。"
         actions={(
           <>
             <Button

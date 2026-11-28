@@ -1,7 +1,7 @@
 import { Link } from "react-router-dom";
 import { useState } from "react";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
-import { BookOpen, Castle, ChevronDown, Compass, GitBranch, MapPin, Pencil, Sparkles, Trash2 } from "lucide-react";
+import { BookOpen, Castle, ChevronDown, Compass, GitBranch, LibraryBig, MapPin, Pencil, Sparkles, Trash2 } from "lucide-react";
 import type { WorldStructuredData } from "@ai-novel/shared";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -247,6 +247,7 @@ export default function WorldList() {
   return (
     <div className="space-y-6">
       <PageHeader
+        icon={LibraryBig}
         breadcrumb="创作资产 / 世界设定"
         title="世界样本库"
         description="浏览可复用的世界设定，从中寻找适合新故事的规则、势力、舞台和冲突线索。"

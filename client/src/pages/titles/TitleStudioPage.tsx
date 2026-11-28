@@ -1,10 +1,12 @@
 import { useMemo, useState } from "react";
+import { Type } from "lucide-react";
 import { NOVEL_LIST_PAGE_LIMIT_MAX } from "@ai-novel/shared/types/pagination";
 import { useQuery } from "@tanstack/react-query";
 import { flattenGenreTreeOptions, getGenreTree } from "@/api/genre";
 import { getNovelList } from "@/api/novel";
 import { queryKeys } from "@/api/queryKeys";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
+import { PageHeader } from "@/components/layout/PageHeader";
 import TitleFactoryPanel from "./components/TitleFactoryPanel";
 import TitleLibraryPanel from "./components/TitleLibraryPanel";
 
@@ -25,21 +27,18 @@ export default function TitleStudioPage() {
 
   return (
     <Tabs value={tab} onValueChange={setTab} className="w-full min-w-0 space-y-5">
-      <header>
-        <div className="flex flex-col gap-4 md:flex-row md:items-start md:justify-between">
-          <div className="min-w-0">
-            <h1 className="truncate text-2xl font-semibold leading-tight tracking-tight text-foreground">标题工坊</h1>
-            <p className="mt-1 max-w-3xl text-sm leading-6 text-muted-foreground">
-              用项目资料、作品简报或参考标题生成候选；看中的标题可以复制，也可以沉淀到标题库里反复使用。
-            </p>
-          </div>
-
+      <PageHeader
+        icon={Type}
+        breadcrumb="创作资产 / 标题"
+        title="标题工坊"
+        description="用项目资料、作品简报或参考标题生成候选；看中的标题可以复制，也可以沉淀到标题库里反复使用。"
+        actions={
           <TabsList className="grid h-10 w-full grid-cols-2 rounded-lg bg-muted/40 p-1 md:w-[280px]">
             <TabsTrigger value="factory">生成候选</TabsTrigger>
             <TabsTrigger value="library">标题库</TabsTrigger>
           </TabsList>
-        </div>
-      </header>
+        }
+      />
 
       <TabsContent value="factory" className="mt-0">
         <TitleFactoryPanel genreTree={genreTree} novels={novels} />

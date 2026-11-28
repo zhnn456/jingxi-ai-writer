@@ -4,7 +4,9 @@ import { useEffect, useState } from "react";
 import { Link, useParams, useSearchParams } from "react-router-dom";
 import { useInfiniteQuery, useQuery, useQueryClient } from "@tanstack/react-query";
 import { getNovelUsage } from "@/api/novel";
+import { ChartColumn } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { PageHeader } from "@/components/layout/PageHeader";
 import { UsageOverview } from "./components/UsageOverview";
 import { UsageLogTable } from "./components/UsageLogTable";
 import { formatUsageTokens, usageFiltersFromParams, usageStageLabel, usageStatusLabel } from "./presentation";
@@ -36,10 +38,13 @@ export default function NovelUsagePage() {
     setParams(next, {replace: true});
   };
   return <div className="mx-auto max-w-7xl space-y-6 pb-10">
-    <header className="flex flex-wrap items-start justify-between gap-4 border-b border-border/60 pb-4">
-      <div className="min-w-0"><h1 className="truncate text-2xl font-semibold leading-tight tracking-tight">AI 用量与调用日志</h1><p className="mt-1 text-sm leading-6 text-muted-foreground">{data?.novel.title ?? "本书"} · 查看各次创作的输入、输出与缓存用量。</p></div>
-      <div className="flex flex-wrap gap-2"><Button asChild variant="ghost"><Link to={`/lab/director/${encodeURIComponent(novelId)}`}>返回小说导演台</Link></Button><Button asChild variant="ghost"><Link to="/novels">返回书架</Link></Button></div>
-    </header>
+    <PageHeader
+      icon={ChartColumn}
+      breadcrumb="创作 / 用量"
+      title="AI 用量与调用日志"
+      description={`${data?.novel.title ?? "本书"} · 查看各次创作的输入、输出与缓存用量。`}
+      actions={<><Button asChild variant="ghost"><Link to={`/lab/director/${encodeURIComponent(novelId)}`}>返回小说导演台</Link></Button><Button asChild variant="ghost"><Link to="/novels">返回书架</Link></Button></>}
+    />
     {query.isError ? <div role="alert" className="flex flex-wrap items-center gap-3 text-sm"><p>{query.error instanceof Error ? query.error.message : "本书 AI 用量读取失败。"}</p><Button size="sm" variant="outline" onClick={() => void query.refetch()}>重新读取</Button>{Object.keys(filters).length ? <Button size="sm" variant="ghost" onClick={() => setParams({}, {replace: true})}>清除筛选</Button> : null}</div> : null}
     {query.isPending ? <p className="py-10 text-sm text-muted-foreground">正在读取本书 AI 用量…</p> : data ? <>
       <UsageOverview data={data} />

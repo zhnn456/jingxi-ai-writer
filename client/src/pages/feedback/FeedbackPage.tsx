@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { MessageSquareHeart, QrCode, Send, History } from "lucide-react";
+import { PageHeader } from "@/components/layout/PageHeader";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -63,10 +64,13 @@ export default function FeedbackPage() {
 
   return (
     <div className="mx-auto w-full max-w-4xl px-4 py-6 sm:px-6 lg:px-8">
-      <header className="mb-5 border-b border-border/60 pb-4">
-        <h1 className="truncate text-2xl font-semibold leading-tight tracking-tight">客服反馈</h1>
-        <p className="mt-1 text-sm leading-6 text-muted-foreground">建议、反馈、意见都可以告诉我们；也可扫码联系开发者。</p>
-      </header>
+      <PageHeader
+        icon={MessageSquareHeart}
+        breadcrumb="支持"
+        title="客服反馈"
+        description="建议、反馈、意见都可以告诉我们；也可扫码联系开发者。"
+        className="mb-5"
+      />
 
       <div className="grid gap-6 md:grid-cols-2">
         <Card>

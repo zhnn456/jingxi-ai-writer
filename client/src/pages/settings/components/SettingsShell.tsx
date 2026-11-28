@@ -2,6 +2,7 @@ import type { ReactNode } from "react";
 import { BookOpenCheck, Bot, Database, MonitorCog, Palette, Route, ShieldCheck, SlidersHorizontal } from "lucide-react";
 import { NavLink } from "react-router-dom";
 import { cn } from "@/lib/utils";
+import { PageHeader } from "@/components/layout/PageHeader";
 
 const items = [
   { to: "/settings", label: "设置总览", icon: SlidersHorizontal, end: true },
@@ -37,10 +38,12 @@ export function SettingsShell(props: { title: string; description: string; child
           </div>
         </nav>
         <main className="min-w-0 space-y-6">
-          <header className="border-b border-border/60 pb-4">
-            <h1 className="truncate text-2xl font-semibold leading-tight tracking-tight text-foreground">{props.title}</h1>
-            <p className="mt-1 max-w-3xl text-sm leading-6 text-muted-foreground">{props.description}</p>
-          </header>
+          <PageHeader
+            icon={SlidersHorizontal}
+            breadcrumb="设置"
+            title={props.title}
+            description={props.description}
+          />
           {props.children}
         </main>
       </div>

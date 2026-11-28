@@ -8,6 +8,7 @@ import {
   Layers3,
   Plus,
   Sparkles,
+  SquareStack,
 } from "lucide-react";
 import {
   createComicProject,
@@ -527,6 +528,7 @@ export default function ComicWorkspacePage() {
   return (
     <div className="w-full min-w-0 space-y-5">
       <PageHeader
+        icon={SquareStack}
         breadcrumb="创作资产 / 漫画"
         title="漫画改编工作台"
         description="将小说或原创故事一键生成条漫分格脚本与图像"
