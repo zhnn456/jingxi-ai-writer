@@ -50,7 +50,7 @@ export default function OutlineListPage() {
   return <div className="outline-catalog">
     <header className="outline-catalog-heading">
       <div><h1>大纲工作台</h1>
-        {!empty && <p>从一句故事想法起草，逐卷安排章节、人物和伏笔。</p>}</div>
+        <p>从一句故事想法起草，逐卷安排章节、人物和伏笔。</p></div>
       {!empty && actions}
     </header>
     {empty && <section aria-labelledby="outline-empty-heading" className="outline-library-empty">

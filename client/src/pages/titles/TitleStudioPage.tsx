@@ -24,7 +24,7 @@ export default function TitleStudioPage() {
   const novels = novelListQuery.data?.data?.items ?? [];
 
   return (
-    <Tabs value={tab} onValueChange={setTab} className="mx-auto w-full max-w-6xl space-y-7 px-4 py-8 sm:px-6 lg:px-8">
+    <Tabs value={tab} onValueChange={setTab} className="w-full min-w-0 space-y-5">
       <header>
         <div className="flex flex-col gap-4 md:flex-row md:items-start md:justify-between">
           <div className="min-w-0">
