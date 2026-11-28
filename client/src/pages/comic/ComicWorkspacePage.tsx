@@ -525,7 +525,7 @@ export default function ComicWorkspacePage() {
   });
 
   return (
-    <div className="mx-auto max-w-4xl space-y-6 px-4 py-6">
+    <div className="w-full min-w-0 space-y-5">
       <PageHeader
         breadcrumb="创作资产 / 漫画"
         title="漫画改编工作台"

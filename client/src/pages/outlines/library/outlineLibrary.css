@@ -62,7 +62,7 @@
   grid-template-columns: minmax(0, 1fr); margin-top: 1.5rem;
   padding: clamp(1.5rem, 5cqi, 4.5rem); border-radius: .5rem; background: var(--folio-paper);
 }
-.outline-empty-copy h2 { font: 600 1.5rem/1.35 inherit; letter-spacing: -.01em; }
+.outline-empty-copy h2 { font: 600 1.25rem/1.4 inherit; letter-spacing: -.01em; }
 .outline-empty-copy p { max-width: 27em; color: var(--folio-ink); }
 .outline-empty-copy .outline-library-actions { margin-top: 1.5rem; }
 .outline-sample {

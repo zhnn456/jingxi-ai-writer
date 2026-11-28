@@ -20,6 +20,7 @@ import { HomeAttentionQueue } from "./home/components/HomeAttentionQueue";
 import { HomeAssetHealth } from "./home/components/HomeAssetHealth";
 import { HomeChapterQuickEntry } from "./home/components/HomeChapterQuickEntry";
 import { HomeNextActionPanel } from "./home/components/HomeNextActionPanel";
+import { PageHeader } from "@/components/layout/PageHeader";
 import { HomeStatusStrip } from "./home/components/HomeStatusStrip";
 import CreationSetupNotice from "@/components/onboarding/CreationSetupNotice";
 import FirstNovelJourneyStrip from "@/components/onboarding/FirstNovelJourneyStrip";
@@ -79,6 +80,10 @@ export default function Home() {
 
   return (
     <div className="home-workbench space-y-6">
+      <PageHeader
+        title="创作现场"
+        description="从一个想法到成稿：这里汇总你当前的创作进度、待处理事项与可复用的创作资产。"
+      />
       <HomeChapterQuickEntry
         novels={allNovels}
         loading={novelQuery.isPending}
