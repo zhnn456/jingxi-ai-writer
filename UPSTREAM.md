@@ -15,15 +15,17 @@
 
 | 项目 | 值 |
 | --- | --- |
-| 我方同步分支 | `merge-up-0.8.13`（从 `main` 拉出） |
-| 已同步到的上游版本 | `v0.8.13`（`264f0986`，tag 点提交即 `264f0986`；`upstream/main` 头 `c3d2ef6d` 仅文档站页面更新），v0.8.12 及更早一并合入 |
-| 合并提交 | `d19a19df`（v0.8.10）、`686b2165`（v0.8.11）、`68c85de0`（v0.8.12）、`c8c7e632`（v0.8.13） |
-| 上一次完整同步的基线 | `v0.8.12`（`abc83bbe`），对应合并提交 `68c85de0` |
-| 上游最新版本 | `v0.8.13`（`264f0986`）；其后只有 1 个纯文档提交（`c3d2ef6d`，`mintlify-docs/**` 桌面版本信息） |
-| 尚未同步 | 仅 `v0.8.13` 之后的 1 个纯文档提交，无代码变更待同步 |
-| 我方产品版本（desktop） | `0.7.0`（已含上游 v0.8.13 功能，2026-11-28 发布；仍不取上游版本号 `0.8.13`） |
+| 我方同步分支 | `base-0.9.0`（以 `v0.9.0` 为新基线重置我方改造，取代 `merge-up-*` 逐提交合并） |
+| 已同步到的上游版本 | `v0.9.0`（`0a58bf07`，2026-12-05 发布）；`upstream/main` 头 `6ffd298e` |
+| 基线重置提交 | `6d9f3257`（v0.9.0 基线 + 搬入我方独有改造）、`0adec29d`（48 冲突全部裁决）、`54a16fde`（桌面多语言 + 页面头统一 + 0.8.0 说明） |
+| 上一次完整同步的基线 | `v0.8.13`（`264f0986`），对应合并提交 `c8c7e632` |
+| 上游最新版本 | `v0.9.0`（`0a58bf07`）；`upstream/main` 领先基线 0 个提交（`6ffd298e`，仅 tag 后文档改动） |
+| 尚未同步 | 无代码变更待同步；后续按 `v0.9.x` 增量合并 |
+| 我方产品版本（desktop） | `0.8.0`（已含上游 v0.9.0 功能；仍不取上游版本号 `0.9.0`） |
 
 已推送状态：0.6.2 的 `merge-up-0.8.10` 分支、`release-0.6.2` tag 与 `main` 均已推送到 origin；`v0.6.2` 整包已在 CN/HK 两源上线。本次 v0.8.12 同步：`merge-up-0.8.12`、`release-0.6.3` tag 与 `main` 已推送到 origin（发布提交 `f34d7698`），`v0.6.3` 整包（setup 142,085,290 B / portable 110,074,555 B / blockmap / latest.yml）已在 CN/HK 两源上线且 sha256 一致，两台落地页版本标签与下载链接已切到 0.6.3。本次 v0.8.12 同步的取舍：继续保留我方品牌与安装目录（「鲸喜AI写作」/ `Jingxi-AI-Writer`）；导航采用上游新版「全局菜单」（`GlobalNavigationMenu`）并在前景栏保留授权状态徽标，侧栏保留我方「个人中心」入口；`desktop/src/**`（含样本库热更新器）与 `server/src/modules/license/**` 上游零改动，不影响 Keygate 授权链路；上游新增 4 个 SQLite/Postgres 迁移随包发布。
+
+本次 v0.9.0 换基线（方案 A，`base-0.9.0` → 待合入 `main`）：放弃逐提交合并，改为以 `v0.9.0` 为唯一上游底座重打我方改造。做法：以 `merge-base(v0.9.0, main)=c3d2ef6d` 为分界，把我方差动文件 237 个与上游差动 2239 个做集合运算，拆成「只我方改的 148 个文件」（整体搬入新基线）与「双方都改的 89 个」（用真实 `git merge main` 产生 48 个冲突后逐个裁决）。裁决口径：29 个纯 UI 页面取上游（视觉规范后续统一走 `PageHeader`），`auth.ts`/`AssetLibraryHeader`/`desktop/src/main.ts`/`release-notes.md`/`README.md` 取我方，`index.html`/`Navbar`/`Sidebar`/`index.css`/`api/client.ts`/`SettingsShell`/`ProviderSettingsSection` 取上游后手工补回我方逻辑。`server/src/modules/license/**` 与 `desktop/src/runtime/**`（样本库热更新）在 `v0.8.14..v0.9.0` 零改动，Keygate 授权链路不受影响。验证：四包 typecheck 全绿、`desktop build` 成功、`pnpm test:release-guards` 42 项 41 通过 1 跳过 0 失败（跳过项是本机无法创建符号链接的环境限制，非代码缺陷）。
 
 本次 v0.8.13 同步（`c8c7e632`）：合入 56 提交 / 245 文件，10 个冲突按「品牌与发布口径取我方、依赖与工具链取上游、业务逻辑取并集」裁决。保留：品牌与安装目录、`javascript-obfuscator`、`@img/sharp-win32-x64`、桌面托盘 `Tray/Menu`、静默安装三重试、`normalizeString` + `silentErrorStatuses` 的错误归一化（并叠加 Blob 错误体解析）。跟随上游：Node `^24`、`tsrs` + `typescript-legacy@5.9.3`（根 `typecheck` 走 `benchmark-tsrs.cjs --check`）、vite 8、`better-sqlite3` 12.11.1、`electron-updater` 6.8.11、`express` 5.3、`zod` 4.6、react 19.3。新增迁移 `20261125233000_chapter_author_provenance`（Postgres + SQLite 各一份）随包发布。发布说明守卫改写为我方口径（`docs/releases/release-notes.md` + README 版本声明），不再依赖上游内置 `desktopReleaseNotes.ts`。
 
