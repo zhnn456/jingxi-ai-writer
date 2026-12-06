@@ -45,13 +45,14 @@ export interface DesktopUpdaterSnapshot {
   isPackaged: boolean;
   isSupported: boolean;
   canInstall: boolean;
+  releaseNotes: string | null;
   updatedAt: string;
   lastCheckedAt: string | null;
 }
 
 type SnapshotListener<T> = (snapshot: T) => void;
 
-class SnapshotStore<T> {
+export class SnapshotStore<T> {
   private readonly emitter = new EventEmitter();
   private snapshot: T;
 
@@ -129,6 +130,7 @@ export const desktopUpdaterStore = new SnapshotStore<DesktopUpdaterSnapshot>(
     isPackaged: false,
     isSupported: false,
     canInstall: false,
+    releaseNotes: null,
     lastCheckedAt: null,
   }),
 );

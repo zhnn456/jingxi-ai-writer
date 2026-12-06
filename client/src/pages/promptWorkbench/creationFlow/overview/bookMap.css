@@ -8,7 +8,7 @@
   display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 12px 24px;
   padding: clamp(16px, 2cqw, 28px) clamp(18px, 3cqw, 44px) 18px; border-bottom: 1px solid var(--atlas-hair);
 }
-.atlas-masthead h2 { font: 650 clamp(30px, 3.4cqw, 50px)/1.15 var(--atlas-display); letter-spacing: -.035em; }
+.atlas-masthead h2 { font: 600 24px/1.3 inherit; letter-spacing: -.01em; }
 .atlas-masthead h2 span { color: var(--atlas-ink); position: relative; white-space: nowrap; }
 .atlas-masthead h2 span::after {
   content: ""; height: 3px; position: absolute; left: 1px; right: -2px; bottom: -3px;
@@ -136,7 +136,7 @@
 .tour-figure svg { width: 100%; }
 .tour-location { display: flex; align-items: center; gap: 10px; font-size: 11px; color: var(--atlas-ink); }
 .tour-location span { font-family: ui-monospace, monospace; font-variant-numeric: tabular-nums; color: hsl(var(--muted-foreground)); }
-.tour-copy strong { display: block; font: 650 21px/1.4 var(--atlas-display); }
+.tour-copy strong { display: block; font: 600 18px/1.45 inherit; letter-spacing: -.01em; }
 .tour-copy p { font-size: 12px; line-height: 1.45; color: hsl(var(--muted-foreground)); }
 .tour-controls { display: flex; align-items: center; gap: 3px; }
 .tour-controls button { height: 32px; min-width: 30px; border-radius: 4px; display: inline-flex; align-items: center; justify-content: center; gap: 3px; }

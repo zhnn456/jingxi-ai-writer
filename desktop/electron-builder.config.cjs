@@ -34,13 +34,14 @@ if (isWindowsTarget && !isBetaRelease && !hasWindowsSigningMaterial && !allowUns
   );
 }
 
-// Installer / DMG / AppImage basenames must match GitHub Release + latest*.yml urls.
+// Installer / DMG / AppImage basenames must match latest*.yml urls.
 // Do not use ${productName} here: spaces become disk names that diverge from hyphenated update metadata.
-const artifactBasename = "Biz-Novel-Studio";
+// 品牌统一：对外文件名用 Jingxi-AI-Writer（ASCII、连字符，避免中文名在各下载渠道被转码）。
+const artifactBasename = "Jingxi-AI-Writer";
 
 module.exports = {
   appId: "com.ai-novel.desktop",
-  productName: "Biz Novel Studio",
+  productName: "鲸喜AI写作",
   directories: {
     app: "build/app",
     output: "build/dist",
@@ -59,18 +60,22 @@ module.exports = {
       to: "icons/app-icon.ico",
     },
     {
-      from: "build/resources/app-update.yml",
-      to: "app-update.yml",
-    },
-    {
       from: "build/resources/client",
       to: "client",
+      filter: ["**/*"],
+    },
+    {
+      // 密室诡计样本库：进安装包兜底，热更新走 assets/locked-room/current 覆盖
+      from: "builder/assets/locked-room",
+      to: "assets/locked-room",
       filter: ["**/*"],
     },
   ],
   asar: true,
   asarUnpack: [
     "node_modules/**/*.node",
+    "node_modules/@img/sharp-win32-x64/**/*",
+    "node_modules/sharp/**/*",
   ],
   npmRebuild: false,
   beforePack: "./scripts/packaging/rebuild-native.cjs",
@@ -78,14 +83,15 @@ module.exports = {
   extraMetadata: {
     main: "dist/main.js",
   },
-  publish: [
-    {
-      provider: "github",
-      owner: githubOwner,
-      repo: githubRepo,
-      releaseType: isBetaRelease ? "prerelease" : "release",
-    },
-  ],
+  // 更新通道完整性优先（0.5.30 安全审查 P1）：明文 HTTP 可被中间人替换更新包。
+  // app-update.yml 默认写 HTTPS 主源（keygate.de5.net，Cloudflare 前置）；运行时主进程只允许在
+  // HTTPS 源之间切换并回填。国内 8.160.174.123 为裸 IP、无法部署有效 TLS 证书，已默认排除在
+  // 自动更新链路之外（见 desktop/src/runtime/updateFeed.ts）。
+  // 发布流程：keygate.de5.net 与 8.160.174.123 各放一份 latest.yml + setup exe。
+  publish: {
+    provider: "generic",
+    url: "https://keygate.de5.net/whale/files/",
+  },
   electronUpdaterCompatibility: ">=2.16",
   generateUpdatesFilesForAllChannels: false,
   win: {
@@ -132,6 +138,8 @@ module.exports = {
     installerIcon: builderIconPath,
     uninstallerIcon: builderIconPath,
     installerHeaderIcon: builderIconPath,
+    // 安装目录默认取 package name（会显示成 @ai-noveldesktop），这里用自定义脚本改成品牌名。
+    include: "scripts/packaging/installer-custom.nsh",
   },
   portable: {
     artifactName: `${artifactBasename}-\${version}-portable-\${arch}.\${ext}`,

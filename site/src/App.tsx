@@ -192,8 +192,8 @@ function HomePage() {
     <>
       <section id="top" className="hero" aria-labelledby="hero-title">
         <div className="hero-content">
-          <p className="eyebrow">Biz Novel Studio <span>为第一本小说而生</span></p>
-          <h1 id="hero-title">说出你的故事，<br /><em>写成一本书。</em></h1>
+          <p className="eyebrow">Whale Novel Studio · AI 驱动的长篇小说生产系统</p>
+          <h1 id="hero-title">说出你的故事</h1>
           <p className="hero-copy">
             从一个念头，到最后一章。<br />
             AI 陪你构思、落笔，把第一部长篇写完。

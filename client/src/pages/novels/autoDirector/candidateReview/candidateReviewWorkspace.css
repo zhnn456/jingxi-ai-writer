@@ -55,7 +55,7 @@
   width: fit-content;
   max-width: 100%;
   margin-block: .75rem 1rem;
-  font: 600 clamp(2rem, 4.2cqi, 3rem)/1.28 "Songti SC", "Noto Serif CJK SC", SimSun, ui-serif, serif;
+  font: 600 24px/1.35 inherit; letter-spacing: -.01em;
   text-wrap: balance;
 }
 .candidate-lead dt { margin-block-end: .35rem; font-size: .8125rem; font-weight: 600; color: var(--ink); }

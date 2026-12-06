@@ -13,7 +13,7 @@
   gap: 1rem 2rem; padding-bottom: 1.5rem;
   border-bottom: 1px solid hsl(var(--border));
 }
-.outline-catalog-heading h1 { font: 600 clamp(2rem, 4cqi, 3rem)/1.25 var(--folio-serif); }
+.outline-catalog-heading h1 { font: 600 1.5rem/1.3 inherit; letter-spacing: -.01em; }
 .outline-catalog-heading p, .outline-empty-copy p { margin-top: .6rem; color: hsl(var(--muted-foreground)); line-height: 1.75; }
 .outline-catalog-heading p { font-size: .9rem; }
 .outline-library-actions { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem; }
@@ -49,7 +49,7 @@
 .is-latest .outline-catalog-link { padding: clamp(1.25rem, 2.3cqi, 2rem); row-gap: .5rem; }
 .is-latest .outline-catalog-link:hover { background: color-mix(in srgb, var(--folio-ink) 5%, transparent); }
 .outline-recent-label { font-size: .8125rem; font-weight: 600; color: var(--folio-ink); }
-.is-latest h3 { margin-top: .3rem; font: 600 clamp(1.5rem, 2.6cqi, 2.25rem)/1.4 var(--folio-serif); }
+.is-latest h3 { margin-top: .3rem; font: 600 1.0625rem/1.5 inherit; }
 .is-latest .outline-catalog-open { font-size: .875rem; font-weight: 600; }
 .outline-folio-mark { display: none; }
 .outline-feedback-link { flex: none; }
@@ -62,7 +62,7 @@
   grid-template-columns: minmax(0, 1fr); margin-top: 1.5rem;
   padding: clamp(1.5rem, 5cqi, 4.5rem); border-radius: .5rem; background: var(--folio-paper);
 }
-.outline-empty-copy h2 { font: 600 clamp(1.75rem, 3.3cqi, 2.75rem)/1.4 var(--folio-serif); }
+.outline-empty-copy h2 { font: 600 1.25rem/1.4 inherit; letter-spacing: -.01em; }
 .outline-empty-copy p { max-width: 27em; color: var(--folio-ink); }
 .outline-empty-copy .outline-library-actions { margin-top: 1.5rem; }
 .outline-sample {

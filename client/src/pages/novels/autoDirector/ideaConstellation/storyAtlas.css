@@ -18,7 +18,7 @@
 }
 .sky-top, .sky-inspector, .sky-bottom { padding-inline: clamp(20px, 4vw, 66px); }
 .sky-top { position: relative; z-index: 3; display: flex; justify-content: space-between; align-items: start; gap: 14px; padding-top: clamp(24px, 3.5vh, 42px); }
-.sky-top h2 { font: 500 clamp(32px, 3.15vw, 50px)/1.25 var(--sky-serif); letter-spacing: .06em; }
+.sky-top h2 { font: 600 24px/1.35 inherit; letter-spacing: -.01em; }
 .sky-top h2:focus { outline: none; }
 .sky-top p { color: var(--sky-secondary); font-size: 14px; line-height: 1.65; margin-top: 8px; }
 .sky-tools, .sky-actions { display: flex; gap: 8px; align-items: center; }
@@ -70,7 +70,7 @@
 }
 .sky-inspiration { min-width: 0; max-width: 68ch; overflow-wrap: anywhere; }
 .sky-category { font-size: 12px; color: var(--sky-gold); }
-.sky-inspiration h3 { margin: 4px 0; font: 500 clamp(19px, 1.7vw, 28px)/1.5 var(--sky-serif); }
+.sky-inspiration h3 { margin: 4px 0; font: 600 18px/1.5 inherit; letter-spacing: -.01em; }
 .sky-inspiration p, .sky-message p { color: var(--sky-secondary); font-size: 14px; line-height: 1.65; }
 .sky-inspiration .sky-conflict { margin-top: 8px; color: var(--sky-gold); }
 .sky-bookmark { flex-shrink: 0; color: var(--sky-gold); border: 1px solid var(--sky-rule); }
@@ -95,7 +95,7 @@
 .sky-saved-list li { display: flex; align-items: center; justify-content: space-between; gap: 10px; font-size: 14px; }
 .sky-saved-list button { padding: 8px 3px; text-align: left; }
 .sky-message { display: grid; align-content: center; justify-items: center; text-align: center; gap: 10px; min-height: 320px; padding: 20px; }
-.sky-message h3 { font: 500 23px var(--sky-serif); }
+.sky-message h3 { font: 600 18px/1.5 inherit; letter-spacing: -.01em; }
 .story-atlas > button:last-child { color: var(--sky-paper); z-index: 4; padding: 3px; }
 @media (max-width: 760px) {
   .story-atlas[role="dialog"] { width: 100vw; height: 100dvh; border-radius: 0; }

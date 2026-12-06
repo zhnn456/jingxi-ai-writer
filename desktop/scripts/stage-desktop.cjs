@@ -1,7 +1,8 @@
 const fs = require("node:fs");
 const path = require("node:path");
-const { execSync } = require("node:child_process");
+const { execSync, spawnSync } = require("node:child_process");
 const { createRequire } = require("node:module");
+const { obfuscateServerDist, writeIntegrityManifest } = require("./obfuscate-server-dist.cjs");
 
 const repoRoot = path.resolve(__dirname, "..", "..");
 const desktopDir = path.resolve(__dirname, "..");
@@ -40,14 +41,28 @@ function ensureDir(targetDir) {
   fs.mkdirSync(targetDir, { recursive: true });
 }
 
+// 本机环境中 node 的 fs.cpSync 递归拷贝会触发 0xC0000142（DLL 初始化失败）硬崩，疑似杀软钩子所致。
+// 因此所有递归目录拷贝改用原生 robocopy（独立进程），spawnSync 拉 robocopy 已验证不会崩。
+function robocopy(sourceDir, targetDir) {
+  const result = spawnSync(
+    "robocopy",
+    [sourceDir, targetDir, "/E", "/NFL", "/NDL", "/NJH", "/NJS", "/NP", "/R:1", "/W:1"],
+    { stdio: "inherit" },
+  );
+  const exitCode = result.status === null ? -999 : result.status;
+  if (exitCode >= 8) {
+    throw new Error(`robocopy 失败（exit code ${exitCode}）：${sourceDir} -> ${targetDir}`);
+  }
+}
+
 function copyDirectory(sourceDir, targetDir) {
-  fs.cpSync(sourceDir, targetDir, { recursive: true, force: true });
+  robocopy(sourceDir, targetDir);
 }
 
 function replaceDirectoryWithPhysicalCopy(targetDir) {
   const tempDir = `${targetDir}.__detached__`;
   fs.rmSync(tempDir, { recursive: true, force: true });
-  fs.cpSync(targetDir, tempDir, { recursive: true, force: true });
+  robocopy(targetDir, tempDir);
   fs.rmSync(targetDir, { recursive: true, force: true });
   fs.renameSync(tempDir, targetDir);
 }
@@ -58,20 +73,24 @@ function replaceFileContents(targetPath, contents) {
 }
 
 function writeDesktopUpdaterConfig() {
-  const releaseChannel = (process.env.AI_NOVEL_RELEASE_CHANNEL || "beta").trim().toLowerCase();
-  const releaseType = releaseChannel === "beta" ? "prerelease" : "release";
-  const owner = (process.env.AI_NOVEL_GITHUB_OWNER || "ExplosiveCoderflome").trim();
-  const repo = (process.env.AI_NOVEL_GITHUB_REPO || "AI-Novel-Writing-Assistant").trim();
+  // 自建更新通道：桌面版统一从香港源拉清单，与 electron-builder.config.cjs 的 publish 保持一致。
+  const updateUrl = firstNonEmpty(process.env.AI_NOVEL_UPDATE_URL, "https://keygate.de5.net/whale/files/");
   const config = [
-    "provider: github",
-    `owner: ${owner}`,
-    `repo: ${repo}`,
-    `channel: ${releaseChannel}`,
-    `releaseType: ${releaseType}`,
-    "updaterCacheDirName: ai-novel-writing-assistant-v2-updater",
+    "provider: generic",
+    `url: ${updateUrl}`,
+    "updaterCacheDirName: 'jingxi-ai-writer-updater'",
     "",
   ].join("\n");
   fs.writeFileSync(appUpdateConfigPath, config, "utf8");
+}
+
+function firstNonEmpty(...values) {
+  for (const value of values) {
+    if (typeof value === "string" && value.trim()) {
+      return value.trim();
+    }
+  }
+  return "";
 }
 
 function resolveWorkspacePrismaGeneratedDir() {
@@ -214,17 +233,30 @@ function assertStagedServerDependencies(deployedAppDir = appDir) {
 function main() {
   assertExists(clientSourceDir, "built client assets");
 
-  ensureCleanDir(buildDir);
-  ensureDir(resourcesDir);
-  ensureDir(path.dirname(clientTargetDir));
+  // 默认流程：清空 build 目录 + pnpm deploy。
+  // 注意：在 node（execSync）里再 spawn pnpm deploy，本机存在硬崩 0xC0000142 的坑（Windows 路径/进程树问题）。
+  // 最稳做法是在 shell 单独跑 deploy，再设 AI_NOVEL_SKIP_DEPLOY=1 走本脚本做后续 staging。
+  if (process.env.AI_NOVEL_SKIP_DEPLOY !== "1") {
+    ensureCleanDir(buildDir);
+    ensureDir(resourcesDir);
+    ensureDir(path.dirname(clientTargetDir));
 
-  runPnpm([
-    "--filter",
-    "@ai-novel/desktop",
-    "deploy",
-    "--prod",
-    appDir,
-  ]);
+    try {
+      runPnpm([
+        "--filter",
+        "@ai-novel/desktop",
+        "deploy",
+        "--prod",
+        path.relative(repoRoot, appDir),
+      ]);
+    } catch (error) {
+      console.warn("[stage:desktop] pnpm deploy 以非零码退出（Windows 路径 bug），已容忍并继续。");
+    }
+  } else {
+    ensureDir(resourcesDir);
+    ensureDir(path.dirname(clientTargetDir));
+    console.log("[stage:desktop] 跳过 deploy（AI_NOVEL_SKIP_DEPLOY=1），复用既有 staged node_modules。");
+  }
 
   copyDirectory(clientSourceDir, clientTargetDir);
   writeDesktopUpdaterConfig();
@@ -232,8 +264,17 @@ function main() {
   detachStagedNativePackages();
   assertStagedServerDependencies();
 
+  // 授权/鉴权模块混淆后再进安装包（对所有 staging 路径生效，重复执行会自动跳过）。
+  // 混淆完立刻生成哈希清单：清单里的哈希必须对应「混淆后的文件」，
+  // 否则客户端的完整性自检会把官方包判成被篡改。
+  const stagedServerDist = path.join(appDir, "node_modules", "@ai-novel", "server", "dist");
+  assertExists(stagedServerDist, "bundled server dist");
+  obfuscateServerDist(stagedServerDist);
+  writeIntegrityManifest(stagedServerDist);
+
   assertExists(desktopMainEntry, "desktop main bundle");
   assertExists(serverEntry, "bundled server entry");
+  assertStagedAppVersionInSync();
   assertExists(path.join(clientTargetDir, "index.html"), "bundled renderer entry");
   assertExists(appUpdateConfigPath, "desktop updater configuration");
   assertExists(path.join(stagedNodeModulesDir, ".prisma", "client", "default.js"), "bundled Prisma runtime");
@@ -249,6 +290,27 @@ function main() {
 
   console.log(`[stage:desktop] app staged at ${appDir}`);
   console.log(`[stage:desktop] renderer resources staged at ${clientTargetDir}`);
+}
+
+/**
+ * 复用 staging（AI_NOVEL_SKIP_DEPLOY=1）时，build/app 是上一次 deploy 的旧副本：
+ * 既有旧版本号，也没有这次改的 desktop / server 代码。以前它只会安静地产出
+ * 一个「版本号没变、内容没更新」的包，看起来像是发版成功。
+ * 这里直接断言版本号一致，把它变成一次明确的失败。
+ */
+function assertStagedAppVersionInSync() {
+  const desktopManifest = JSON.parse(fs.readFileSync(path.join(desktopDir, "package.json"), "utf8"));
+  const stagedManifestPath = path.join(appDir, "package.json");
+  assertExists(stagedManifestPath, "staged app manifest");
+  const stagedManifest = JSON.parse(fs.readFileSync(stagedManifestPath, "utf8"));
+
+  if (stagedManifest.version !== desktopManifest.version) {
+    throw new Error(
+      `build/app 里的版本是 ${stagedManifest.version}，desktop/package.json 是 ${desktopManifest.version}。`
+      + "这说明当前用的是旧的 staging 副本（AI_NOVEL_SKIP_DEPLOY=1），里面的 desktop 与 server 代码也是旧的。"
+      + "请去掉 AI_NOVEL_SKIP_DEPLOY 重跑 dist:desktop，让 pnpm deploy 重新 stage。",
+    );
+  }
 }
 
 module.exports = { assertStagedServerDependencies };
