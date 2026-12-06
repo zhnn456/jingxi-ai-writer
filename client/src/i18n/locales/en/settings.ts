@@ -8,6 +8,7 @@ export default {
   knowledge: "Knowledge and styles",
   maintenance: "Desktop and maintenance",
   appearance: "Appearance and language",
+  license: "License and activation",
   appearanceDescription: "Choose the interface language, colors, and spacing that suit your writing sessions.",
   appearanceTitle: "Appearance",
   appearanceHint: "Your theme is saved on this device and does not affect novel content or task status.",

@@ -176,7 +176,7 @@ export default function ComicProjectPage() {
         <div className="flex items-start justify-between gap-4 flex-wrap">
           <div className="space-y-1.5">
             <div className="flex items-center gap-2 flex-wrap">
-              <h1 className="text-2xl font-bold tracking-tight">{project.title}</h1>
+              <h1 className="truncate text-2xl font-semibold tracking-tight">{project.title}</h1>
               <Badge variant={project.status === "outlined" || project.status === "scripted" ? "default" : "secondary"}>
                 {comicStatusLabel(project.status)}
               </Badge>

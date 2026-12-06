@@ -1,3 +1,14 @@
+# AI 小说创作工作台 / Whale Novel Studio
+一个帮助新手从灵感走到完整长篇的 AI Native 开源小说创作工作台；英文名由 **AI Novel Production Engine** 更新为 **Whale Novel Studio**。
+
+> **本仓库说明（修改版本）**
+>
+> 本仓库是「鲸喜AI写作」对应的开源源码，是 **Biz Novel Studio**（原名 AI Novel Writing Assistant 2）的**修改版本**，修改日期 2026-11-28。
+> 上游项目：https://github.com/ExplosiveCoderflome/AI-Novel-Writing-Assistant
+>
+> 本修改版本与原版存在差异，**不代表原版，也未获原项目维护者背书**；品牌、安装目录、授权方式（Keygate）与部分业务口径由本仓库维护者调整。
+> 许可：默认 AGPL-3.0-only，附加条款见 [NOTICE](./NOTICE)，商业授权见 [COMMERCIAL.md](./COMMERCIAL.md)。
+
 <p align="center">
   <img src="./desktop/builder/app-icon-128.png" alt="Biz Novel Studio 图标" width="88" height="88" />
 </p>
@@ -8,20 +19,23 @@
 <p align="center"><sub>Open-source AI novel writing assistant and long-form production studio.</sub></p>
 
 <p align="center">
-  <a href="https://biznovelstudio.com"><strong>🌐 项目官网｜使用文档、下载安装与更新说明</strong></a>
-</p>
-
-<p align="center">
   <a href="https://github.com/ExplosiveCoderflome/AI-Novel-Writing-Assistant/releases/latest"><img src="https://img.shields.io/github/v/release/ExplosiveCoderflome/AI-Novel-Writing-Assistant?style=flat-square&amp;label=Windows%20%E6%A1%8C%E9%9D%A2%E7%89%88&amp;color=17556b" alt="最新桌面版本" /></a>
   <a href="./LICENSE"><img src="https://img.shields.io/badge/License-AGPL--3.0-17556b?style=flat-square" alt="AGPL-3.0 许可证" /></a>
-  <a href="https://linux.do/"><img src="https://img.shields.io/badge/LINUX%20DO-%E7%A4%BE%E5%8C%BA-FDD835?style=flat-square&amp;labelColor=222" alt="LINUX DO 社区" /></a>
+  <a href="./package.json"><img src="https://img.shields.io/badge/Monorepo-pnpm%20workspace-3C873A?style=flat-square" alt="Monorepo · pnpm workspace" /></a>
 </p>
 
 <p align="center">
   <img src="https://img.shields.io/badge/Frontend-React%20%2B%20Vite-61DAFB?style=flat-square" alt="前端 · React + Vite" />
+  <img src="https://img.shields.io/badge/Backend-Express%20%2B%20Prisma-111827?style=flat-square" alt="后端 · Express + Prisma" />
   <img src="https://img.shields.io/badge/AI-LangChain-0EA5E9?style=flat-square" alt="AI · LangChain" />
   <img src="https://img.shields.io/badge/Agent-LangGraph-7C3AED?style=flat-square" alt="Agent · LangGraph" />
+</p>
+
+<p align="center">
+  <img src="https://img.shields.io/badge/Editor-Plate-7C3AED?style=flat-square" alt="编辑器 · Plate" />
+  <img src="https://img.shields.io/badge/Database-SQLite%20%2B%20PostgreSQL-111827?style=flat-square" alt="数据库 · SQLite + PostgreSQL" />
   <img src="https://img.shields.io/badge/RAG-Qdrant-E63946?style=flat-square" alt="向量检索 · Qdrant" />
+  <img src="https://img.shields.io/badge/Desktop-Electron-47848F?style=flat-square" alt="桌面端 · Electron" />
 </p>
 
 <p align="center">
@@ -30,12 +44,13 @@
 
 <p align="center">
   <a href="https://github.com/ExplosiveCoderflome/AI-Novel-Writing-Assistant/releases/latest"><strong>下载 Windows 桌面版</strong></a> ·
-  <a href="https://biznovelstudio.com">项目官网与文档</a> ·
+  <a href="https://explosivecoderflome.github.io/AI-Novel-Writing-Assistant/">项目介绍与文档</a> ·
   <a href="#快速开始">第一次使用</a> ·
   <a href="#源码运行">源码运行</a> ·
   <a href="https://github.com/ExplosiveCoderflome/AI-Novel-Writing-Assistant/issues">问题反馈</a>
 </p>
 
+**AI 小说创作工作台 / Whale Novel Studio** 是一个**面向长篇小说完成度的 AI 生产系统**。
 
 ---
 
@@ -43,48 +58,129 @@
 
 **桌面版适合直接开始写作；源码版适合开发和自行部署。** 模型需要使用你自己的 API 配置，知识库检索可按需启用。
 
-[最新更新](#最新更新) · [能做什么](#现在已经能做什么) · [导演版本与模式](#导演版本与运行模式) · [功能预览](#功能预览) · [文档导航](#文档导航) · [参与项目](#参与项目)
+[最新更新](#最新更新) · [能做什么](#现在已经能做什么) · [导演版本与模式](#导演版本与运行模式) · [Token 缓存优化](#token-缓存与调用优化) · [功能预览](#功能预览) · [文档导航](#文档导航) · [参与项目](#参与项目)
 
 ## 最新更新
 
-### 2026-12-05 · v0.9.0
+### 2026-11-28 · 0.7.0
+
+桌面版本 `0.7.0` 把「改稿」这件事做细了：不再只能整章重生成，而是能对着具体句子改、记住你不想要什么，并且让全书的口吻更像一个人写的。
 
 #### 新增
 
-- 自动导演问题处理策略新增「快速成稿（省用量）」预设：跳过重复写前复核，仅在出现高危硬伤、核心剧情缺口或质量分低于阈值时触发自动修文。
-- 桌面版可在「模型与厂商」单独配置 HTTP、HTTPS 或 SOCKS5 代理，本机与局域网内的 Ollama 等服务自动直连。
-- 新增英文原生起步创作资产库（英文题材基底、推进模式、写法模板与反 AI 规则），按创作语言分流展示并校准英文默认篇幅口径。
-- Demo 体验空间预置中英文各 1 本完整示例作品，新增常用服务商一键预设与即时「测试连接」按钮，访客无需 API Key 即可直接阅读、查看设定与导出。
+- **正文就地修改**：在正文里选中一句或一段直接改，AI 只动你圈的地方，其余原样保留；改过的地方会标出是 AI 改的还是你自己写的，满意后可以锁定定稿，后续生成不再覆盖。
+- **选段反馈与反例库**：读到不满意的段落，直接对它说哪里不对，这条会存成反例；后面再写同类桥段时自动避开，不用每次重复交代。
+- **角色资料 AI 编辑**：和 AI 讨论角色怎么改，确认后只更新角色卡，不会顺手改正文。
+- **知识库连接测试**：填完模型与知识库配置可以一键测通不通，失败时直接说卡在哪一步，不再只报一串英文错误码。
+- **跨章重复避让与去 AI 写法**：同一句式、口头禅和总结腔在相邻章节里反复出现时会被挑出来重写，减少「每章都来一遍」的复读感。
 
 #### 优化
 
-- 长篇自动创作流水线全面降本提效，默认链路下单章生产 Token 消耗大幅下降约一半：前置书/卷级稳定设定提升前缀缓存命中、合并章末时间线提取、复用既有章节规划与连续性核对、校准中文上下文预算、提升验收与资产提取容错，并将标点习惯与普通润色建议改为非阻断提醒，避免误触发整轮修文或后续章节重规划。
-- 重构导演工作台章节阅读区与资料区（故事规划、世界设定、伏笔与背包、角色总览与档案详情），统一全局低边框层次与轻量微交互动效。
-- 重制世界地图（羊皮纸等高线战略舆图、势力领地色晕、双图互跳与「AI 补齐地图方位与路线」）与角色关系图谱（防重叠短标签、邻域联动高亮、快搜定位与动态关系时间线）。
+- 大纲保存出错时的提示改成中文可读原因，能看出是引用对不上还是版本冲突。
+- 短篇流程增加表达审校环节，成稿前会先过一遍用词与语气。
+
+### 2026-11-26 · 0.6.4
+
+桌面版本 `0.6.4` 把密室诡计样本库放进了世界样本库，并让悬疑推理类小说在写作时真正用上它。
+
+#### 新增
+
+- **密室诡计库**：在世界样本库切到「密室诡计库」，可按八大门类、公平性和难度筛选 66 条手法，查看所需道具、成立条件和识破线索；28 个经典案例附谜面、解答核心与可借鉴点；另有公平性铁律、按需求选型和动笔前五问。
+- **悬疑写作自动引用**：题材为悬疑、推理、侦探或犯罪的书籍，生成正文时会自动带上样本库的铁律、手法编号和产出要求，减少密道、双胞胎这类取巧写法。
+
+#### 优化
+
+- 样本库继续支持在线更新，后续新增手法不用重装软件。
+
+### 2026-11-23 · 0.6.3
+
+桌面版本 `0.6.3` 把「开书 → 分阶段审稿 → 完稿检查」连成了一条完整的创作流水线。
+
+#### 新增
+
+- **故事星图开书**：每颗星都是一条灵感，可以从任意一颗星开书，也可以组合多颗。AI 会指出设定中的冲突，再给出两条不同的故事路线，可以分别讨论、逐项采纳，也能保留前几轮换一批。
+- **导演台分阶段审稿**：选定方向后，可逐人确认角色、逐卷讨论卷纲、再逐章调整任务、场景和正文。每次都能对照原稿选择改法，续写沿用已确认的稿子。
+- **全书完稿检查**：逐章检查正文和前后章衔接，带着原句和 AI 讨论，逐段采纳后导出全书 TXT。
+- **大纲搭档连续对话**：在阅读栏就能围绕人物、章纲和分卷连续讨论，核对旧版建议并逐项采纳；目录支持手动增删卷、章、人物、伏笔和设定。
+
+#### 优化
+
+- 导演台目录按卷、节奏段、章节和资料用途分组，右栏集中显示进度与下一步，宽屏可展开伏笔、背包和故事资料。
+- 角色关系图按人物定位分排，拖动时连线跟随，刷新后记住摆放位置；角色时间线区分计划与实际出场。
+- 多栏工作台可拖动分隔线并记住栏宽，顶部「全局菜单」就近展开分组导航。
+- 密室诡计样本库继续支持在线更新，不用重装软件就能拿到新手法。
+
+### 2026-11-20 · 0.6.2
+
+桌面版本 `0.6.2` 让密室诡计样本库可以单独更新——不用重装软件，就能拿到新手法、新案例。
+
+#### 新增
+
+- 样本库支持在线更新：软件在后台静默检查，有新版本时自动下载并在下次启动生效；不弹窗、不打断写作。
+- 更新有完整校验：内容被改动、下载中断或版本对不上时一律不落地，继续使用当前可用的那一版。
+- 保留上一版备份：新版本万一读不出来，会自动回退到上一版，不会出现打开就没资料的情况。
+- 支持分批推送与紧急停推：新内容先小范围放量，发现问题可以立刻停掉，不影响已经更新的用户。
+
+### 2026-11-22 · 上游 v0.8.12
+
+#### 新增
+
+- **故事星图与开书方向**。每颗星都是一条灵感，可以从一颗星开书，也可以组合多颗。AI 会指出设定中的冲突，再给出两条不同的故事路线。可以分别讨论、逐项采纳，也可以保留前几轮再换一批。
+- **导演 V2 分阶段审稿**。选用方向后，可逐人确认角色、逐卷讨论卷纲，再逐章调整任务、场景和正文。每次都能对照原稿选择修改，续写沿用确认稿。
+- **全书完稿检查**。逐章检查正文和前后章衔接，带着原句与 AI 讨论，逐段采纳改法后导出全书 TXT。
+- **大纲节奏与提示词**。大纲可按卷编排节奏段和章节，并将确认的章序带入开书。在「提示词管理 → 创作流程」可查阅、复制各步提示词，包括卷纲重点和相似章名调整，也可自定义开书方向和书名的生成规则。
+
+#### 优化
+
+- **选方向更直观**。书名下先看核心冲突，再并排比较「开篇看什么」和「后面追什么」。重拟书名时，会结合各自的故事看点和目标读者。
+- **大纲更容易接着写**。列表突出最近编辑的稿件；空列表提供想法起草、空白创建和导入入口。在阅读栏就能讨论人物、章纲和分卷，核对旧版建议并逐项采纳。
+- **导演台更好读**。目录按卷、节奏段、章节和资料用途分组，卷纲直接加粗关键冲突与转折。右栏集中显示进度和下一步，宽屏可展开伏笔、背包与故事资料，顶部菜单就近展开。
+- **人物图谱更好查**。关系图按人物定位分排，拖动时连线跟随，刷新后记住摆放位置，可随时恢复自动排列。角色时间线区分计划与实际出场，连续章节连成一段。
+- **工作区与运行记录**。多栏工作台可拖动分隔线并记住栏宽。运行记录可以加载更早的任务，从历史链接打开时会定位到对应记录。
 
 #### 修复
 
-- 修复旧作品切换至新版导演后发起「下一步创作」误报“已有进行中的创作”卡住的问题，并在确有活跃任务时直接提供查看与取消入口。
-- 修复顶栏语言切换对齐、模型下拉遮挡与小屏资产库目录截断问题。
+- 开书方向说明较长、模型回复较慢或短暂断网时，可继续生成或读取原任务结果。重试开书会沿用保存的设置，同一次开书只创建一本小说。
+- 逐阶段续写保留已确认的章节任务和场景，遇到待核对人物可直接处理。完稿意见可按原句定位，导出确认稿时保留缩进、空行和换行。
+- 切换世界手册或短剧分集时保留未保存的编辑。大纲遇到版本冲突时保留手改内容，晚返回的保存结果不会盖过新版。
 
-[查看完整更新历史](docs/releases/release-notes.md) · [角色功能开发计划](docs/plans/character-system-upgrade-plan.md) · [查看已发布的桌面安装包](https://github.com/ExplosiveCoderflome/AI-Novel-Writing-Assistant/releases/latest)
+### 2026-11-21 · 上游 v0.8.11
 
-正式桌面版以 GitHub Release 的 **v0.9.0** 五平台安装包为准。新包发布前，可从 [GitHub Releases](https://github.com/ExplosiveCoderflome/AI-Novel-Writing-Assistant/releases/latest) 下载当前正式版。`v0.8.14`、`v0.8.13`、`v0.8.12`、`v0.8.11`、`v0.8.10`、`v0.8.9`、`v0.8.8`、`v0.8.7` 和 `v0.8.6` 均提供完整五平台安装包，`v0.8.5` 亦为完整五平台，`v0.8.4` 缺 Windows 包，`v0.8.3` 标签曾推送但打包失败、无安装包，`v0.8.2` 附注标签也不对应可下载版本。功能与致谢见[完整更新历史](docs/releases/release-notes.md)。开发版功能需要在源码环境中验证。
+上游桌面版本 `v0.8.11`：大纲工作台支持连续对话与目录编辑，人物联动提案越界时只跳过无效项，其余修改仍可进入提案。
 
-## 赞助与支持
+#### 新增
 
-感谢以下赞助商对本项目的支持：
+- 在大纲工作台可以围绕一个人物连续与 AI 讨论，追问上一版提案的理由，或要求保留某段情节再调整卷章与伏笔。重新打开大纲可接着看讨论和历版提案，勾选采纳的修改会一起保存。接入工具提交的建议也在这里确认。
+- 应用更新后可继续打开大纲工作台，读取「大纲搭档」的对话记录，也能从空白大纲开始讨论。
+- 开书可按作者设定和剧情需要安排独角戏、双主角或多人群像。已有书籍沿用原阵容。补充角色时可填人数，也可交给 AI 推荐。简易书架支持展开完整角色名单。
+- 半自动导演可在同一次确认中切换角色或分卷，逐项修改后一起保存。
+- 开书时清空手填章数会恢复 AI 推荐，选择执行范围时也会解除此前的章数限制。
+- 取消章节任务单生成后，会停止后续的修订请求。
 
-<p align="center">
-  <a href="https://www.blacksmith.sh/"><img src="./assets/sponsors/blacksmith-powered.png" alt="CI powered by Blacksmith" height="72" /></a>
-  <a href="https://dartnode.com"><img src="./assets/sponsors/dartnode-powered.png" alt="Powered by DartNode" height="72" /></a>
-  <a href="https://www.vultr.com/"><img src="./assets/sponsors/vultr.svg" alt="Powered by Vultr" height="72" /></a>
-</p>
+#### 优化
 
-<p align="center">This project is tested with <a href="https://www.browserstack.com/">BrowserStack</a>. Documentation powered by <a href="https://mintlify.com">Mintlify</a>.</p>
+- 大纲目录支持手动添加卷、章、人物、伏笔和设定，也可按标题搜索。点关联内容即可在节点间跳转，未保存的修改会随草稿保留。
+- 从一个想法起草或调整整份大纲时，可以直接和「大纲搭档」聊天。回复逐段显示。可以展开模型返回的思考文字，讨论人物时可分开查看人物、卷章和伏笔的审阅过程。厂商只提供思考用量时会显示 token 数。退出后可接着上一版讨论，展开提案核对并采纳后才保存为新修订。
+- 在审阅区可切换对话、修订历史和已开启的章节反馈。手动反馈可按标题选择有摘要的章节。
+- 讨论人物时，个别审阅建议超出可改范围，只跳过那几条，其余修改照常进入提案；模型返回的提案格式有偏差时，也会按内容自动识别。
 
-<!-- Verified on DartNode: DNOS-0F4D2E99 -->
+### 2026-11-20 · 0.6.1
 
+桌面版本 `0.6.1` 让导演台能回头修正角色，也让整书世界设定更稳、更省额度。
+
+#### 新增
+
+- 导演工作台可以从下一章开始调整角色的状态、行动目标和成长弧，保存前能预览会影响哪些章节；已经写好的正文不会被改动。
+- 内置「密室诡计」样本库：写悬疑、推理事时可以直接引用一套成熟的密室写法参考。
+
+#### 优化
+
+- 整书世界设定默认从 12,000 Tokens 起步，写大设定时额度分配更合理；遇到额度不足或超时会自动再试一次，仍然不行时会把原因和可以调整的入口直接写在提示里。
+- 章节续写与首稿按模型路由分配输出额度，不再被固定的小额度截断。
+
+完整历史更新见 [版本更新说明](./docs/releases/release-notes.md)。
+
+---
 
 ## 现在已经能做什么
 
@@ -189,7 +285,36 @@ V2 单章默认上限为 **100,000 Tokens**，累计包含该章的生成、检�
 
 [常见问题](./docs/public/faq.md) · [故障排查](./docs/public/troubleshooting.md)
 
-模型、用量与写法等进阶配置可在作品创作过程中按需开启；具体操作见[模型设置](./docs/public/modules/system-settings.md)、[模型路由](./docs/public/modules/model-routing.md)与[项目文档站](https://explosivecoderflome.github.io/AI-Novel-Writing-Assistant/)。
+## Token 缓存与调用优化
+
+长篇创作会反复使用本书约定、写法与世界规则。工作台把可复用的规则和书级、卷级资料放在输入前部，再附上本章任务、当前状态与正文，为模型供应商复用相同前缀提供条件。缓存复用的是已处理过的输入，正文仍由模型基于本次任务生成。
+
+### 哪些部分做了优化
+
+- **稳定资料前置。** 表达规则、作品约定和适用的世界规则按复用范围组织；每次读取当前资料，修改设置后后续调用使用新内容。
+- **同章修文复用前缀。** 局部修文把本次修复重点放在同章资料和正文之后，资料与正文未变化时更容易复用前缀，同时保留写法、世界约束和秘密边界。
+- **有效审校结果复用。** 正文、创作约定、检查规则、模型与参数等相关条件一致时，复用有效的检查结果，减少相同请求的重复调用。这与厂商的输入缓存是两种机制。
+- **减少无效修文与复验。** 检查区分必须修复的缺口和普通表达建议，结合修改位置与实际效果处理局部问题，避免反复改整章；默认完成优先策略下，残余局部问题保留为质量提醒。
+
+### 不同步骤，复用空间不同
+
+| 步骤 | 可以复用的主要资料 | 必须随创作更新的内容 |
+| --- | --- | --- |
+| 章节规划 | 书级定位、作品约定、适用的卷级目标 | 本章任务、近期结果、人物状态 |
+| 正文生成 | 写法与表达规则、作品约定、适用的世界规则 | 上章接续、本章事件、场景和人物状态 |
+| 章节检查 | 检查标准、同章任务与约定 | 当前待检查正文与修文结果 |
+| 局部修文 | 本书写法、同章资料、未变化的正文 | 本次问题证据、修复重点和追加要求 |
+| 写后资料整理 | 抽取规则、确实未变化的相关资料 | 新正文、角色变化、资源与伏笔状态 |
+
+正文需要输入新的剧情和状态，这部分未命中是正常成本。首次调用、切换模型或通道、修改书级资料，也可能让命中量发生变化。优化效果应结合正文质量、输入命中与未命中 Tokens、输出 Tokens、调用次数和单章总用量一起判断。
+
+### 从哪里查看实际效果
+
+在本书 **“AI 用量”** 中筛选同一章节、步骤与模型，比较连续调用的输入、输出、命中和未命中 Tokens。也可以在 **AI 实况** 中查看正在执行的调用。
+
+**缓存命中与未命中都属于输入 Tokens，不在总用量之外重复相加。** 缓存统计以厂商实际返回为准，未提供的字段显示未知；缓存收益受厂商、模型与通道的机制影响，不能承诺固定命中率或节省比例。新建章节预算扣除已报告的有效命中量，原始调用总量仍完整保留，实际费用以厂商账单为准。
+
+面向开发者的详细边界见[模型输入缓存 Wiki](./docs/wiki/prompts/llm-input-cache.md)与[小说 AI 用量说明](./docs/wiki/workflows/novel-ai-usage.md)。
 
 ## 功能预览
 
@@ -329,7 +454,7 @@ V1 与 V2 分别编排这条链，已保存的小说资料可以复用。章节�
 | 原理、模块边界与开发规范 | [开发 Wiki](./docs/wiki/README.md) · [文档目录](./docs/README.md) · [协作规则](./AGENTS.md) |
 | 历史更新与后续方向 | [完整更新记录](./docs/releases/release-notes.md) · [当前路线图](./TASK.md) |
 
-也可以在[在线文档站](https://biznovelstudio.com)搜索模块与使用问题。
+也可以在[在线文档站](https://explosivecoderflome.github.io/AI-Novel-Writing-Assistant/)搜索模块与使用问题。
 
 ## 源码运行
 
@@ -337,7 +462,7 @@ V1 与 V2 分别编排这条链，已保存的小说资料可以复用。章节�
 
 | 项目 | 要求 |
 | --- | --- |
-| Node.js | `^24.0.0`，与根目录 `package.json` 一致 |
+| Node.js | `^20.19.0 \|\| ^22.12.0 \|\| >=24.0.0`，与根目录 `package.json` 一致 |
 | pnpm | `>=10.6.0`，仓库声明使用 `pnpm@10.6.0` |
 | 文本模型 | 至少一组可用 API 配置，可在启动后填写 |
 | 数据库 | 默认本地 SQLite；可通过服务端配置使用 PostgreSQL |
@@ -469,35 +594,24 @@ images/   功能预览与文档截图
 
 V2 内核位于 `server/src/modules/director/`，业务能力由应用层接入；V1 保留自己的编排模块。两者共用已保存的小说资产与底层章节能力，任务、恢复和版本归属独立管理。[版本隔离规则](./docs/wiki/workflows/director-version-isolation.md) · [模块边界](./docs/wiki/architecture/module-boundaries.md) · [章节生产链](./docs/wiki/workflows/chapter-production-chain.md)
 
-## 相关项目
-
-- [Ani Book Skill](https://github.com/ExplosiveCoderflome/ani-book-skill)：面向 Codex 的长篇中文小说生产 Skill。如果你习惯在编程工具里工作，可以把开书、拆书、规划、正文与修订交给 Codex 按 Skill 流程推进，产物保存在本地 Markdown / YAML 文件中，可直接阅读、编辑和备份。
-
 ## 参与项目
 
 欢迎通过 [Issues](https://github.com/ExplosiveCoderflome/AI-Novel-Writing-Assistant/issues)反馈问题，或提交 Pull Request。优先关注连续生成与恢复、新手开书体验、长篇一致性和可追溯的模型用量。反馈时附上使用版本、所选导演与模式、操作步骤和相关日志，会更容易定位问题。
 
 提交贡献前请阅读 [CONTRIBUTING.md](./CONTRIBUTING.md) 与 [CLA.md](./CLA.md)，并说明第三方代码、素材及其许可证。感谢参与测试、提出建议和提交修复的朋友，也感谢贡献者 [@ystyleb](https://github.com/ystyleb)。
 
-### 友情链接
-
-<p align="center">
-  <a href="https://linux.do/"><img src="https://img.shields.io/badge/LINUX%20DO-%E7%A4%BE%E5%8C%BA-FDD835?style=flat-square&amp;labelColor=222" alt="LINUX DO 社区" /></a>
-</p>
-
-<p align="center">
-  <a href="https://linux.do/"><strong>LINUX DO</strong></a>
-  ·
-  <a href="https://linux.do/t/topic/2738271">本项目讨论帖</a>
-</p>
-
 ### 交流与支持
 
-想交流创作体验、自动导演或项目开发，可以扫码加入 QQ 群 **Ai创作交流群（QQ 群号：238609090）**。如果工作台对你有帮助，也欢迎支持持续开发与维护。
+<details>
+<summary><strong>展开：QQ 交流群与支持项目</strong></summary>
+
+想交流创作体验、自动导演或项目开发，可以扫码加入 QQ 群。如果工作台对你有帮助，也欢迎支持持续开发与维护。
 
 | QQ 交流群 | 支持项目（支付宝） |
 | --- | --- |
 | <img src="./images/群2.png" alt="QQ 群二维码" width="240" /> | <img src="./images/c838dd8eb412d6fde536b2a43f53e95.jpg" alt="支付宝支持二维码" width="240" /> |
+
+</details>
 
 ### 在 Codex 中创作：Ani Book Skill
 
@@ -505,10 +619,10 @@ V2 内核位于 `server/src/modules/director/`，业务能力由应用层接入�
 
 ## License
 
-本项目默认基于 [GNU AGPL-3.0-only](./LICENSE) 授权，附加条款（署名、修改版标识、商标）见 [NOTICE](./NOTICE)。
+本项目采用双许可证授权模式：
 
-- 遵守 AGPL-3.0 即可免费使用，包括商用。以网络服务形式提供修改版时，须向用户公开修改后的源码，并保留 NOTICE 要求的署名。
-- 无法或不希望遵守上述义务的，可申请商业授权，详见 [COMMERCIAL.md](./COMMERCIAL.md)。
+- 默认基于 GNU Affero General Public License v3.0（AGPLv3）授权，详见 [LICENSE](./LICENSE)；归属与附加说明见 [NOTICE](./NOTICE)。
+- 服务型商用：将本项目或其修改版本作为后端，以 SaaS、托管等形式向第三方提供服务，须通过作者获取商业授权许可。
 - 新贡献默认按 [CLA.md](./CLA.md) 提交，可随项目按 AGPL-3.0-only 分发，也可纳入维护者另行提供的商业授权。
 
-[贡献与授权说明](./CONTRIBUTING.md)
+[贡献与授权说明](./CONTRIBUTING.md) · [LINUX DO](https://linux.do/)

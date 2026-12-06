@@ -97,6 +97,22 @@ export function presentApiError(status: number | undefined, body: Partial<ApiRes
   title: string; description?: string; isGenericServerError: boolean;
 } {
   if (!status) return {title: i18n.t(["ECONNABORTED", "ETIMEDOUT"].includes(transportCode ?? "") ? "requestTimeout" : "networkUnavailable", {ns: "errors"}), isGenericServerError: false};
+  // 我方商业化改造：授权拦截的错误不要露出内部错误码，直接告诉用户去哪激活、怎么继续。
+  const licenseCode = (body?.error as {code?: string} | undefined)?.code ?? (body?.code as string | undefined);
+  if (licenseCode === "LICENSE_REQUIRED") {
+    return {
+      title: "需要激活后才能创作",
+      description: "到「设置 → 授权与激活」点「免费领取 7 天试用」，填邮箱收授权码后粘贴激活即可，全部功能开放。",
+      isGenericServerError: false,
+    };
+  }
+  if (licenseCode === "LICENSE_CHAPTER_LIMIT") {
+    return {
+      title: "本书的体验额度已用完",
+      description: "到「设置 → 授权与激活」激活后可继续生成；已写的章节仍可正常修改和导出。",
+      isGenericServerError: false,
+    };
+  }
   const rawTitle = typeof body?.error === "string" && body.error ? body.error : undefined;
   const rawDetail = typeof body?.message === "string" ? body.message : undefined;
   const codeKey = body?.code && Object.hasOwn(ERROR_CODES, body.code) ? ERROR_CODES[body.code] : undefined;

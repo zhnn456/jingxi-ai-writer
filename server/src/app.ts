@@ -21,6 +21,8 @@ import { TimelineFinalizationStore } from "./modules/timeline";
 import { errorHandler } from "./middleware/errorHandler";
 import { authMiddleware, establishAccessSession } from "./middleware/auth";
 import { loadProviderApiKeys } from "./llm/factory";
+import { startModelDirectorySync } from "./llm/remoteModelDirectory";
+import { startLicenseHeartbeat } from "./modules/license/bookUsageSync";
 import astrologyRouter from "./routes/astrology";
 import agentCatalogRouter from "./routes/agentCatalog";
 import agentRunsRouter from "./routes/agentRuns";
@@ -74,6 +76,9 @@ import {
 } from "./services/bootstrap/SystemResourceBootstrapService";
 import { initializeRagSettingsCompatibility } from "./services/settings/RagCompatibilityBootstrapService";
 import onboardingRoutes from "./modules/setup/onboarding/http/onboardingRoutes";
+import licenseRoutes from "./modules/license/http/licenseRoutes";
+import accountRoutes from "./modules/account/http/accountRoutes";
+import feedbackRoutes from "./modules/feedback/http/feedbackRoutes";
 import { qualityDebtSettingsService } from "./services/settings/QualityDebtSettingsService";
 import { marketRadarService } from "./modules/marketRadar/application/MarketRadarService";
 import { DirectorWorker } from "./workers/directorWorker";
@@ -144,6 +149,7 @@ export function createApp() {
   app.use("/api/manuscripts/imports",express.json({limit:"30mb"}));
   app.use(express.json({ limit: jsonBodyLimit }));
 
+  // 全局鉴权：先查远程访问令牌（上游，可选），再查授权门禁（我方，浏览放行、生成类写操作需已激活）
   app.use("/api", authMiddleware);
   if (isDemoSandbox()) app.use("/api", demoRequestPolicy);
   app.get("/api/runtime/capabilities", (_req, res) => {
@@ -240,6 +246,9 @@ export function createApp() {
   app.use("/api/settings", settingsRouter);
   app.use("/api", onboardingRoutes);
   app.use("/api/astrology", astrologyRouter);
+  app.use("/api/license", licenseRoutes);
+  app.use("/api/account", accountRoutes);
+  app.use("/api/feedback", feedbackRoutes);
   if (parseEnvFlag(process.env.DIRECTOR_NEXT_ENABLED, true)) {
     const { getDirectorProductionServices } = require("./app/director/services") as typeof import("./app/director/services");
     const { mountDirectorNext } = require("./modules/director/http") as typeof import("./modules/director/http");
@@ -415,6 +424,13 @@ function initializeBackgroundServices(): BackgroundServicesHandle {
     console.warn("数据库中的模型密钥加载失败，已回退到环境变量。", error);
   });
 
+  // 推荐模型目录：缓存先顶上，再联网刷新，之后每 6 小时自动同步。
+  startModelDirectorySync();
+
+  // 授权心跳：每 30 分钟联网 verify（刷新 Keygate 后台的「最后验证时间」）并做额度对账，
+  // 吊销/解绑半小时内生效，重装用户也能立刻拉回真实剩余章数。
+  const stopLicenseHeartbeat = startLicenseHeartbeat();
+
   void ensureSystemResourceStarterData()
     .then((systemResourceReport) => {
       if (hasSystemResourceBootstrapChanges(systemResourceReport)) {
@@ -438,6 +454,7 @@ function initializeBackgroundServices(): BackgroundServicesHandle {
 
   return {
     stop: async () => {
+      stopLicenseHeartbeat();
       feishuChannel.stop();
       stopPayloadRetention();
       stopManuscriptWorker?.();

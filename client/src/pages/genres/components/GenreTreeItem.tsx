@@ -54,6 +54,9 @@ export default function GenreTreeItem({
                 <span className="rounded-md border border-border/70 bg-muted/30 px-2 py-0.5 text-[11px] text-muted-foreground">
                   {node.novelCount > 0 ? uiI18n.t("usedByNovelCount", {ns: "genres", novelCount: uiTextValue((node.novelCount), "template")}) : uiI18n.t("noLinkedNovels", {ns: "genres"})}
                 </span>
+                {node.profileJson?.trim() ? (
+                  <span className="rounded-md border border-primary/30 bg-primary/10 px-2 py-0.5 text-[11px] text-primary">已丰富</span>
+                ) : null}
                 {node.childCount > 0 ? (
                   <span className="rounded-md border border-border/70 bg-muted/30 px-2 py-0.5 text-[11px] text-muted-foreground"><UiText namespace="genres" messageKey="directChildCount" values={{childCount: (node.childCount)}} /></span>
                 ) : null}

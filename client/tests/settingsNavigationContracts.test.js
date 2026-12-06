@@ -11,6 +11,7 @@ test("设置路由提供独立页面与模型路由配置", async () => {
   assert.match(source, /path: "settings\/director", element: <DirectorSettingsPage \/>/);
   assert.match(source, /path: "settings\/knowledge", element: <KnowledgeSettingsPage \/>/);
   assert.match(source, /path: "settings\/maintenance", element: <MaintenanceSettingsPage \/>/);
+  // 旧模型路由链接仍然可用：落到独立的「模型路由管理」页，不再重定向到模型与厂商页。
   assert.match(source, /path: "settings\/model-routes", element: <ModelRoutesSettingsPage \/>/);
 });
 

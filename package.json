@@ -34,6 +34,7 @@
     "db:studio": "pnpm --filter @ai-novel/server db:studio",
     "build": "pnpm --filter @ai-novel/shared build && pnpm --filter @ai-novel/server build && pnpm --filter @ai-novel/client build",
     "build:site": "pnpm --filter @ai-novel/site build",
+    "obfuscate:server": "node desktop/scripts/obfuscate-server-dist.cjs server/dist",
     "check:docs-manifest": "node scripts/check-docs-manifest.cjs",
     "build:desktop": "pnpm --filter @ai-novel/desktop build",
     "build:desktop:all": "node desktop/scripts/packaging/build-desktop.cjs",
@@ -61,6 +62,7 @@
     "test:all": "pnpm --filter @ai-novel/server test:all && pnpm --filter @ai-novel/client test",
     "test:pg-live": "node scripts/acceptance/pg-cloud-harness.cjs",
     "test:release-guards": "node --test desktop/tests/*.test.cjs scripts/tests/*.test.cjs",
+    "test:visual": "node scripts/tests/visual-typography.test.cjs",
     "lint": "pnpm --filter @ai-novel/shared lint && pnpm --filter @ai-novel/server lint && pnpm --filter @ai-novel/client lint",
     "prisma:deploy:postgres": "node scripts/deploy-prisma-postgres.cjs"
   },
@@ -78,6 +80,7 @@
   },
   "devDependencies": {
     "concurrently": "^9.2.5",
+    "javascript-obfuscator": "^5.9.1",
     "tsrs": "7.1.0-beta.tsrs4",
     "typescript": "7.1.0-beta",
     "typescript-legacy": "npm:typescript@5.9.3"

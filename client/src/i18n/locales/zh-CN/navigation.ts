@@ -1,5 +1,5 @@
 export default {
-  brand: "AI 小说创作工作台",
+  brand: "鲸喜AI写作",
   brandLabel: "工作台标识",
   globalMenu: "全局菜单",
   projectNavigation: "项目导航",
@@ -29,6 +29,8 @@ export default {
   tasks: "运行记录",
   followUps: "导演跟进",
   settings: "系统设置",
+  feedback: "客服反馈",
+  license: "授权与激活",
   prompts: "提示词管理",
   expand: "展开导航栏",
   collapse: "收起导航栏",

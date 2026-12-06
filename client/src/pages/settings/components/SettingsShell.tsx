@@ -1,9 +1,9 @@
 import type { ReactNode } from "react";
-import { BookOpenCheck, Bot, Database, MonitorCog, Palette, Route, SlidersHorizontal, type LucideIcon } from "lucide-react";
+import { BookOpenCheck, Bot, Database, MonitorCog, Palette, Route, ShieldCheck, SlidersHorizontal, type LucideIcon } from "lucide-react";
 import { NavLink } from "react-router-dom";
 import { cn } from "@/lib/utils";
 import { useTranslation } from "@/i18n";
-type SettingsNavigationKey = "overview" | "models" | "modelRoutes" | "director" | "knowledge" | "maintenance" | "appearance";
+type SettingsNavigationKey = "overview" | "models" | "modelRoutes" | "director" | "knowledge" | "maintenance" | "appearance" | "license";
 
 const items: Array<{to: string; label: SettingsNavigationKey; icon: LucideIcon; end?: boolean}> = [
   { to: "/settings", label: "overview", icon: SlidersHorizontal, end: true },
@@ -13,6 +13,7 @@ const items: Array<{to: string; label: SettingsNavigationKey; icon: LucideIcon; 
   { to: "/settings/knowledge", label: "knowledge", icon: Database },
   { to: "/settings/maintenance", label: "maintenance", icon: MonitorCog },
   { to: "/settings/appearance", label: "appearance", icon: Palette },
+  { to: "/settings/license", label: "license", icon: ShieldCheck },
 ];
 
 export function SettingsShell(props: { title: string; description: string; children: ReactNode }) {

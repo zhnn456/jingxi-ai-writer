@@ -1,11 +1,11 @@
 {
   "name": "@ai-novel/desktop",
-  "version": "0.9.0",
+  "version": "0.8.0",
   "private": true,
   "license": "AGPL-3.0-only",
-  "author": "Biz Studio",
-  "description": "Windows desktop runtime for Biz Novel Studio",
-  "productName": "Biz Novel Studio",
+  "author": "鲸喜AI写作",
+  "description": "Windows desktop runtime for 鲸喜AI写作",
+  "productName": "鲸喜AI写作",
   "main": "dist/main.js",
   "files": [
     "dist"
@@ -20,6 +20,7 @@
   },
   "dependencies": {
     "@ai-novel/server": "workspace:*",
+    "@img/sharp-win32-x64": "^0.35.1",
     "better-sqlite3": "^12.11.1",
     "electron-updater": "^6.8.11"
   },

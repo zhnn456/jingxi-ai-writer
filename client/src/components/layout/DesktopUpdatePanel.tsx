@@ -8,6 +8,7 @@ import { toast } from "@/components/ui/toast";
 import {
   checkForDesktopUpdates,
   bundleDesktopLogs,
+  downloadDesktopUpdate,
   quitAndInstallDesktopUpdate,
   type DesktopUpdaterSnapshot,
 } from "@/lib/desktop";
@@ -42,17 +43,30 @@ export default function DesktopUpdatePanel({ updater, showEnvironment = true }: 
   const showDownloadButton = updater.status === "update-available";
   const showInstallButton = updater.status === "downloaded";
   const showCheckButton = updater.status !== "downloading" && !showDownloadButton && !showInstallButton;
+  const releaseNotesItems = (updater.releaseNotes ?? "")
+    .split("\n")
+    .map((line) => line.trim())
+    .filter((line) => line.length > 0);
+  const showReleaseNotes = releaseNotesItems.length > 0 && (updater.status === "update-available" || updater.status === "downloaded");
 
-  const runAction = async (action: "check" | "install") => {
+  const runAction = async (action: "check" | "download" | "install") => {
     setIsBusy(true);
     try {
       if (action === "install") {
         await quitAndInstallDesktopUpdate();
+      } else if (action === "download") {
+        await downloadDesktopUpdate();
       } else {
         await checkForDesktopUpdates();
       }
     } catch {
-      toast.error(action === "install" ? "未能重启安装，请稍后重试。" : "未能完成版本检查，请确认网络连接后重试。");
+      toast.error(
+        action === "install"
+          ? "未能重启安装，请稍后重试。"
+          : action === "download"
+            ? "下载更新失败，请确认网络连接后重试。"
+            : "未能完成版本检查，请确认网络连接后重试。",
+      );
     } finally {
       setIsBusy(false);
     }
@@ -95,6 +109,19 @@ export default function DesktopUpdatePanel({ updater, showEnvironment = true }: 
 
       <div className="rounded-xl border bg-muted/20 p-4">
         <p className="text-sm leading-6 text-muted-foreground">{getDesktopUpdaterHint(updater)}</p>
+        {showReleaseNotes ? (
+          <div className="mt-3 rounded-xl border bg-background/60 p-3">
+            <div className="text-xs font-semibold text-foreground">本次更新内容</div>
+            <ul className="mt-1.5 space-y-1.5 text-xs leading-5 text-muted-foreground">
+              {releaseNotesItems.map((note, index) => (
+                <li key={index} className="flex gap-1.5">
+                  <span aria-hidden="true" className="shrink-0">·</span>
+                  <span>{note}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+        ) : null}
         {typeof updater.progressPercent === "number" ? (
           <div className="mt-3 space-y-1.5">
             <div className="flex items-center justify-between text-xs text-muted-foreground">
@@ -130,7 +157,7 @@ export default function DesktopUpdatePanel({ updater, showEnvironment = true }: 
           </Button>
         ) : null}
         {showDownloadButton ? (
-          <Button type="button" disabled={isBusy} onClick={() => void runAction("check")}>
+          <Button type="button" disabled={isBusy} onClick={() => void runAction("download")}>
             <Download className="h-4 w-4" aria-hidden="true" />
             {uiI18n.t("downloadUpdate", {ns: "layout"})}</Button>
         ) : null}

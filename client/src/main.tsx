@@ -9,6 +9,7 @@ import { BrowserRouter, HashRouter } from "react-router-dom";
 import "highlight.js/styles/github.css";
 import DesktopBootstrapBoundary from "./components/layout/DesktopBootstrapBoundary";
 import ServerStartupGate from "./components/layout/ServerStartupGate";
+import { NoticeCenter, StartupGuide } from "./components/notice";
 import AccessTokenGate from "./components/layout/AccessTokenGate";
 import { APP_RUNTIME } from "./lib/constants";
 import AppRouter from "./router";
@@ -27,7 +28,12 @@ const queryClient = new QueryClient({
 
 const AppRouterProvider = APP_RUNTIME === "desktop" ? HashRouter : BrowserRouter;
 
-ReactDOM.createRoot(document.getElementById("root")!).render(
+const root = ReactDOM.createRoot(document.getElementById("root")!, {
+  onUncaughtError: (error, errorInfo) => {
+    console.error("ROOT_UNCAUGHT_STACK", error, errorInfo?.componentStack);
+  },
+});
+root.render(
   <React.StrictMode>
     <ThemeProvider>
       <QueryClientProvider client={queryClient}>
@@ -35,6 +41,8 @@ ReactDOM.createRoot(document.getElementById("root")!).render(
           <DesktopBootstrapBoundary>
             <ServerStartupGate>
               <AccessTokenGate><AppRouter /></AccessTokenGate>
+              <StartupGuide />
+              <NoticeCenter />
             </ServerStartupGate>
           </DesktopBootstrapBoundary>
           <Toaster />

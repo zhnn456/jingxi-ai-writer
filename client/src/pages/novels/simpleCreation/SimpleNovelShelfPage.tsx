@@ -207,7 +207,7 @@ export default function SimpleNovelShelfPage() {
                   </span>
                   <div className="min-w-0">
                     <div className="flex flex-wrap items-center gap-2">
-                      <h1 className="truncate text-2xl font-semibold tracking-tight text-foreground sm:text-3xl">{shelf.novel.title}</h1>
+                      <h1 className="truncate text-2xl font-semibold leading-tight tracking-tight text-foreground">{shelf.novel.title}</h1>
                       <DirectorVersionControl novelId={id!} version="v1" />
                       <Badge variant="outline">{uiI18n.t("simpleModeReadingShelf", {ns: "simpleCreation"})}</Badge>
                     </div>

@@ -34,6 +34,10 @@ const routedPaths = [
   "/settings/director",
   "/settings/knowledge",
   "/settings/maintenance",
+  "/settings/appearance",
+  "/settings/license",
+  "/feedback",
+  "/account",
   "/settings",
   "/worlds",
   "/worlds/generator",
@@ -90,6 +94,10 @@ test("mobile more menu contains all non-primary registered pages", () => {
       "/worlds/generator",
       "/prompt-workbench",
       "/settings",
+      "/settings/appearance",
+      "/settings/license",
+      "/account",
+      "/feedback",
     ],
   );
 });

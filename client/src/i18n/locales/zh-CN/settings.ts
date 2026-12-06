@@ -8,6 +8,7 @@ export default {
   knowledge: "知识库与写法",
   maintenance: "桌面与维护",
   appearance: "外观与语言",
+  license: "授权与激活",
   appearanceDescription: "选择适合长时间创作的界面语言、颜色和显示密度。",
   appearanceTitle: "界面外观",
   appearanceHint: "主题只保存在当前设备，不会影响小说内容和任务状态。",

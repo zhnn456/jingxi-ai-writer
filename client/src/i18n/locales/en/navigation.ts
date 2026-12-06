@@ -1,5 +1,5 @@
 export default {
-  brand: "AI Novel Studio",
+  brand: "Jingxi AI Writer",
   brandLabel: "Workspace logo",
   globalMenu: "Menu",
   projectNavigation: "Project",
@@ -29,6 +29,8 @@ export default {
   tasks: "Run History",
   followUps: "Director follow-ups",
   settings: "Settings",
+  feedback: "Support",
+  license: "License",
   prompts: "Prompt management",
   expand: "Expand navigation",
   collapse: "Collapse navigation",

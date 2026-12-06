@@ -1,10 +1,10 @@
 import type { UiMessage } from "@ai-novel/shared/types/api";
 import UiText from "@/components/i18n/LocalizedText";
 import { i18n as uiI18n, useTranslation as useUiTranslation, toUiText as uiTextValue } from "@/i18n";
-import { useMemo, useState } from "react";
-import { Plus, PlugZap, ServerCog, Sparkles } from "lucide-react";
+import { useEffect, useMemo, useState } from "react";
+import { Plus, PlugZap, RefreshCw, ServerCog, Sparkles } from "lucide-react";
 import type { LLMProvider, ReasoningEffort } from "@ai-novel/shared/types/llm";
-import type { APIKeyStatus, ProviderBalanceStatus } from "@/api/settings";
+import { getModelDirectoryMeta, refreshModelDirectory, type APIKeyStatus, type ModelDirectoryMeta, type ProviderBalanceStatus } from "@/api/settings";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
@@ -55,6 +55,25 @@ export default function ProviderSettingsSection(props: {
     removingProvider,
   } = props;
   const [isAddProviderOpen, setIsAddProviderOpen] = useState(false);
+  // 推荐模型目录：缓存先顶上，后台每 6 小时由服务端自动同步；这里只展示状态并允许手动刷新。
+  const [directoryMeta, setDirectoryMeta] = useState<ModelDirectoryMeta | null>(null);
+  const [isDirectorySyncing, setIsDirectorySyncing] = useState(false);
+  useEffect(() => {
+    void getModelDirectoryMeta()
+      .then((response) => setDirectoryMeta(response.data ?? null))
+      .catch(() => undefined);
+  }, []);
+  const syncDirectory = async () => {
+    setIsDirectorySyncing(true);
+    try {
+      const response = await refreshModelDirectory();
+      setDirectoryMeta(response.data ?? null);
+    } catch {
+      // 同步失败保留上一次清单，页面只提示离线。
+    } finally {
+      setIsDirectorySyncing(false);
+    }
+  };
   const balanceMap = new Map(balances.map((item) => [item.provider, item]));
   const viewModels: ProviderCardViewModel[] = providers.map((provider) => {
     const balance = balanceMap.get(provider.provider);
@@ -99,6 +118,19 @@ export default function ProviderSettingsSection(props: {
               <Badge variant={visibleViewModels.length ? "default" : "outline"}><UiText namespace="settingsPages" messageKey="availableConnections" values={{length: (visibleViewModels.length)}} /></Badge>
             </div>
           <CardDescription className={AUTO_DIRECTOR_MOBILE_CLASSES.wrapText}>{uiI18n.t("addAWorkingTextModelToStartWritingConfigure", {ns: "settingsPages"})}</CardDescription>
+          <div className="flex flex-wrap items-center gap-2 text-xs text-muted-foreground">
+            <span>推荐模型目录{directoryMeta?.updatedAt ? ` · 更新于 ${directoryMeta.updatedAt.slice(0, 10)}` : " · 待同步"}</span>
+            <button
+              type="button"
+              className="inline-flex items-center gap-1 text-primary underline-offset-4 hover:underline disabled:opacity-60"
+              onClick={() => void syncDirectory()}
+              disabled={isDirectorySyncing}
+            >
+              <RefreshCw className={cn("h-3 w-3", isDirectorySyncing && "animate-spin")} />
+              {isDirectorySyncing ? "同步中…" : "立即同步"}
+            </button>
+            {directoryMeta && directoryMeta.online === false ? <span className="text-amber-700">离线，使用上次清单</span> : null}
+          </div>
           </div>
         </div>
         <div className="flex flex-wrap gap-2">

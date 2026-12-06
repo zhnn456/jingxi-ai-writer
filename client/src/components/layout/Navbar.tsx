@@ -8,11 +8,10 @@ import GlobalNavigationMenu from "./navigation/GlobalNavigationMenu";
 import BlgCelebration from "@/components/layout/BlgCelebration";
 import DesktopBrandMark from "@/components/layout/DesktopBrandMark";
 import LiveExecutionDialog from "@/components/liveExecution/LiveExecutionDialog";
-import ProjectHomepageLink from "@/components/layout/ProjectHomepageLink";
+import LicenseStatusBadge from "@/components/license/LicenseStatusBadge";
 import ThemeToggle from "@/components/theme/ThemeToggle";
 import LanguageSelect from "@/components/i18n/LanguageSelect";
 import { useTranslation } from "@/i18n";
-import DesktopReleaseNotesDialog from "@/components/layout/DesktopReleaseNotesDialog";
 import { useDemoSession } from "@/components/layout/demo/DemoRuntime";
 import { Button } from "@/components/ui/button";
 import {
@@ -55,12 +54,11 @@ export default function Navbar(props: NavbarProps) {
         </button>
         <div className="flex min-w-0 flex-col leading-tight">
           <div className="flex min-w-0 items-center gap-1.5">
-            <span className="min-w-0 truncate text-sm font-semibold">{t("brand")}</span>
+            <span className="min-w-0 truncate text-sm font-semibold">鲸喜AI写作</span>
             <AppVersionBadge />
-            <DesktopReleaseNotesDialog />
-            <ProjectHomepageLink />
+            <LicenseStatusBadge />
           </div>
-          <span className="hidden truncate text-[11px] text-muted-foreground sm:block">Biz Novel Studio</span>
+          <span className="hidden truncate text-[11px] text-muted-foreground sm:block">Jingxi AI Writer</span>
         </div>
       </div>
       <div className="flex shrink-0 items-center gap-2 sm:gap-3">
