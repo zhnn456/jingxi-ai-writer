@@ -104,7 +104,7 @@ export function HomeNextActionPanel(props: {
 
             <div className="mt-5 max-w-4xl">
               <p className="text-sm text-muted-foreground">{i18n.t("writing", {ns: "home"})}</p>
-              <h1 className="mt-1 break-words text-3xl font-semibold leading-tight tracking-[-0.025em] text-foreground sm:text-4xl">《{novel.title}》</h1>
+              <h1 className="mt-1 break-words text-2xl font-semibold leading-tight tracking-tight text-foreground">《{novel.title}》</h1>
               <div className="mt-5 flex items-start gap-3 rounded-2xl bg-background/80 px-4 py-3.5 backdrop-blur-sm transition-colors duration-150">
                 <span className="mt-0.5 flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-primary text-primary-foreground">
                   <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
@@ -206,7 +206,7 @@ function StarterPanel(props: { action: HomeNextAction }) {
             {props.action.eyebrow}
           </div>
           <div className="mt-5">
-            <h1 className="max-w-3xl text-3xl font-semibold leading-tight tracking-[-0.025em] sm:text-4xl">{i18n.t("starterTitle", {ns: "home"})}</h1>
+            <h1 className="max-w-3xl text-2xl font-semibold leading-tight tracking-tight">{i18n.t("starterTitle", {ns: "home"})}</h1>
             <p className="mt-4 max-w-2xl text-sm leading-7 text-muted-foreground">{props.action.description}</p>
           </div>
           <div className="mt-6 inline-flex items-start gap-3 rounded-2xl bg-background/85 px-4 py-3 text-sm leading-6 text-muted-foreground">

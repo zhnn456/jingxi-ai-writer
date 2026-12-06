@@ -1,6 +1,6 @@
 export default {
-  appTitle: "AI 小说创作工作台",
-  splashDescription: "Biz Novel Studio 正在准备本地写作引擎。",
+  appTitle: "鲸喜AI写作",
+  splashDescription: "鲸喜AI写作 正在准备本地写作引擎。",
   startingWorkspace: "正在启动桌面工作区",
   preparingRuntime: "正在准备本地写作服务和工作区。",
   startingEngine: "正在启动本地写作引擎",

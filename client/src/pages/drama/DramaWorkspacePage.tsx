@@ -3,7 +3,8 @@ import { i18n as uiI18n, useTranslation as useUiTranslation } from "@/i18n";
 import { useMemo, useState, type ReactElement } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
-import { ArrowRight, BookOpenText, FileText, Layers3, Lightbulb, ListVideo, Plus, RefreshCw, Sparkles } from "lucide-react";
+import { ArrowRight, BookOpenText, Clapperboard, FileText, Layers3, Lightbulb, ListVideo, Plus, RefreshCw, Sparkles } from "lucide-react";
+import { PageHeader } from "@/components/layout/PageHeader";
 import {
   assembleDramaSourceBundle,
   createDramaProject,
@@ -294,10 +295,11 @@ export default function DramaWorkspacePage() {
 
   return (
     <div className="space-y-5">
-      <div className="space-y-2">
-        <h1 className="text-2xl font-semibold tracking-normal">{uiI18n.t("dramaWorkspaceTitle", {ns: "drama"})}</h1>
-        <p className="max-w-3xl text-sm text-muted-foreground">{uiI18n.t("dramaWorkspaceIntro", {ns: "drama"})}</p>
-      </div>
+      <PageHeader
+        icon={Clapperboard}
+        title={uiI18n.t("dramaWorkspaceTitle", {ns: "drama"})}
+        description={uiI18n.t("dramaWorkspaceIntro", {ns: "drama"})}
+      />
 
       <div className="grid gap-4 xl:grid-cols-[minmax(320px,420px)_1fr]">
         <Card className="rounded-lg">

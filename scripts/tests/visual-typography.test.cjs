@@ -107,7 +107,7 @@ const h1Allowlist = new Set([
   "client/src/pages/novels/autoDirector/AutoDirectorCreatePage.tsx",
   "client/src/pages/novels/autoDirector/StageIdea.tsx",
   "client/src/pages/novels/components/list/NovelListHeader.tsx",
-  "client/src/pages/novels/components/NovelProductionExperienceHandoff.tsx",
+  "client/src/pages/novels/components/directorWorkspace/handoff/NovelProductionExperienceHandoff.tsx",
   "client/src/pages/novels/NovelCreate.tsx",
   "client/src/pages/novels/NovelPreview.tsx",
   "client/src/pages/novels/simpleCreation/SimpleNovelShelfPage.tsx",

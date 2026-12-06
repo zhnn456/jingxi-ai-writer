@@ -7,6 +7,8 @@ import { Link } from "react-router-dom";
 import { listDirectorRuns, listLegacyDirectorRuns } from "@/api/directorNext";
 import { queryKeys } from "@/api/queryKeys";
 import { Button } from "@/components/ui/button";
+import { PageHeader } from "@/components/layout/PageHeader";
+import { History } from "lucide-react";
 import {directorPollInterval} from "./polling";
 
 export default function DirectorRunHistoryPage() {
@@ -16,10 +18,12 @@ export default function DirectorRunHistoryPage() {
   const legacy = useQuery({queryKey:["legacyDirectorHistory"],queryFn:listLegacyDirectorRuns,retry:false});
   return (
     <div className="mx-auto max-w-5xl space-y-6">
-      <header className="flex flex-wrap justify-between gap-4 border-b border-border/60 pb-5">
-        <div><h1 className="text-2xl font-semibold">{uiI18n.t("directorRunHistoryTitle", {ns: "directorNext"})}</h1><p className="mt-2 text-sm text-muted-foreground">{uiI18n.t("runHistoryDescription", {ns: "directorNext"})}</p></div>
-        <Button asChild variant="outline"><Link to="/lab/director/preview">{uiI18n.t("viewStatusPreview", {ns: "directorNext"})}</Link></Button>
-      </header>
+      <PageHeader
+        icon={History}
+        title={uiI18n.t("directorRunHistoryTitle", {ns: "directorNext"})}
+        description={uiI18n.t("runHistoryDescription", {ns: "directorNext"})}
+        actions={<Button asChild variant="outline"><Link to="/lab/director/preview">{uiI18n.t("viewStatusPreview", {ns: "directorNext"})}</Link></Button>}
+      />
       <div className="flex flex-wrap items-center gap-3">
         <label className="flex items-center gap-2 text-sm"><input type="checkbox" checked={needsAttention} onChange={(event) => setNeedsAttention(event.target.checked)} />{uiI18n.t("onlyNeedsAttention", {ns: "directorNext"})}</label>
         <Button variant="ghost" disabled={query.isFetching} onClick={() => void query.refetch()}>{uiI18n.t("refreshRecords", {ns: "directorNext"})}</Button>

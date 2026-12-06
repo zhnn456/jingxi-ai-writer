@@ -219,7 +219,7 @@ export default function StageIdea({
         transition={{ duration: reducedMotion ? 0 : 0.2 }}
         className="w-full text-center"
       >
-        <h1 className="text-3xl font-semibold tracking-normal text-foreground sm:text-[32px]">{uiI18n.t("startYourNovelWithOneSentence", {ns: "novelSetup"})}</h1>
+        <h1 className="text-2xl font-semibold tracking-normal text-foreground">{uiI18n.t("startYourNovelWithOneSentence", {ns: "novelSetup"})}</h1>
         <p className="mt-3 text-sm leading-6 text-muted-foreground sm:text-base">{uiI18n.t("describeTheStoryYouWantToReadAiWill", {ns: "novelSetup"})}</p>
       </motion.div>
 

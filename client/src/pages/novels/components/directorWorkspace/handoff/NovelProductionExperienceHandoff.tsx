@@ -60,7 +60,7 @@ export default function NovelProductionExperienceHandoff({
           <div className="flex items-center gap-2 text-sm font-medium text-background/70">
             <BookOpen className="h-4 w-4" />
             {uiI18n.t("readyToStartWriting", {ns: "novelProductionExperienceHandoff"})}</div>
-          <h1 className="mt-4 max-w-3xl text-2xl font-semibold tracking-tight sm:text-3xl"><UiText namespace="novelProductionExperienceHandoff" messageKey="chooseAWritingInterfaceForValue1" values={{value1: (novelTitle?.trim() || uiI18n.t("thisNovel", {ns: "novelProductionExperienceHandoff"}))}} /></h1>
+          <h1 className="mt-4 max-w-3xl text-2xl font-semibold tracking-tight"><UiText namespace="novelProductionExperienceHandoff" messageKey="chooseAWritingInterfaceForValue1" values={{value1: (novelTitle?.trim() || uiI18n.t("thisNovel", {ns: "novelProductionExperienceHandoff"}))}} /></h1>
           <p className="mt-3 max-w-3xl text-sm leading-6 text-background/70">{uiI18n.t("theStoryDirectionCharactersVolumesAndChaptersArePrepared", {ns: "novelProductionExperienceHandoff"})}</p>
         </div>
       </div>

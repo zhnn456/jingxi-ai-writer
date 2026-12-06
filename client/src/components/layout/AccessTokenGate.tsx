@@ -96,7 +96,7 @@ export default function AccessTokenGate({ children }: { children: ReactNode }) {
   if (state === "ready") return demoSession ? <DemoRuntime key={demoSession.visitorId} session={demoSession}>{children}</DemoRuntime> : children;
   if (demo) return <main className="flex min-h-dvh items-center justify-center bg-background px-6 py-12">
     <div className="app-page-enter w-full max-w-md space-y-6 rounded-2xl bg-muted/25 p-8">
-      <div className="flex items-center justify-between gap-3"><h1 className="text-3xl font-semibold tracking-tight">{uiI18n.t("welcome", {ns: "demo"})}</h1><LanguageSelect compact /></div>
+      <div className="flex items-center justify-between gap-3"><h1 className="text-2xl font-semibold tracking-tight">{uiI18n.t("welcome", {ns: "demo"})}</h1><LanguageSelect compact /></div>
       <p className="text-base leading-7 text-muted-foreground">{uiI18n.t("welcomeDescription", {ns: "demo"})}</p>
       <p className="text-sm leading-6 text-muted-foreground">{uiI18n.t("retentionNotice", {ns: "demo"})}</p>
       {message ? <p role="alert" className="text-sm leading-6 text-destructive">{presentUiFeedback(message)}</p> : null}

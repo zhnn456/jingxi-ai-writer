@@ -9,6 +9,8 @@ import type {
 import { matchesAssetLanguage, resolveBuiltInAssetLanguage } from "@ai-novel/shared/types/writingLanguageDefaults";
 import { useNavigate, useSearchParams } from "react-router-dom";
 import OpenInCreativeHubButton from "@/components/creativeHub/OpenInCreativeHubButton";
+import { PageHeader } from "@/components/layout/PageHeader";
+import { Feather } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import { getNovelDetail, getNovelList } from "@/api/novel";
@@ -528,20 +530,19 @@ export default function WritingFormulaPage() {
 
   return (
     <div className="writing-formula-theme flex h-full min-h-0 flex-col gap-4">
-      <div className="flex flex-wrap items-start justify-between gap-3">
-        <div className="space-y-2">
-          <h1 className="text-2xl font-semibold tracking-tight text-foreground">{uiI18n.t("writingStyles2", {ns: "writingFormula"})}</h1>
-          <p className="text-sm leading-6 text-muted-foreground">{uiI18n.t("saveNarrativeStylesToKeepLanguagePacingAndCharacter", {ns: "writingFormula"})}</p>
-        </div>
-        <div className="flex flex-wrap items-center gap-2">
+      <PageHeader
+        icon={Feather}
+        title={uiI18n.t("writingStyles2", {ns: "writingFormula"})}
+        description={uiI18n.t("saveNarrativeStylesToKeepLanguagePacingAndCharacter", {ns: "writingFormula"})}
+        actions={<>
           <Button type="button" variant="outline" size="sm" onClick={() => setShowAllLanguages((prev) => !prev)}>
             {showAllLanguages
               ? uiI18n.t("currentLanguageOnly", {ns: "common"})
               : uiI18n.t("showAllLanguages", {ns: "common"})}
           </Button>
           <OpenInCreativeHubButton bindings={{ styleProfileId: selectedProfileId || null }} label={uiI18n.t("useInCreativeHub", {ns: "writingFormula"})} variant="ghost" />
-        </div>
-      </div>
+        </>}
+      />
 
       {message ? <div role="status" className="rounded-lg bg-muted/30 px-4 py-3 text-sm">{presentWritingFeedback(message)}</div> : null}
 

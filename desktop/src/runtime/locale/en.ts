@@ -1,8 +1,8 @@
 import type chinese from "./zh-CN";
 
 export default {
-  appTitle: "AI Novel Writing Workspace",
-  splashDescription: "Biz Novel Studio is preparing your local writing engine.",
+  appTitle: "Jingxi AI Writer",
+  splashDescription: "Jingxi AI Writer is preparing your local writing engine.",
   startingWorkspace: "Starting your writing workspace",
   preparingRuntime: "Preparing your local writing service and workspace.",
   startingEngine: "Starting the local writing engine",

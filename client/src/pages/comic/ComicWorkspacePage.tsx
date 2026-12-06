@@ -12,6 +12,7 @@ import {
   Sparkles,
   SquareStack,
 } from "lucide-react";
+import { PageHeader } from "@/components/layout/PageHeader";
 import {
   createComicProject,
   importComicSourceBundle,
@@ -337,17 +338,16 @@ export default function ComicWorkspacePage() {
 
   return (
     <div className="mx-auto max-w-4xl space-y-6 px-4 py-6">
-      <div className="flex items-center justify-between">
-        <div>
-          <h1 className="flex items-center gap-2 text-2xl font-semibold">
-            <SquareStack className="h-6 w-6 text-primary" />
-            {uiI18n.t("comicAdaptationWorkspace", {ns: "comic"})}</h1>
-          <p className="mt-1 text-sm text-muted-foreground">{uiI18n.t("comicAdaptationSubtitle", {ns: "comic"})}</p>
-        </div>
-        <Button type="button" onClick={() => setShowWizard((v) => !v)}>
-          <Plus className="h-4 w-4" />
-          {uiI18n.t("newProject", {ns: "comic"})}</Button>
-      </div>
+      <PageHeader
+        icon={SquareStack}
+        title={uiI18n.t("comicAdaptationWorkspace", {ns: "comic"})}
+        description={uiI18n.t("comicAdaptationSubtitle", {ns: "comic"})}
+        actions={
+          <Button type="button" onClick={() => setShowWizard((v) => !v)}>
+            <Plus className="h-4 w-4" />
+            {uiI18n.t("newProject", {ns: "comic"})}</Button>
+        }
+      />
 
       <ComicImageGenerationNotice />
 

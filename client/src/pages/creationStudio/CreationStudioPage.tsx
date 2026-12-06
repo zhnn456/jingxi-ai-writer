@@ -241,7 +241,7 @@ function CreationStudioWorkspace() {
         <div className="text-[11px] font-medium uppercase tracking-[0.24em] text-muted-foreground">
           {shortStoryEntry ? uiI18n.t("shortStoryCreationRange", {ns: "creationStudio"}) : uiI18n.t("aiCreationStudio", {ns: "creationStudio"})}
         </div>
-        <h1 className="mt-4 max-w-3xl text-4xl font-semibold leading-[1.08] tracking-[-0.045em] text-foreground sm:text-5xl lg:text-[3.5rem]">
+        <h1 className="mt-4 max-w-3xl text-2xl font-semibold leading-tight tracking-tight text-foreground">
           {shortStoryEntry ? uiI18n.t("fromIdeaToShortStory", {ns: "creationStudio"}) : uiI18n.t("fromIdeaToCompleteWork", {ns: "creationStudio"})}
         </h1>
         <p className="mt-5 max-w-2xl text-sm leading-7 text-muted-foreground sm:text-base">

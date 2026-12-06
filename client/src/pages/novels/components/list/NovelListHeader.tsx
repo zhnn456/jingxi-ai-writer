@@ -36,7 +36,7 @@ export function NovelListHeader(props: {
         <div className="min-w-0 space-y-3">
           <div>
             <div className="flex flex-wrap items-center gap-3">
-              <h1 className="text-3xl font-semibold tracking-normal">{props.view === "shelf" ? uiI18n.t("myShelf", {ns: "novelList"}) : uiI18n.t("novelWorkspace", {ns: "novelList"})}</h1>
+              <h1 className="text-2xl font-semibold tracking-normal">{props.view === "shelf" ? uiI18n.t("myShelf", {ns: "novelList"}) : uiI18n.t("novelWorkspace", {ns: "novelList"})}</h1>
               <div className="inline-flex rounded-md bg-muted/50 p-1" role="tablist" aria-label={uiI18n.t("novelListView", {ns: "novelList"})}>
                 <Button type="button" size="sm" variant={props.view === "shelf" ? "default" : "ghost"} onClick={() => props.onViewChange("shelf")} role="tab" aria-selected={props.view === "shelf"}>
                   <Library className="mr-1.5 h-4 w-4" aria-hidden="true" />{uiI18n.t("shelf", {ns: "novelList"})}</Button>

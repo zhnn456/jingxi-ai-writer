@@ -229,7 +229,7 @@ export default function NovelWorldManagerCard(props: NovelWorldManagerCardProps)
             <div className="mt-3 flex flex-col gap-3 lg:flex-row lg:items-start lg:justify-between">
               <div className="min-w-0">
                 <div className="text-sm text-muted-foreground">{uiI18n.t("thisBookWorld", {ns: "novelWorldManagerCard"})}</div>
-                <h2 className="mt-1 truncate text-3xl font-semibold tracking-normal text-foreground">{activeWorldName}</h2>
+                <h2 className="mt-1 truncate text-2xl font-semibold tracking-normal text-foreground">{activeWorldName}</h2>
               </div>
               <div className="flex shrink-0 flex-wrap gap-2">
                 {novelWorld ? (

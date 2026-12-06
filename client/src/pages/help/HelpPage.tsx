@@ -84,7 +84,7 @@ export default function HelpPage() {
                 {journey.graduated ? uiI18n.t("workReadable", {ns: "help"}) : uiI18n.t("stepProgress", {ns: "help", value1: uiTextValue((currentStep), "template"), totalCount: uiTextValue((journey.totalCount), "template")})}
               </Badge>
             </div>
-            <h1 className="mt-5 max-w-3xl text-3xl font-semibold leading-tight tracking-normal sm:text-4xl">{localizeMessage(journey.headlineUiMessage, journey.headline)}</h1>
+            <h1 className="mt-5 max-w-3xl text-2xl font-semibold leading-tight tracking-normal">{localizeMessage(journey.headlineUiMessage, journey.headline)}</h1>
             <p className="mt-4 max-w-3xl text-sm leading-7 text-slate-300">{localizeMessage(journey.descriptionUiMessage, journey.description)}</p>
             <div className="mt-6 border-l border-sky-300/70 pl-4">
               <div className="text-xs font-medium uppercase tracking-[0.12em] text-sky-200">{uiI18n.t("whyRecommendStep", {ns: "help"})}</div>

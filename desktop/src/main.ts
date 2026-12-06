@@ -37,6 +37,10 @@ import { fetchReleaseNotesForVersion } from "./runtime/updateFeed";
 import { initializeDesktopNotice, type DesktopNoticeController } from "./runtime/notice";
 import { createDesktopLogBundle } from "./runtime/logBundle";
 import { createOnboardingTipStore } from "./runtime/preferences/onboardingTips";
+import { createDesktopLocalePreference } from "./runtime/locale";
+
+const desktopLocale = createDesktopLocalePreference(resolveDesktopAppDataDir());
+const nativeText = desktopLocale.text;
 
 const APP_USER_MODEL_ID = "com.ai-novel.desktop";
 const MAIN_WINDOW_BACKGROUND = "#08101f";
@@ -284,6 +288,7 @@ function createMainWindow(port: number): BrowserWindow {
     updateChannel: resolveDesktopUpdateChannel(),
   });
   runtimeConfig.accessToken = configureDesktopAccessToken(app.isPackaged);
+  runtimeConfig.uiLocale = desktopLocale.get();
   process.env.AI_NOVEL_DESKTOP_RUNTIME = JSON.stringify(runtimeConfig);
   const windowIcon = resolveDesktopWindowIcon();
 
@@ -387,14 +392,14 @@ function createSplashHtml(): string {
   `;
 
   return `<!DOCTYPE html>
-  <html lang="zh-CN">
+  <html lang="${desktopLocale.get()}">
     <head>
       <meta charset="UTF-8" />
       <meta
         http-equiv="Content-Security-Policy"
         content="default-src 'none'; style-src 'unsafe-inline'; img-src data:"
       />
-      <title>AI 小说创作工作台</title>
+      <title>${nativeText("appTitle")}</title>
       <style>
         :root {
           color-scheme: dark;
@@ -467,8 +472,8 @@ function createSplashHtml(): string {
     <body>
       <main class="panel">
         ${brandMark}
-        <div class="title">鲸喜AI写作</div>
-        <p class="subtitle">鲸喜AI写作 正在准备本地写作引擎。</p>
+        <div class="title">${nativeText("appTitle")}</div>
+        <p class="subtitle">${nativeText("splashDescription")}</p>
         <div class="meter"><span></span></div>
       </main>
     </body>
@@ -572,10 +577,10 @@ async function showBootstrapFailureDialog(error: unknown): Promise<void> {
   const errorMessage = error instanceof Error ? error.message : String(error);
   const result = await dialog.showMessageBox({
     type: "error",
-    title: "AI 小说创作工作台启动失败",
-    message: "桌面应用未能完成初始化。",
-    detail: `${errorMessage}\n\n日志目录:\n${logDir}\n\n日志文件:\n${logFilePath}`,
-    buttons: ["打开日志目录", "复制日志路径", "退出"],
+    title: nativeText("failureTitle"),
+    message: nativeText("failureMessage"),
+    detail: nativeText("failureDetail", { error: errorMessage, logDir, logFile: logFilePath }),
+    buttons: [nativeText("openLogs"), nativeText("copyLogPath"), nativeText("exit")],
     defaultId: 0,
     cancelId: 2,
     noLink: true,
@@ -598,6 +603,10 @@ function registerDesktopIpcHandlers(): void {
   ipcMain.handle("desktop:get-dismissed-onboarding-tips", () => onboardingTips.read());
   ipcMain.handle("desktop:dismiss-onboarding-tip", (_event, storageKey: unknown) => onboardingTips.dismiss(storageKey));
   ipcMain.handle("desktop:get-bootstrap-snapshot", () => desktopBootstrapStore.getSnapshot());
+  ipcMain.on("desktop:get-ui-locale", (event: unknown) => {
+    (event as { returnValue: unknown }).returnValue = desktopLocale.get();
+  });
+  ipcMain.handle("desktop:set-ui-locale", (_event, locale: unknown) => desktopLocale.set(locale));
   ipcMain.handle("desktop:get-updater-snapshot", () => desktopUpdaterStore.getSnapshot());
   ipcMain.handle("desktop:get-release-notes", () => fetchReleaseNotesForVersion(app.getVersion()));
   ipcMain.handle("desktop:get-data-import-snapshot", () => getDesktopDataImportSnapshot());
@@ -644,9 +653,9 @@ function registerDesktopIpcHandlers(): void {
   ipcMain.handle("desktop:bundle-logs", async () => {
     const suggestedName = `Jingxi-AI-Writer-logs-${new Date().toISOString().replace(/[:.]/g, "-")}.zip`;
     const result = await dialog.showSaveDialog({
-      title: "保存桌面日志包",
+      title: nativeText("saveLogBundle"),
       defaultPath: path.join(app.getPath("downloads"), suggestedName),
-      filters: [{ name: "日志压缩包", extensions: ["zip"] }],
+      filters: [{ name: nativeText("logArchive"), extensions: ["zip"] }],
     });
     if (result.canceled || !result.filePath) return null;
     const bootstrap = desktopBootstrapStore.getSnapshot();
@@ -685,12 +694,12 @@ function registerDesktopIpcHandlers(): void {
     if (!sourcePath) {
       const importSnapshot = getDesktopDataImportSnapshot();
       const dialogResult = await dialog.showOpenDialog({
-        title: "Select the old web database",
-        buttonLabel: "Import this database",
+        title: nativeText("selectDatabase"),
+        buttonLabel: nativeText("importDatabase"),
         defaultPath: suggestedSourcePath ?? path.dirname(importSnapshot.currentDatabasePath),
         filters: [
-          { name: "SQLite databases", extensions: ["db", "sqlite", "sqlite3"] },
-          { name: "All files", extensions: ["*"] },
+          { name: nativeText("sqliteDatabases"), extensions: ["db", "sqlite", "sqlite3"] },
+          { name: nativeText("allFiles"), extensions: ["*"] },
         ],
         properties: ["openFile"],
       });
@@ -708,18 +717,14 @@ function registerDesktopIpcHandlers(): void {
     const importSnapshot = getDesktopDataImportSnapshot();
     const confirmation = await dialog.showMessageBox({
       type: "warning",
-      title: "Import old local data",
-      message: "Import the selected web database into the desktop app?",
-      detail: [
-        "Before importing, close the old web/dev app so the source SQLite file is not still being written.",
-        "",
-        "The desktop app will restart once to finish the import.",
-        "",
-        `Import from: ${sourcePath}`,
-        `Desktop database: ${importSnapshot.currentDatabasePath}`,
-        `Backup directory: ${importSnapshot.backupDirectory}`,
-      ].join("\n"),
-      buttons: ["Import and restart", "Cancel"],
+      title: nativeText("importTitle"),
+      message: nativeText("importMessage"),
+      detail: nativeText("importDetail", {
+        sourcePath,
+        databasePath: importSnapshot.currentDatabasePath,
+        backupDirectory: importSnapshot.backupDirectory,
+      }),
+      buttons: [nativeText("importAndRestart"), nativeText("cancel")],
       defaultId: 0,
       cancelId: 1,
       noLink: true,

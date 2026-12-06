@@ -9,6 +9,8 @@ import { Link, useParams, useSearchParams } from "react-router-dom";
 import { useInfiniteQuery, useQuery, useQueryClient } from "@tanstack/react-query";
 import { getNovelUsage } from "@/api/novel";
 import { Button } from "@/components/ui/button";
+import { PageHeader } from "@/components/layout/PageHeader";
+import { Gauge } from "lucide-react";
 import { UsageOverview } from "./components/UsageOverview";
 import { UsageLogTable } from "./components/UsageLogTable";
 import { formatUsageTokens, usageFiltersFromParams, usageStageLabel, usageStatusLabel } from "./presentation";
@@ -41,10 +43,12 @@ export default function NovelUsagePage() {
     setParams(next, {replace: true});
   };
   return <div className="mx-auto max-w-7xl space-y-6 pb-10">
-    <header className="flex flex-wrap items-start justify-between gap-4 border-b border-border/60 pb-5">
-      <div><h1 className="text-2xl font-semibold">{uiI18n.t("aiUsageAndCallHistory", {ns: "novelUsage"})}</h1><p className="mt-2 text-sm text-muted-foreground"><UiText namespace="novelUsage" messageKey="viewInputOutputAndCacheUsageForEachCreative" values={{value1: (data?.novel.title ?? uiI18n.t("thisBook", {ns: "novelUsage"}))}} /></p></div>
-      <div className="flex flex-wrap gap-2"><Button asChild variant="ghost"><Link to={`/lab/director/${encodeURIComponent(novelId)}`}>{uiI18n.t("backToNovelDirector", {ns: "novelUsage"})}</Link></Button><Button asChild variant="ghost"><Link to="/novels">{uiI18n.t("backToBookshelf", {ns: "novelUsage"})}</Link></Button></div>
-    </header>
+    <PageHeader
+      icon={Gauge}
+      title={uiI18n.t("aiUsageAndCallHistory", {ns: "novelUsage"})}
+      description={<UiText namespace="novelUsage" messageKey="viewInputOutputAndCacheUsageForEachCreative" values={{value1: (data?.novel.title ?? uiI18n.t("thisBook", {ns: "novelUsage"}))}} />}
+      actions={<><Button asChild variant="ghost"><Link to={`/lab/director/${encodeURIComponent(novelId)}`}>{uiI18n.t("backToNovelDirector", {ns: "novelUsage"})}</Link></Button><Button asChild variant="ghost"><Link to="/novels">{uiI18n.t("backToBookshelf", {ns: "novelUsage"})}</Link></Button></>}
+    />
     {query.isError ? <div role="alert" className="flex flex-wrap items-center gap-3 text-sm"><p>{query.error instanceof Error ? presentErrorMessage(query.error) : uiI18n.t("unableToLoadThisBookSAiUsage", {ns: "novelUsage"})}</p><Button size="sm" variant="outline" onClick={() => void query.refetch()}>{uiI18n.t("reload", {ns: "novelUsage"})}</Button>{Object.keys(filters).length ? <Button size="sm" variant="ghost" onClick={() => setParams({}, {replace: true})}>{uiI18n.t("clearFilters", {ns: "novelUsage"})}</Button> : null}</div> : null}
     {query.isPending ? <p className="py-10 text-sm text-muted-foreground">{uiI18n.t("loadingThisBookSAiUsage", {ns: "novelUsage"})}</p> : data ? <>
       <UsageOverview data={data} />

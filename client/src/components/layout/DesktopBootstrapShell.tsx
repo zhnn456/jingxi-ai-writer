@@ -257,7 +257,7 @@ export default function DesktopBootstrapShell({ snapshot, overlay = false }: Des
                   <div className="rounded-[24px] bg-primary/10 p-2 ring-1 ring-primary/20"><DesktopBrandMark className="h-16 w-16" /></div>
                   <div>
                     <div className="text-xs font-medium uppercase tracking-[0.24em] text-info">BIZ NOVEL STUDIO</div>
-                    <h1 className="mt-2 text-2xl font-semibold tracking-tight sm:text-3xl">{t("navigation:brand")}</h1>
+                    <h1 className="mt-2 text-2xl font-semibold tracking-tight">{t("navigation:brand")}</h1>
                   </div>
                 </div>
                 <div className="flex flex-wrap items-center justify-end gap-2"><LanguageSelect compact /><Badge variant="outline" className="hidden border-info/30 bg-info/10 text-info sm:inline-flex">{t("editionStage", {stage: resolveStageLabel(snapshot)})}</Badge></div>
@@ -265,7 +265,7 @@ export default function DesktopBootstrapShell({ snapshot, overlay = false }: Des
 
               <div className="mt-20 max-w-xl">
                 <div className="flex items-center gap-2 text-sm font-medium text-info"><span className="h-2 w-2 animate-pulse rounded-full bg-info" />{resolveStateLabel(snapshot)}</div>
-                <h2 className="mt-4 text-4xl font-semibold leading-tight tracking-[-0.04em] sm:text-5xl">{t(`titles.${snapshot.state}`)}</h2>
+                <h2 className="mt-4 text-2xl font-semibold leading-tight tracking-[-0.02em]">{t(`titles.${snapshot.state}`)}</h2>
                 <p className="mt-5 max-w-lg text-sm leading-7 text-muted-foreground">{snapshot.state === "error" ? snapshot.detail : resolveProgressHint(snapshot)}</p>
               </div>
             </div>

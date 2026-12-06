@@ -4,6 +4,7 @@ import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import type { AntiAiRule } from "@ai-novel/shared/types/styleEngine";
 import { matchesAssetLanguage, resolveBuiltInAssetLanguage } from "@ai-novel/shared/types/writingLanguageDefaults";
 import { FlaskConical, Plus, ShieldCheck } from "lucide-react";
+import { PageHeader } from "@/components/layout/PageHeader";
 import {
   createAntiAiRule,
   detectStyleIssues,
@@ -290,25 +291,22 @@ export default function AntiAiRulesPage() {
 
   return (
     <div className="space-y-6">
-      <header className="space-y-5 px-1">
-        <div className="flex flex-wrap items-start justify-between gap-4">
-          <div className="space-y-2">
-            <h1 className="flex items-center gap-2.5 text-2xl font-semibold tracking-tight">
-              <ShieldCheck aria-hidden="true" className="h-6 w-6 text-primary" />{uiI18n.t("antiAiRulesTitle", {ns: "antiAiRules"})}</h1>
-            <p className="max-w-2xl text-sm leading-6 text-muted-foreground">{uiI18n.t("antiAiRulesSubtitle", {ns: "antiAiRules"})}</p>
-          </div>
-          <div className="flex flex-wrap items-center gap-2">
-            <Button type="button" variant="outline" onClick={() => setShowAllLanguages((prev) => !prev)}>
-              {showAllLanguages
-                ? uiI18n.t("currentLanguageOnly", {ns: "common"})
-                : uiI18n.t("showAllLanguages", {ns: "common"})}
-            </Button>
-            <Button asChild variant="ghost"><a href="#anti-ai-test-panel"><FlaskConical aria-hidden="true" className="h-4 w-4" />{uiI18n.t("effectTest", {ns: "antiAiRules"})}</a></Button>
-            <Button type="button" onClick={openCreateDialog}><Plus aria-hidden="true" className="h-4 w-4" />{uiI18n.t("newRule", {ns: "antiAiRules"})}</Button>
-          </div>
-        </div>
+      <PageHeader
+        icon={ShieldCheck}
+        title={uiI18n.t("antiAiRulesTitle", {ns: "antiAiRules"})}
+        description={uiI18n.t("antiAiRulesSubtitle", {ns: "antiAiRules"})}
+        actions={<>
+          <Button type="button" variant="outline" onClick={() => setShowAllLanguages((prev) => !prev)}>
+            {showAllLanguages
+              ? uiI18n.t("currentLanguageOnly", {ns: "common"})
+              : uiI18n.t("showAllLanguages", {ns: "common"})}
+          </Button>
+          <Button asChild variant="ghost"><a href="#anti-ai-test-panel"><FlaskConical aria-hidden="true" className="h-4 w-4" />{uiI18n.t("effectTest", {ns: "antiAiRules"})}</a></Button>
+          <Button type="button" onClick={openCreateDialog}><Plus aria-hidden="true" className="h-4 w-4" />{uiI18n.t("newRule", {ns: "antiAiRules"})}</Button>
+        </>}
+      >
         {rulesQuery.isPending ? <p role="status" className="text-sm text-muted-foreground">{uiI18n.t("loadingRules", {ns: "antiAiRules"})}</p> : !rulesQuery.isError ? <AntiAiRuleStats {...stats} /> : null}
-      </header>
+      </PageHeader>
 
       <div className="grid items-start gap-6 xl:grid-cols-[minmax(0,1fr)_380px]">
         <AntiAiRuleList

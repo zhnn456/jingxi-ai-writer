@@ -1,7 +1,8 @@
 import type { ReactNode } from "react";
 import { BookOpenCheck, Bot, Database, MonitorCog, Palette, Route, ShieldCheck, SlidersHorizontal, type LucideIcon } from "lucide-react";
-import { NavLink } from "react-router-dom";
+import { NavLink, useLocation } from "react-router-dom";
 import { cn } from "@/lib/utils";
+import { PageHeader } from "@/components/layout/PageHeader";
 import { useTranslation } from "@/i18n";
 type SettingsNavigationKey = "overview" | "models" | "modelRoutes" | "director" | "knowledge" | "maintenance" | "appearance" | "license";
 
@@ -18,6 +19,8 @@ const items: Array<{to: string; label: SettingsNavigationKey; icon: LucideIcon; 
 
 export function SettingsShell(props: { title: string; description: string; children: ReactNode }) {
   const { t } = useTranslation(["settings", "navigation"]);
+  const { pathname } = useLocation();
+  const activeIcon = items.find((item) => (item.end ? pathname === item.to : pathname.startsWith(item.to)))?.icon ?? SlidersHorizontal;
   return (
     <div className="mx-auto w-full max-w-7xl px-4 py-6 sm:px-6 lg:px-8">
       <div className="grid gap-6 lg:grid-cols-[176px_minmax(0,1fr)]">
@@ -40,10 +43,7 @@ export function SettingsShell(props: { title: string; description: string; child
           </div>
         </nav>
         <main className="min-w-0 space-y-6">
-          <header className="space-y-1">
-            <h1 className="text-2xl font-semibold text-foreground">{props.title}</h1>
-            <p className="text-sm leading-6 text-muted-foreground">{props.description}</p>
-          </header>
+          <PageHeader icon={activeIcon} title={props.title} description={props.description} />
           {props.children}
         </main>
       </div>

@@ -64,16 +64,18 @@ test("preload reads the current native language before startup and exposes only 
 
 function loadMain(directory) {
   const handles = new Map(), listeners = new Map(), messages = [], pickers = [], saves = [], windows = [];
-  let bootstrap, failure;let updateSchedules = 0;let pickerCancelled = true;
+  let bootstrap, failure;let updateSchedules = 0;let pickerCancelled = true;const timers = [];
   const processFixture = {env:{},argv:["desktop.exe"],platform:process.platform,arch:process.arch};
   const databasePath = path.join(directory, "中文桌面.db"), sourcePath = path.join(directory, "中文来源.db"), backupDirectory = path.join(directory, "中文备份");
   const electron = {
     app: {isPackaged:true,getPath:()=>directory,setPath(){},setAppUserModelId(){},requestSingleInstanceLock:()=>true,on(){},whenReady:()=>({then(callback){bootstrap=callback;return {catch(callback){failure=callback;}};}}),getVersion:()=>"0.8.7",exit(){},quit(){},relaunch(){throw Error("Unexpected relaunch");}},
     ipcMain: {handle:(name,handler)=>handles.set(name,handler),on:(name,handler)=>listeners.set(name,handler)},
     dialog: {showOpenDialog:async options=>{pickers.push(options);return {canceled:pickerCancelled,filePaths:pickerCancelled?[]:[sourcePath]};},showMessageBox:async options=>{messages.push(options);return {response:1};},showSaveDialog:async options=>{saves.push(options);return {canceled:true};}},
-    clipboard: {writeText(){}},shell:{openPath:async()=>""},
+    clipboard: {writeText(){}},shell:{openPath:async()=>"",openExternal:async()=>undefined},
+    Menu: {buildFromTemplate:()=>null,setApplicationMenu(){}},
+    Tray: class {setToolTip(){}setContextMenu(){}on(){}destroy(){}setImage(){}},
     BrowserWindow: class {
-      constructor(options){this.options=options;this.webContents={on(){},send(){},session:{webRequest:{onBeforeSendHeaders(){}}}};windows.push(this);}
+      constructor(options){this.options=options;this.webContents={on(){},send(){},setWindowOpenHandler(){},session:{webRequest:{onBeforeSendHeaders(){}}}};windows.push(this);}
       async loadURL(url){this.url=url;}async loadFile(file){this.file=file;}on(){}isDestroyed(){return false;}
       show(){}focus(){}close(){}
     },
@@ -90,12 +92,16 @@ function loadMain(directory) {
     "./runtime/updater":{initializeDesktopUpdater:()=>({scheduleInitialCheck(){updateSchedules++;}})},
     "./runtime/server":{resolveDesktopServerPort:async()=>4012,startDesktopServer:async()=>({port:4012,stop:async()=>{}})},
     "./runtime/dataImport":{extractPendingDatabaseImportPath:()=>null,resolveSuggestedLegacyDatabasePath:()=>null,getDesktopDataImportSnapshot:()=>({currentDatabasePath:databasePath,backupDirectory}),importLegacyDatabaseFromPath(){throw Error("Unexpected database import");}},
+    // 我方商业化改造新增的桌面模块：测试里只需空实现，验证语言与启动路径不受影响。
+    "./runtime/libraryUpdater":{runLockedRoomLibraryUpdate:async()=>undefined},
+    "./runtime/updateFeed":{fetchReleaseNotesForVersion:async()=>null},
+    "./runtime/notice":{initializeDesktopNotice:()=>({getSnapshot:()=>null,refresh:async()=>null,subscribe:()=>()=>undefined,scheduleInitialFetch:()=>undefined})},
   };
   vm.runInNewContext(fs.readFileSync(path.join(__dirname,"../dist/main.js"),"utf8"),{
     require:name=>Object.hasOwn(modules,name)?modules[name]:require(name),exports:{},__dirname:path.join(__dirname,"../dist"),process:processFixture,
-    console:{error(){}},setTimeout(){throw Error("Unexpected relaunch timer");},
+    console:{error(){}},setTimeout(callback){timers.push(callback);return timers.length;},clearTimeout(){},
   });
-  return {handles,listeners,messages,pickers,saves,windows,sourcePath,databasePath,backupDirectory,bootstrap:()=>bootstrap(),failure:error=>failure(error),allowSelection:()=>{pickerCancelled=false;},updateSchedules:()=>updateSchedules,processFixture};
+  return {handles,listeners,messages,pickers,saves,windows,sourcePath,databasePath,backupDirectory,bootstrap:()=>bootstrap(),failure:error=>failure(error),allowSelection:()=>{pickerCancelled=false;},updateSchedules:()=>updateSchedules,processFixture,timers};
 }
 
 test("real native startup and dialogs follow the chosen language without changing import paths, cancel behavior or updater activity", async t => {
