@@ -1,0 +1,1373 @@
+{
+  "library": "classic-detective",
+  "version": "1.2.1",
+  "generatedAt": "2026-12-12T03:27:08.148Z",
+  "counts": {
+    "cases": 113,
+    "eras": 6,
+    "motifs": 18,
+    "pitfalls": 14
+  },
+  "modules": {
+    "cases": [
+      {
+        "id": "C-01",
+        "title": "莫格街凶杀案",
+        "author": "埃德加·爱伦·坡",
+        "year": 1841,
+        "category": "狭义密室",
+        "spoilLevel": "heavy",
+        "structure": "室内反锁＋众人听见异声，先立“不可能”，再拆“凶手必须是人”。",
+        "verify": "已核"
+      },
+      {
+        "id": "C-02",
+        "title": "玛丽·罗杰疑案",
+        "author": "埃德加·爱伦·坡",
+        "year": 1842,
+        "category": "广义密室",
+        "spoilLevel": "medium",
+        "structure": "以真实案件为底，媒体推断全错，用排除法演示推理。",
+        "verify": "已核",
+        "note": "1842-11 起分三期连载（末篇 1843-02），故 1842 与 1843 两种说法并存。"
+      },
+      {
+        "id": "C-03",
+        "title": "失窃的信",
+        "author": "埃德加·爱伦·坡",
+        "year": 1844,
+        "category": "非密室对照",
+        "spoilLevel": "medium",
+        "structure": "把东西藏在最显眼处，靠“没人会在这里找”成立。",
+        "verify": "已核"
+      },
+      {
+        "id": "C-04",
+        "title": "血字的研究",
+        "author": "阿瑟·柯南·道尔",
+        "year": 1887,
+        "category": "非密室对照",
+        "spoilLevel": "medium",
+        "structure": "现场留言＋凶手身份与动机跨越两代人。",
+        "verify": "已核"
+      },
+      {
+        "id": "C-05",
+        "title": "四签名",
+        "author": "阿瑟·柯南·道尔",
+        "year": 1890,
+        "category": "非密室对照",
+        "spoilLevel": "medium",
+        "structure": "密室般的宅邸＋四人署名，线索分散在多个地点。",
+        "verify": "已核"
+      },
+      {
+        "id": "C-06",
+        "title": "红发会",
+        "author": "阿瑟·柯南·道尔",
+        "year": 1891,
+        "category": "非密室对照",
+        "spoilLevel": "light",
+        "structure": "用荒诞的高薪闲职把受害者调离现场，犯罪在别处发生。",
+        "verify": "已核"
+      },
+      {
+        "id": "C-07",
+        "title": "斑点带子案",
+        "author": "阿瑟·柯南·道尔",
+        "year": 1892,
+        "category": "广义密室",
+        "spoilLevel": "heavy",
+        "structure": "房间看似封闭，真通道是读者认为不可能通行的缝隙。",
+        "verify": "已核"
+      },
+      {
+        "id": "C-08",
+        "title": "最后一案",
+        "author": "阿瑟·柯南·道尔",
+        "year": 1893,
+        "category": "非密室对照",
+        "spoilLevel": "light",
+        "structure": "让主角与对手同归于尽，用“作者杀死主角”制造真实感。",
+        "verify": "已核"
+      },
+      {
+        "id": "C-09",
+        "title": "空屋",
+        "author": "阿瑟·柯南·道尔",
+        "year": 1903,
+        "category": "非密室对照",
+        "spoilLevel": "medium",
+        "structure": "假死＋替身模型，让“死亡”本身成为谜面。",
+        "verify": "已核"
+      },
+      {
+        "id": "C-10",
+        "title": "跳舞的人",
+        "author": "阿瑟·柯南·道尔",
+        "year": 1903,
+        "category": "密码推理",
+        "spoilLevel": "light",
+        "structure": "图形密码＋预告杀人，符号本身就是线索。",
+        "verify": "已核"
+      },
+      {
+        "id": "C-11",
+        "title": "魔鬼脚根",
+        "author": "阿瑟·柯南·道尔",
+        "year": 1910,
+        "category": "广义密室",
+        "spoilLevel": "medium",
+        "structure": "连续死亡、无外伤、室内封闭，真凶是不可见的毒物。",
+        "verify": "待核"
+      },
+      {
+        "id": "C-12",
+        "title": "歌唱的白骨",
+        "author": "R.奥斯汀·弗里曼",
+        "year": 1912,
+        "category": "法医推理",
+        "spoilLevel": "light",
+        "structure": "以法医检验为核心，靠骨骼与残留物定案。",
+        "verify": "已核",
+        "note": "原记录 1907 有误：Hodder & Stoughton 首版 1912（1907 是同系列《红拇指印》）。"
+      },
+      {
+        "id": "C-13",
+        "title": "蓝十字",
+        "author": "G.K.切斯特顿",
+        "year": 1910,
+        "category": "非密室对照",
+        "spoilLevel": "light",
+        "structure": "用“反常识的行为”反推身份，靠观察完成推理。",
+        "verify": "已核",
+        "note": "首发 The Story-Teller 1910-09（另说 Saturday Evening Post 1910-07），收入 1911 年《布朗神父的天真》。"
+      },
+      {
+        "id": "C-14",
+        "title": "布朗神父的隐形人",
+        "author": "G.K.切斯特顿",
+        "year": 1911,
+        "category": "广义密室",
+        "spoilLevel": "heavy",
+        "structure": "所有人都“看见”了凶手，但没人记得他的脸。",
+        "verify": "已核"
+      },
+      {
+        "id": "C-15",
+        "title": "特伦特最后一案",
+        "author": "E.C.本特利",
+        "year": 1913,
+        "category": "广义密室",
+        "spoilLevel": "medium",
+        "structure": "侦探爱上嫌疑人，动机与情感干扰判断。",
+        "verify": "已核"
+      },
+      {
+        "id": "C-16",
+        "title": "莱登庭神秘事件",
+        "author": "安东尼·伯克莱",
+        "year": 1925,
+        "category": "心理密室",
+        "spoilLevel": "medium",
+        "structure": "看似自杀的现场，靠心理与时间差翻转。",
+        "verify": "已核"
+      },
+      {
+        "id": "C-17",
+        "title": "毒巧克力命案",
+        "author": "安东尼·伯克莱",
+        "year": 1929,
+        "category": "多重解答",
+        "spoilLevel": "medium",
+        "structure": "同一现场给出六种自洽解答，最后全部推翻。",
+        "verify": "已核"
+      },
+      {
+        "id": "C-18",
+        "title": "班森杀人事件",
+        "author": "S.S.范·达因",
+        "year": 1926,
+        "category": "非密室对照",
+        "spoilLevel": "light",
+        "structure": "把“二十条推理规则”写进小说，开创公平竞赛。",
+        "verify": "已核"
+      },
+      {
+        "id": "C-19",
+        "title": "金丝雀杀人事件",
+        "author": "S.S.范·达因",
+        "year": 1927,
+        "category": "狭义密室",
+        "spoilLevel": "medium",
+        "structure": "上锁房间＋窗外无通道，靠细节排除法破解。",
+        "verify": "已核"
+      },
+      {
+        "id": "C-20",
+        "title": "格林家杀人事件",
+        "author": "S.S.范·达因",
+        "year": 1928,
+        "category": "广义密室",
+        "spoilLevel": "medium",
+        "structure": "宅邸封闭＋连续命案，凶手藏在“已被排除的人”里。",
+        "verify": "已核"
+      },
+      {
+        "id": "C-21",
+        "title": "主教杀人事件",
+        "author": "S.S.范·达因",
+        "year": 1929,
+        "category": "广义密室",
+        "spoilLevel": "medium",
+        "structure": "童谣式预告＋国际象棋符号，死亡顺序即谜面。",
+        "verify": "已核"
+      },
+      {
+        "id": "C-22",
+        "title": "罗马帽子之谜",
+        "author": "埃勒里·奎因",
+        "year": 1929,
+        "category": "广义密室",
+        "spoilLevel": "medium",
+        "structure": "剧场满座、无人离开，靠一件消失的物品锁定范围。",
+        "verify": "已核"
+      },
+      {
+        "id": "C-23",
+        "title": "法国白粉之谜",
+        "author": "埃勒里·奎因",
+        "year": 1930,
+        "category": "广义密室",
+        "spoilLevel": "medium",
+        "structure": "百货公司橱窗内的尸体，靠时间与人员动线排查。",
+        "verify": "已核"
+      },
+      {
+        "id": "C-24",
+        "title": "荷兰鞋之谜",
+        "author": "埃勒里·奎因",
+        "year": 1931,
+        "category": "广义密室",
+        "spoilLevel": "medium",
+        "structure": "医院手术室内的命案，靠一件不合常理的衣物破局。",
+        "verify": "已核"
+      },
+      {
+        "id": "C-25",
+        "title": "希腊棺材之谜",
+        "author": "埃勒里·奎因",
+        "year": 1932,
+        "category": "多重解答",
+        "spoilLevel": "medium",
+        "structure": "棺材里多出一具尸体，三次推翻结论。",
+        "verify": "已核"
+      },
+      {
+        "id": "C-26",
+        "title": "埃及十字架之谜",
+        "author": "埃勒里·奎因",
+        "year": 1932,
+        "category": "广义密室",
+        "spoilLevel": "medium",
+        "structure": "尸体被钉成十字，符号化现场掩盖真实动机。",
+        "verify": "已核"
+      },
+      {
+        "id": "C-27",
+        "title": "Y的悲剧",
+        "author": "埃勒里·奎因",
+        "year": 1932,
+        "category": "非密室对照",
+        "spoilLevel": "heavy",
+        "structure": "家族遗传与身份错认，凶手在“最不可能”的位置。",
+        "verify": "已核"
+      },
+      {
+        "id": "C-28",
+        "title": "暹罗连体人之谜",
+        "author": "埃勒里·奎因",
+        "year": 1933,
+        "category": "广义密室",
+        "spoilLevel": "medium",
+        "structure": "山火包围的孤宅，凶手在有限人数里。",
+        "verify": "已核"
+      },
+      {
+        "id": "C-29",
+        "title": "中国橘子之谜",
+        "author": "埃勒里·奎因",
+        "year": 1934,
+        "category": "广义密室",
+        "spoilLevel": "medium",
+        "structure": "死者衣服反穿，一切线索指向“方向错了”。",
+        "verify": "已核"
+      },
+      {
+        "id": "C-30",
+        "title": "西班牙披肩之谜",
+        "author": "埃勒里·奎因",
+        "year": 1935,
+        "category": "广义密室",
+        "spoilLevel": "medium",
+        "structure": "海滨别墅、披肩与脚印，靠物证顺序还原。",
+        "verify": "已核"
+      },
+      {
+        "id": "C-31",
+        "title": "白修道院谋杀案",
+        "author": "约翰·狄克森·卡尔",
+        "year": 1934,
+        "category": "狭义密室",
+        "spoilLevel": "medium",
+        "structure": "雪地无脚印的封闭现场，物理条件即谜面。",
+        "verify": "已核"
+      },
+      {
+        "id": "C-32",
+        "title": "三口棺材",
+        "author": "约翰·狄克森·卡尔",
+        "year": 1935,
+        "category": "双重密室",
+        "spoilLevel": "light",
+        "structure": "两起密室互为解释，第二起用第一起当掩护。",
+        "verify": "已核"
+      },
+      {
+        "id": "C-33",
+        "title": "燃烧的法庭",
+        "author": "约翰·狄克森·卡尔",
+        "year": 1937,
+        "category": "非密室对照",
+        "spoilLevel": "medium",
+        "structure": "把“毒杀、巫术、法庭”三层叙事叠在一起。",
+        "verify": "已核"
+      },
+      {
+        "id": "C-34",
+        "title": "犹大之窗",
+        "author": "约翰·狄克森·卡尔",
+        "year": 1938,
+        "category": "狭义密室",
+        "spoilLevel": "medium",
+        "structure": "法庭结构＋物理密室，靠门上的小窗完成进出。",
+        "verify": "已核"
+      },
+      {
+        "id": "C-35",
+        "title": "绿胶囊之谜",
+        "author": "约翰·狄克森·卡尔",
+        "year": 1939,
+        "category": "广义密室",
+        "spoilLevel": "medium",
+        "structure": "魔术现场＋目击证词矛盾，靠视觉错觉解释。",
+        "verify": "已核"
+      },
+      {
+        "id": "C-36",
+        "title": "皇帝的鼻烟盒",
+        "author": "约翰·狄克森·卡尔",
+        "year": 1942,
+        "category": "广义密室",
+        "spoilLevel": "medium",
+        "structure": "一件被移动的小物件，串起整条时间线。",
+        "verify": "已核"
+      },
+      {
+        "id": "C-37",
+        "title": "九曲丧钟",
+        "author": "多萝西·塞耶斯",
+        "year": 1934,
+        "category": "广义密室",
+        "spoilLevel": "medium",
+        "structure": "教堂钟声＋村庄流言，靠“声音记录”定时间。",
+        "verify": "已核"
+      },
+      {
+        "id": "C-38",
+        "title": "寓所谜案",
+        "author": "阿加莎·克里斯蒂",
+        "year": 1930,
+        "category": "广义密室",
+        "spoilLevel": "medium",
+        "structure": "村庄封闭圈＋人人有动机，靠“谁在说谎”破局。",
+        "verify": "已核"
+      },
+      {
+        "id": "C-39",
+        "title": "东方快车谋杀案",
+        "author": "阿加莎·克里斯蒂",
+        "year": 1934,
+        "category": "封闭空间",
+        "spoilLevel": "heavy",
+        "structure": "移动封闭空间，人人有嫌疑也人人互相作证。",
+        "verify": "已核"
+      },
+      {
+        "id": "C-40",
+        "title": "古墓之谜",
+        "author": "阿加莎·克里斯蒂",
+        "year": 1936,
+        "category": "狭义密室",
+        "spoilLevel": "medium",
+        "structure": "封闭营地＋固定作息，用时间表制造不在场证明。",
+        "verify": "已核"
+      },
+      {
+        "id": "C-41",
+        "title": "尼罗河上的惨案",
+        "author": "阿加莎·克里斯蒂",
+        "year": 1937,
+        "category": "封闭空间",
+        "spoilLevel": "medium",
+        "structure": "游轮封闭圈＋看似不可能的枪伤，靠体位与时间破局。",
+        "verify": "已核"
+      },
+      {
+        "id": "C-42",
+        "title": "波洛圣诞探案记",
+        "author": "阿加莎·克里斯蒂",
+        "year": 1938,
+        "category": "狭义密室",
+        "spoilLevel": "medium",
+        "structure": "家族宅邸、房门反锁，声音与脚步是唯一在场证据。",
+        "verify": "已核"
+      },
+      {
+        "id": "C-43",
+        "title": "无人生还",
+        "author": "阿加莎·克里斯蒂",
+        "year": 1939,
+        "category": "孤岛对照",
+        "spoilLevel": "heavy",
+        "structure": "孤岛＋童谣预告，死亡顺序本身就是谜面。",
+        "verify": "已核"
+      },
+      {
+        "id": "C-44",
+        "title": "阳光下的罪恶",
+        "author": "阿加莎·克里斯蒂",
+        "year": 1941,
+        "category": "广义密室",
+        "spoilLevel": "medium",
+        "structure": "海滩度假地、全员目击，靠时间差完成。",
+        "verify": "已核"
+      },
+      {
+        "id": "C-45",
+        "title": "空谷幽魂",
+        "author": "阿加莎·克里斯蒂",
+        "year": 1946,
+        "category": "非密室对照",
+        "spoilLevel": "medium",
+        "structure": "多年后重查旧案，靠记忆偏差与照片细节。",
+        "verify": "已核"
+      },
+      {
+        "id": "C-46",
+        "title": "怪屋",
+        "author": "阿加莎·克里斯蒂",
+        "year": 1949,
+        "category": "非密室对照",
+        "spoilLevel": "medium",
+        "structure": "家族性格图谱＋童谣式思维，凶手动机来自“游戏规则”。",
+        "verify": "已核"
+      },
+      {
+        "id": "C-47",
+        "title": "命案目睹记",
+        "author": "阿加莎·克里斯蒂",
+        "year": 1957,
+        "category": "广义密室",
+        "spoilLevel": "medium",
+        "structure": "隔着车窗看见凶案，却找不到尸体。",
+        "verify": "已核"
+      },
+      {
+        "id": "C-48",
+        "title": "帷幕",
+        "author": "阿加莎·克里斯蒂",
+        "year": 1975,
+        "category": "非密室对照",
+        "spoilLevel": "heavy",
+        "structure": "凶手不亲手杀人，只挑动他人动手。",
+        "verify": "已核"
+      },
+      {
+        "id": "C-49",
+        "title": "法兰柴思事件",
+        "author": "约瑟芬·铁伊",
+        "year": 1948,
+        "category": "非密室对照",
+        "spoilLevel": "light",
+        "structure": "没有尸体、没有密室，只有舆论与伪证。",
+        "verify": "已核"
+      },
+      {
+        "id": "C-50",
+        "title": "时间的女儿",
+        "author": "约瑟芬·铁伊",
+        "year": 1951,
+        "category": "历史翻案",
+        "spoilLevel": "light",
+        "structure": "病床上的侦探用史料推翻公认历史。",
+        "verify": "已核"
+      },
+      {
+        "id": "C-51",
+        "title": "马耳他之鹰",
+        "author": "达希尔·哈米特",
+        "year": 1930,
+        "category": "硬汉对照",
+        "spoilLevel": "light",
+        "structure": "没有密室，只有多方争夺一件物，靠对话推进。",
+        "verify": "待核"
+      },
+      {
+        "id": "C-52",
+        "title": "漫长的告别",
+        "author": "雷蒙德·钱德勒",
+        "year": 1953,
+        "category": "硬汉对照",
+        "spoilLevel": "medium",
+        "structure": "身份伪装＋友情背叛，真相藏在人物关系里。",
+        "verify": "待核"
+      },
+      {
+        "id": "C-53",
+        "title": "二钱铜币",
+        "author": "江户川乱步",
+        "year": 1923,
+        "category": "密码推理",
+        "spoilLevel": "light",
+        "structure": "以密码与推理游戏开篇，确立日本本格起点。",
+        "verify": "已核"
+      },
+      {
+        "id": "C-54",
+        "title": "D坂杀人事件",
+        "author": "江户川乱步",
+        "year": 1925,
+        "category": "狭义密室",
+        "spoilLevel": "medium",
+        "structure": "室内命案＋目击者证词矛盾，靠感官误差破局。",
+        "verify": "已核"
+      },
+      {
+        "id": "C-55",
+        "title": "人间椅子",
+        "author": "江户川乱步",
+        "year": 1925,
+        "category": "变格对照",
+        "spoilLevel": "light",
+        "structure": "以书信体讲一个不可思议的藏身，恐惧来自“日常物件”。",
+        "verify": "已核"
+      },
+      {
+        "id": "C-56",
+        "title": "屋顶里的散步者",
+        "author": "江户川乱步",
+        "year": 1925,
+        "category": "建筑密室",
+        "spoilLevel": "medium",
+        "structure": "天花板夹层成为秘密通道，靠建筑结构成立。",
+        "verify": "已核"
+      },
+      {
+        "id": "C-57",
+        "title": "阴兽",
+        "author": "江户川乱步",
+        "year": 1928,
+        "category": "变格对照",
+        "spoilLevel": "medium",
+        "structure": "叙述者身份可疑，读者被迫在两种解释间摇摆。",
+        "verify": "已核"
+      },
+      {
+        "id": "C-58",
+        "title": "孤岛之鬼",
+        "author": "江户川乱步",
+        "year": 1929,
+        "category": "孤岛对照",
+        "spoilLevel": "medium",
+        "structure": "孤岛＋家族秘密＋身体畸形，恐怖与解谜并行。",
+        "verify": "已核"
+      },
+      {
+        "id": "C-59",
+        "title": "本阵杀人事件",
+        "author": "横沟正史",
+        "year": 1946,
+        "category": "双重密室",
+        "spoilLevel": "heavy",
+        "structure": "和室、雪地、琴弦，机械装置＋旧家规矩。",
+        "verify": "已核"
+      },
+      {
+        "id": "C-60",
+        "title": "狱门岛",
+        "author": "横沟正史",
+        "year": 1947,
+        "category": "民俗密室",
+        "spoilLevel": "medium",
+        "structure": "俳句预告杀人＋海岛旧家，诗句歧义即线索。",
+        "verify": "已核",
+        "note": "1947 年起连载（跨至 1948），1948 年获侦探作家俱乐部奖，勿把获奖年当首发年。"
+      },
+      {
+        "id": "C-61",
+        "title": "八墓村",
+        "author": "横沟正史",
+        "year": 1949,
+        "category": "民俗密室",
+        "spoilLevel": "medium",
+        "structure": "村落诅咒＋家族遗产，死亡被解释为“应验”。",
+        "verify": "已核"
+      },
+      {
+        "id": "C-62",
+        "title": "犬神家族",
+        "author": "横沟正史",
+        "year": 1950,
+        "category": "广义密室",
+        "spoilLevel": "medium",
+        "structure": "遗嘱＋三件信物，死亡顺序对应继承顺序。",
+        "verify": "已核"
+      },
+      {
+        "id": "C-63",
+        "title": "恶魔吹着笛子来",
+        "author": "横沟正史",
+        "year": 1951,
+        "category": "广义密室",
+        "spoilLevel": "medium",
+        "structure": "长笛曲＋失踪的贵族，死亡与一首曲子绑定。",
+        "verify": "已核"
+      },
+      {
+        "id": "C-64",
+        "title": "恶魔的手毬歌",
+        "author": "横沟正史",
+        "year": 1957,
+        "category": "民俗密室",
+        "spoilLevel": "medium",
+        "structure": "童谣＋两代人身份错换，歌谣即杀人顺序。",
+        "verify": "已核"
+      },
+      {
+        "id": "C-65",
+        "title": "医院坡上吊之家",
+        "author": "横沟正史",
+        "year": 1975,
+        "category": "广义密室",
+        "spoilLevel": "medium",
+        "structure": "上吊现场＋多年后重现，谜面跨代。",
+        "verify": "已核"
+      },
+      {
+        "id": "C-66",
+        "title": "不连续杀人事件",
+        "author": "坂口安吾",
+        "year": 1948,
+        "category": "多重解答",
+        "spoilLevel": "light",
+        "structure": "作者中途向读者下战书，边写边让读者推理。",
+        "verify": "已核"
+      },
+      {
+        "id": "C-67",
+        "title": "黑色皮箱",
+        "author": "鲇川哲也",
+        "year": 1956,
+        "category": "时刻表诡计",
+        "spoilLevel": "medium",
+        "structure": "列车时刻表＋皮箱调换，靠时间表排除。",
+        "verify": "已核"
+      },
+      {
+        "id": "C-68",
+        "title": "点与线",
+        "author": "松本清张",
+        "year": 1958,
+        "category": "时刻表诡计",
+        "spoilLevel": "medium",
+        "structure": "两张车票与一次“同时目击”，时间差是全部。",
+        "verify": "已核"
+      },
+      {
+        "id": "C-69",
+        "title": "零的焦点",
+        "author": "松本清张",
+        "year": 1959,
+        "category": "社会派对照",
+        "spoilLevel": "light",
+        "structure": "失踪＋身份重建，动机埋在社会背景里。",
+        "verify": "已核"
+      },
+      {
+        "id": "C-70",
+        "title": "砂之器",
+        "author": "松本清张",
+        "year": 1961,
+        "category": "社会派对照",
+        "spoilLevel": "medium",
+        "structure": "一首钢琴曲＋口音线索，靠细节追踪身份。",
+        "verify": "已核"
+      },
+      {
+        "id": "C-71",
+        "title": "高层的死角",
+        "author": "森村诚一",
+        "year": 1969,
+        "category": "广义密室",
+        "spoilLevel": "medium",
+        "structure": "高层酒店内的密室，靠建筑与时间结合。",
+        "verify": "已核"
+      },
+      {
+        "id": "C-72",
+        "title": "占星术杀人魔法",
+        "author": "岛田庄司",
+        "year": 1981,
+        "category": "非密室对照",
+        "spoilLevel": "medium",
+        "structure": "尸体被拆分重组，身份判断先于空间判断。",
+        "verify": "已核"
+      },
+      {
+        "id": "C-73",
+        "title": "斜屋犯罪",
+        "author": "岛田庄司",
+        "year": 1982,
+        "category": "建筑密室",
+        "spoilLevel": "medium",
+        "structure": "建筑本身是凶器，倾斜与重力替代常规进入。",
+        "verify": "已核"
+      },
+      {
+        "id": "C-74",
+        "title": "北方夕鹤2/3杀人",
+        "author": "岛田庄司",
+        "year": 1985,
+        "category": "时刻表诡计",
+        "spoilLevel": "medium",
+        "structure": "列车＋雪国＋两小时半的时间窗。",
+        "verify": "已核"
+      },
+      {
+        "id": "C-75",
+        "title": "奇想、天动",
+        "author": "岛田庄司",
+        "year": 1989,
+        "category": "宏大诡计",
+        "spoilLevel": "medium",
+        "structure": "一人死亡牵出数十年历史与整座城市。",
+        "verify": "已核"
+      },
+      {
+        "id": "C-76",
+        "title": "十角馆事件",
+        "author": "绫辻行人",
+        "year": 1987,
+        "category": "孤岛对照",
+        "spoilLevel": "light",
+        "structure": "孤岛＋两线并行，读者注意力被“谁在岛上”占满。",
+        "verify": "已核"
+      },
+      {
+        "id": "C-77",
+        "title": "水车馆事件",
+        "author": "绫辻行人",
+        "year": 1988,
+        "category": "建筑密室",
+        "spoilLevel": "medium",
+        "structure": "面具人＋水车机关，身份与建筑双谜。",
+        "verify": "已核"
+      },
+      {
+        "id": "C-78",
+        "title": "迷宫馆事件",
+        "author": "绫辻行人",
+        "year": 1988,
+        "category": "建筑密室",
+        "spoilLevel": "medium",
+        "structure": "迷宫地形＋作家们的“书中书”，叙事层叠。",
+        "verify": "已核"
+      },
+      {
+        "id": "C-79",
+        "title": "人形馆事件",
+        "author": "绫辻行人",
+        "year": 1989,
+        "category": "建筑密室",
+        "spoilLevel": "medium",
+        "structure": "人偶＋宅邸，凶手在“活人与假人”之间。",
+        "verify": "已核"
+      },
+      {
+        "id": "C-80",
+        "title": "钟表馆事件",
+        "author": "绫辻行人",
+        "year": 1991,
+        "category": "建筑密室",
+        "spoilLevel": "medium",
+        "structure": "整馆时间被改写，所有人对“几点”的判断失效。",
+        "verify": "已核"
+      },
+      {
+        "id": "C-81",
+        "title": "黑猫馆事件",
+        "author": "绫辻行人",
+        "year": 1992,
+        "category": "建筑密室",
+        "spoilLevel": "medium",
+        "structure": "馆内布局被记忆颠倒，靠“方向感”做诡计。",
+        "verify": "已核"
+      },
+      {
+        "id": "C-82",
+        "title": "暗黑馆事件",
+        "author": "绫辻行人",
+        "year": 2004,
+        "category": "建筑密室",
+        "spoilLevel": "medium",
+        "structure": "超大宅邸＋血缘纠葛，宏大到近乎神话。",
+        "verify": "已核"
+      },
+      {
+        "id": "C-83",
+        "title": "姑获鸟之夏",
+        "author": "京极夏彦",
+        "year": 1994,
+        "category": "妖怪推理",
+        "spoilLevel": "medium",
+        "structure": "以民俗与心理暗示解释“不可能”，科学解与妖怪解并行。",
+        "verify": "已核"
+      },
+      {
+        "id": "C-84",
+        "title": "魍魉之匣",
+        "author": "京极夏彦",
+        "year": 1995,
+        "category": "妖怪推理",
+        "spoilLevel": "medium",
+        "structure": "箱与匣的意象贯穿，物理与心理同时收束。",
+        "verify": "已核"
+      },
+      {
+        "id": "C-85",
+        "title": "解体诸因",
+        "author": "西泽保彦",
+        "year": 1995,
+        "category": "分尸推理",
+        "spoilLevel": "light",
+        "structure": "九个短篇全在问“为什么要分尸”，动机即谜面。",
+        "verify": "已核"
+      },
+      {
+        "id": "C-86",
+        "title": "剪刀男",
+        "author": "殊能将之",
+        "year": 1999,
+        "category": "叙述性诡计",
+        "spoilLevel": "heavy",
+        "structure": "叙述者身份被刻意模糊，读者自行填补。",
+        "verify": "已核"
+      },
+      {
+        "id": "C-87",
+        "title": "首无作祟之物",
+        "author": "三津田信三",
+        "year": 2007,
+        "category": "民俗密室",
+        "spoilLevel": "medium",
+        "structure": "无头尸＋村落传说，身份与首级分别成谜。",
+        "verify": "已核"
+      },
+      {
+        "id": "C-88",
+        "title": "厌魅·附体之物",
+        "author": "三津田信三",
+        "year": 2006,
+        "category": "民俗密室",
+        "spoilLevel": "medium",
+        "structure": "附体传说＋封闭村落，目击者全是“被附身的人”。",
+        "verify": "待核"
+      },
+      {
+        "id": "C-89",
+        "title": "密室·自闭之物",
+        "author": "三津田信三",
+        "year": 2009,
+        "category": "民俗密室",
+        "spoilLevel": "medium",
+        "structure": "民俗禁忌＋旧家密室，恐惧感替代物理难度。",
+        "verify": "已核"
+      },
+      {
+        "id": "C-90",
+        "title": "玻璃之锤",
+        "author": "贵志祐介",
+        "year": 2004,
+        "category": "科技密室",
+        "spoilLevel": "medium",
+        "structure": "现代安防系统下的密室，靠对设备原理逐项排查。",
+        "verify": "已核"
+      },
+      {
+        "id": "C-91",
+        "title": "上锁的房间（短篇集）",
+        "author": "贵志祐介",
+        "year": 2011,
+        "category": "科技密室",
+        "spoilLevel": "light",
+        "structure": "每篇一个纯物理密室，全靠现场细节＋设备原理。",
+        "verify": "已核"
+      },
+      {
+        "id": "C-92",
+        "title": "密室收藏家",
+        "author": "大山诚一郎",
+        "year": 2012,
+        "category": "狭义密室",
+        "spoilLevel": "light",
+        "structure": "先问“为什么要造密室”，五个动机各成一篇。",
+        "verify": "已核"
+      },
+      {
+        "id": "C-93",
+        "title": "体育馆之谜",
+        "author": "青崎有吾",
+        "year": 2012,
+        "category": "广义密室",
+        "spoilLevel": "medium",
+        "structure": "校园封闭空间＋雨伞与脚印，纯逻辑排除。",
+        "verify": "已核"
+      },
+      {
+        "id": "C-94",
+        "title": "水族馆之谜",
+        "author": "青崎有吾",
+        "year": 2013,
+        "category": "广义密室",
+        "spoilLevel": "medium",
+        "structure": "水族馆动线＋饲养记录，靠时间与路径排除。",
+        "verify": "已核"
+      },
+      {
+        "id": "C-95",
+        "title": "敲响密室之门",
+        "author": "青崎有吾",
+        "year": 2016,
+        "category": "狭义密室",
+        "spoilLevel": "light",
+        "structure": "两人分工：一个专攻“怎么做的”，一个专攻“为什么做”。",
+        "verify": "已核"
+      },
+      {
+        "id": "C-96",
+        "title": "地雷格里科",
+        "author": "青崎有吾",
+        "year": 2023,
+        "category": "游戏化推理",
+        "spoilLevel": "light",
+        "structure": "把推理写成桌游式对决，规则即谜面。",
+        "verify": "待核"
+      },
+      {
+        "id": "C-97",
+        "title": "尸人庄谜案",
+        "author": "今村昌弘",
+        "year": 2017,
+        "category": "设定系密室",
+        "spoilLevel": "medium",
+        "structure": "丧尸围城＋暴风雪山庄，外部威胁迫使人困在馆内。",
+        "verify": "已核"
+      },
+      {
+        "id": "C-98",
+        "title": "魔眼之匣",
+        "author": "今村昌弘",
+        "year": 2019,
+        "category": "设定系密室",
+        "spoilLevel": "medium",
+        "structure": "预言能力＋封闭村落，预告死亡无法阻止。",
+        "verify": "已核"
+      },
+      {
+        "id": "C-99",
+        "title": "红莲馆的杀人",
+        "author": "阿津川辰海",
+        "year": 2019,
+        "category": "建筑密室",
+        "spoilLevel": "medium",
+        "structure": "馆系列＋双侦探竞争，两种解答并存。",
+        "verify": "已核",
+        "note": "原记录 2018 有误：讲谈社 Taiga 2019-09 出版（2018 是其第二作《星咏师的记忆》）。"
+      },
+      {
+        "id": "C-100",
+        "title": "苍海馆的杀人",
+        "author": "阿津川辰海",
+        "year": 2021,
+        "category": "孤岛对照",
+        "spoilLevel": "medium",
+        "structure": "沉没中的孤岛，物理封闭与心理封闭同时收紧。",
+        "verify": "已核",
+        "note": "原记录 2020 有误：讲谈社 Taiga 2021-02 出版。"
+      },
+      {
+        "id": "C-101",
+        "title": "透明人潜入密室",
+        "author": "阿津川辰海",
+        "year": 2020,
+        "category": "设定系密室",
+        "spoilLevel": "medium",
+        "structure": "设定“看不见的人”存在，再重新定义密室。",
+        "verify": "已核",
+        "note": "原记录 2021 有误：讲谈社 Taiga 2020-05 出版。"
+      },
+      {
+        "id": "C-102",
+        "title": "密室黄金时代的杀人事件",
+        "author": "鸭崎暖炉",
+        "year": 2022,
+        "category": "机械密室",
+        "spoilLevel": "light",
+        "structure": "把密室当规则：密室不被破解就无罪。",
+        "verify": "已核"
+      },
+      {
+        "id": "C-103",
+        "title": "向日葵不开的夏天",
+        "author": "道尾秀介",
+        "year": 2005,
+        "category": "叙述性诡计",
+        "spoilLevel": "heavy",
+        "structure": "儿童视角＋超现实转世，真相被视角扭曲。",
+        "verify": "已核"
+      },
+      {
+        "id": "C-104",
+        "title": "有翼之暗",
+        "author": "麻耶雄嵩",
+        "year": 1991,
+        "category": "多重解答",
+        "spoilLevel": "medium",
+        "structure": "连续给出多个解答，最后连“侦探”本身也被质疑。",
+        "verify": "已核"
+      },
+      {
+        "id": "C-105",
+        "title": "活尸之死",
+        "author": "山口雅也",
+        "year": 1989,
+        "category": "设定系密室",
+        "spoilLevel": "medium",
+        "structure": "设定“死者会复活”，重新定义杀人案。",
+        "verify": "已核"
+      },
+      {
+        "id": "C-106",
+        "title": "凛冬之棺",
+        "author": "孙沁文（鸡丁）",
+        "year": 2018,
+        "category": "机械密室",
+        "spoilLevel": "medium",
+        "structure": "地下室、悬吊木屋、监视下的房间，多个密室共用家族秘密。",
+        "verify": "已核"
+      },
+      {
+        "id": "C-107",
+        "title": "1/13密室杀人",
+        "author": "鸡丁（孙沁文）",
+        "year": 2013,
+        "category": "狭义密室",
+        "spoilLevel": "light",
+        "structure": "十三篇同主题短篇，每篇换一种物理条件。",
+        "verify": "已核",
+        "note": "非正式出版物：2013-09 私印 100 余册，仅供原创作品交流展；大部分篇目已修订收入 2022 年《雪祭》，引用请用《雪祭》版本。"
+      },
+      {
+        "id": "C-108",
+        "title": "雪祭",
+        "author": "孙沁文（鸡丁）",
+        "year": 2022,
+        "category": "狭义密室",
+        "spoilLevel": "heavy",
+        "structure": "按环境条件组集：棺材、胶带、雪地、树屋、摩天轮、舞台。",
+        "verify": "已核"
+      },
+      {
+        "id": "C-109",
+        "title": "13·67",
+        "author": "陈浩基",
+        "year": 2014,
+        "category": "结构对照",
+        "spoilLevel": "light",
+        "structure": "六个短篇倒序拼成六十年，最后一篇回答第一篇。",
+        "verify": "已核"
+      },
+      {
+        "id": "C-110",
+        "title": "网内人",
+        "author": "陈浩基",
+        "year": 2017,
+        "category": "数字痕迹",
+        "spoilLevel": "light",
+        "structure": "网络霸凌＋匿名身份，靠数据痕迹追踪。",
+        "verify": "已核"
+      },
+      {
+        "id": "C-111",
+        "title": "名侦探柯南（机械密室系列案件）",
+        "author": "青山刚昌",
+        "year": 1994,
+        "category": "大众化样本",
+        "spoilLevel": "light",
+        "structure": "单集一个密室，日常物品＋单一物理原理，节奏极快。",
+        "verify": "已核"
+      },
+      {
+        "id": "C-112",
+        "title": "金田一少年事件簿",
+        "author": "天树征丸 / 金成阳三郎",
+        "year": 1992,
+        "category": "大众化样本",
+        "spoilLevel": "light",
+        "structure": "孤岛/雪山封闭＋连续命案，每次死亡推进一条线索。",
+        "verify": "已核"
+      },
+      {
+        "id": "C-113",
+        "title": "中国古代公案小说（《包公案》《狄公案》）",
+        "author": "佚名 / 高罗佩等",
+        "year": 0,
+        "category": "古风参考",
+        "spoilLevel": "light",
+        "structure": "无现代鉴证条件下的断案：人证、物证常识与官员推理。",
+        "verify": "已核"
+      }
+    ],
+    "eras": [
+      {
+        "id": "E-01",
+        "name": "启蒙期",
+        "years": "1841–1900",
+        "traits": "密室作为“奇观”出现，重设定、轻公平，解答常靠外部力量。"
+      },
+      {
+        "id": "E-02",
+        "name": "过渡期",
+        "years": "1901–1920",
+        "traits": "开始强调“读者也能解”，出现固定侦探与系列化短篇。"
+      },
+      {
+        "id": "E-03",
+        "name": "黄金时代",
+        "years": "1920–1939",
+        "traits": "公平竞赛写进规则，密室与不在场证明被系统化。"
+      },
+      {
+        "id": "E-04",
+        "name": "日系本格起步",
+        "years": "1946–1980",
+        "traits": "和室、雪国、旧家族，把本土空间变成机关的一部分。"
+      },
+      {
+        "id": "E-05",
+        "name": "新本格",
+        "years": "1981–2000",
+        "traits": "建筑与时间成为主角，允许“为诡计而造世界”。"
+      },
+      {
+        "id": "E-06",
+        "name": "多元本格",
+        "years": "2001–2026",
+        "traits": "科技、设定系、短篇集复兴，中文作者进入国际视野。"
+      }
+    ],
+    "motifs": [
+      {
+        "id": "M-01",
+        "name": "暴风雪山庄",
+        "condition": "交通中断＋人数有限＋无法求援",
+        "failMode": "读者会先数人头，人数必须前后一致"
+      },
+      {
+        "id": "M-02",
+        "name": "童谣/日历预告",
+        "condition": "一段可被误读的文本＋固定死亡节奏",
+        "failMode": "预告太准失去悬念，太糊像凑数"
+      },
+      {
+        "id": "M-03",
+        "name": "双胞胎身份替换",
+        "condition": "两人外形一致＋至少一人长期不在场",
+        "failMode": "必须解释为何无人能分辨声音与习惯"
+      },
+      {
+        "id": "M-04",
+        "name": "时间错位",
+        "condition": "所有时间证据都真实，但指向另一天",
+        "failMode": "任何一处日期对不上就全崩"
+      },
+      {
+        "id": "M-05",
+        "name": "不可靠叙述",
+        "condition": "叙述者有能力不说、且有不说的动机",
+        "failMode": "必须做到“没写假话”，否则是欺骗读者"
+      },
+      {
+        "id": "M-06",
+        "name": "密室伪装自杀",
+        "condition": "现场只能由内部形成，凶手无需进入",
+        "failMode": "法医常识要过关：伤口角度、血迹分布"
+      },
+      {
+        "id": "M-07",
+        "name": "监视下的消失",
+        "condition": "监视有盲区，且盲区成因合理",
+        "failMode": "盲区不能靠“恰好没看见”，要有物理原因"
+      },
+      {
+        "id": "M-08",
+        "name": "无面尸/身份误认",
+        "condition": "尸体损毁或错认，且有人有动机配合错认",
+        "failMode": "必须交代当时技术做不到快速鉴定"
+      },
+      {
+        "id": "M-09",
+        "name": "全员共谋",
+        "condition": "所有证人都有共同利益",
+        "failMode": "人多必泄密，需解释为何长期无人反水"
+      },
+      {
+        "id": "M-10",
+        "name": "建筑诡计",
+        "condition": "房屋结构本身参与作案",
+        "failMode": "平面图必须能对上每一句描写"
+      },
+      {
+        "id": "M-11",
+        "name": "机械延时装置",
+        "condition": "有稳定的动力源（重力、水、冰、弹簧）",
+        "failMode": "冰融化时间、绳子张力都要算得出来"
+      },
+      {
+        "id": "M-12",
+        "name": "尸体被移动",
+        "condition": "第一现场与发现现场不同",
+        "failMode": "尸斑、血迹流向会出卖移动"
+      },
+      {
+        "id": "M-13",
+        "name": "动物/自然力介入",
+        "condition": "有可信的动物行为逻辑",
+        "failMode": "一旦被判“天降”，公平性全失"
+      },
+      {
+        "id": "M-14",
+        "name": "死亡留言",
+        "condition": "死者在极短时间内只能留下极简信息",
+        "failMode": "留言不能太完整，否则不像濒死所写"
+      },
+      {
+        "id": "M-15",
+        "name": "封闭交通工具",
+        "condition": "移动中无法离开＋乘客固定",
+        "failMode": "停车、上下客的时间点必须逐一对齐"
+      },
+      {
+        "id": "M-16",
+        "name": "多重解答",
+        "condition": "同一组证据能支撑两套以上自洽结论",
+        "failMode": "每一套都要真自洽，否则像凑数"
+      },
+      {
+        "id": "M-17",
+        "name": "书中书/戏中戏",
+        "condition": "案件被写进小说、剧本或记录里",
+        "failMode": "套层超过两层读者会失焦"
+      },
+      {
+        "id": "M-18",
+        "name": "数字痕迹替身",
+        "condition": "设备在场但人不在场",
+        "failMode": "必须解释代刷、代持、远程操控的可行性"
+      }
+    ],
+    "pitfalls": [
+      {
+        "id": "P-01",
+        "rule": "泄底分三级",
+        "detail": "轻度＝只说结构；中度＝说结构与关键转折；重度＝说出解答。入库必须标级，营销文案不得超级。"
+      },
+      {
+        "id": "P-02",
+        "rule": "致敬与抄袭的边界",
+        "detail": "借结构可，借具体机关组合不可；同一手法换介质可，换名字不可。"
+      },
+      {
+        "id": "P-03",
+        "rule": "年代技术要过关",
+        "detail": "1980 年前无 DNA 快速比对、无手机定位；写旧年代不能用新技术破案。"
+      },
+      {
+        "id": "P-04",
+        "rule": "现代题材要处理监控与手机",
+        "detail": "不解释监控，读者第一句就是“调监控”。必须先解决数字痕迹。"
+      },
+      {
+        "id": "P-05",
+        "rule": "线索必须全给",
+        "detail": "解答用到的每个关键事实，都要在揭晓前以可被注意的方式出现过。"
+      },
+      {
+        "id": "P-06",
+        "rule": "红鲱鱼不超过两条",
+        "detail": "同时误导三条以上，读者会觉得被耍而不是被挑战。"
+      },
+      {
+        "id": "P-07",
+        "rule": "诡计复用要换皮",
+        "detail": "同一手法第二次出现，必须换环境、换动机、换观察角度。"
+      },
+      {
+        "id": "P-08",
+        "rule": "译名与年份必须统一",
+        "detail": "同一作品在不同条目里作者译名、首版年要一致，否则检索会乱。"
+      },
+      {
+        "id": "P-09",
+        "rule": "动机要撑得住仪式感",
+        "detail": "大费周章造密室，必须有不能用一刀解决的理由，否则读者不服。"
+      },
+      {
+        "id": "P-10",
+        "rule": "条目信息须可核",
+        "detail": "作者、首版年、国别以出版社或权威书目为准，不采信二手书评的记忆性描述。"
+      },
+      {
+        "id": "P-11",
+        "rule": "待核条目不得直接商用",
+        "detail": "标 verify=待核 的条目，对外文案与付费内容使用前必须复核出版社年表。"
+      },
+      {
+        "id": "P-12",
+        "rule": "系列作品标清第几部",
+        "detail": "馆系列、金田一系列等，条目要能定位到具体一本，不能只写系列名。"
+      },
+      {
+        "id": "P-13",
+        "rule": "区分正式出版与私印本",
+        "detail": "私印、同人、内部交流集不得当作正式出版物引用（如鸡丁《1/13密室杀人》），需注明并给出正式版本出处。"
+      },
+      {
+        "id": "P-14",
+        "rule": "连载年与单行本年只记一个",
+        "detail": "首发按连载开始年，成书年写进 note；获奖年绝不写进 year 字段（狱门岛、密室收藏家都栽过）。"
+      }
+    ]
+  }
+}

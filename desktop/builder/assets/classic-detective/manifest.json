@@ -1,0 +1,95 @@
+{
+  "$schema": "./classic-detective.manifest.schema.json",
+  "name": "古典推理案例包",
+  "library": "classic-detective",
+  "version": "1.2.1",
+  "copy": {
+    "hook": "写密室卡在“这不合理”时，五分钟找到别人怎么解的——只给结构，不给你泄底。",
+    "pain": "网上搜到的解答，一半是错的，一半直接把谜底糊你脸上。照着抄，读者第一句话就是“这不就是某某书”。",
+    "when": [
+      "设计密室，需要选型时",
+      "卡文，想找一个能借的结构",
+      "动笔前怕撞梗，先查重",
+      "想知道某个手法今天照搬会怎么死"
+    ],
+    "inside": [
+      "113 部作品，1841–2023，英日美中四地",
+      "每条标泄底等级：轻 / 中 / 重",
+      "108 条已核出版社书目，5 条待核已标明",
+      "18 个可复用母题 + 14 条避坑规则"
+    ],
+    "how": "写作时只推最相似的三条结构，不给解答，避免答案混进你自己的稿子。",
+    "stack": "写密室 → 配密室诡计库（手法选型）→ 成稿前用公平性铁律自检。"
+  },
+  "generatedAt": "2026-12-12T03:27:08.148Z",
+  "aggregate": "3c1bf6310a2eef00b23a5a1dba9f5b5b124d0b5e8f61f23715c45a4ba57d5b92",
+  "fileCount": 6,
+  "bytes": 182569,
+  "files": [
+    {
+      "path": "01-案例总表.json",
+      "module": "cases",
+      "moduleVersion": "1.2.1",
+      "sha256": "234745df2c8fc736ff7a1290add0f4f32b1287abe27aff5e62858b0dd42f58f2",
+      "size": 54513
+    },
+    {
+      "path": "02-分代与流派.json",
+      "module": "eras",
+      "moduleVersion": "1.2.1",
+      "sha256": "adecc7dd36f59fd75045321733aaec1395e40890ba8ba5c68ae6c2e65798153a",
+      "size": 2321
+    },
+    {
+      "path": "03-可复用母题.json",
+      "module": "motifs",
+      "moduleVersion": "1.2.1",
+      "sha256": "aabd955c4488ec34194f361f71e86d284090bb3dd06a0e47e0681f798e7f1cb1",
+      "size": 5039
+    },
+    {
+      "path": "04-泄底与避坑.json",
+      "module": "pitfalls",
+      "moduleVersion": "1.2.1",
+      "sha256": "78a50a81751c121b4db387638d099cf34ac52caa224d296e5d71bd6234b2b9b6",
+      "size": 2914
+    },
+    {
+      "path": "digest.json",
+      "sha256": "a3830f3f7fb950fd839a21afde08eeb82834a64fb86109c61051cb85b3878aa7",
+      "size": 45140
+    },
+    {
+      "path": "index.json",
+      "sha256": "538bb2fea5be9a6283732618bc5d35f61becae5ae5f24d9ed873c0a23050f645",
+      "size": 72642
+    }
+  ],
+  "modules": [
+    {
+      "module": "cases",
+      "moduleVersion": "1.2.1",
+      "path": "01-案例总表.json"
+    },
+    {
+      "module": "eras",
+      "moduleVersion": "1.2.1",
+      "path": "02-分代与流派.json"
+    },
+    {
+      "module": "motifs",
+      "moduleVersion": "1.2.1",
+      "path": "03-可复用母题.json"
+    },
+    {
+      "module": "pitfalls",
+      "moduleVersion": "1.2.1",
+      "path": "04-泄底与避坑.json"
+    }
+  ],
+  "entry": "index.json",
+  "minAppVersion": "0.6.2",
+  "signature": null,
+  "rollout": 100,
+  "killSwitch": false
+}

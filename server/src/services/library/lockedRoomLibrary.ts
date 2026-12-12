@@ -1,19 +1,21 @@
 import fs from "node:fs";
 import path from "node:path";
 
+import { isLibraryEnabled, resolveLibraryLocation } from "./libraryRegistry";
+
 /**
- * 密室诡计样本库 · 只读加载器（P0）
+ * 密室诡计样本库 · 只读加载器
  *
- * 数据来源两级：
- * 1. 打包资源 `resources/assets/locked-room/current/index.json`（安装包兜底）
- * 2. 热更新目录同路径（P1 由更新器原子替换后再切换指针）
+ * 数据来源三级（见 libraryRegistry）：
+ * 1. 用户目录 `libraries/locked-room/current/index.json`（在线更新写入）
+ * 2. 安装包内置 `resources/assets/libraries/locked-room/current/index.json`
+ * 3. 开发态 `desktop/builder/assets/libraries/locked-room`
  *
- * P0 只读，不写盘、不联网；读取失败一律降级为「无知识库」，
+ * 只读，不写盘、不联网；读取失败一律降级为「无知识库」，
  * 绝不让创作链路因为样本库缺失而失败。
  */
 
 const LIBRARY_ID = "locked-room";
-const RELATIVE_DIR = path.join("assets", "locked-room");
 
 export interface LockedRoomTechnique {
   id: string;
@@ -44,36 +46,37 @@ export interface LockedRoomIndex {
 }
 
 export interface LockedRoomSnapshot {
-  source: "resources" | "development" | "missing";
+  source: "user" | "resources" | "development" | "missing";
   root: string | null;
   version: string | null;
   index: LockedRoomIndex | null;
-}
-
-function candidateRoots(): string[] {
-  const roots: string[] = [];
-  const envDir = process.env.AI_NOVEL_DESKTOP_RESOURCES_DIR?.trim();
-  if (envDir) roots.push(path.resolve(envDir));
-  // 打包态：desktop 侧 spawn 服务时 cwd 即为 resources 根
-  if (process.cwd()) roots.push(process.cwd());
-  // 开发态：仓库根下的 builder 目录
-  roots.push(path.resolve(__dirname, "../../../../desktop/builder"));
-  return roots;
+  enabled: boolean;
 }
 
 export function resolveLockedRoomRoot(): { root: string; source: LockedRoomSnapshot["source"] } | null {
-  for (const base of candidateRoots()) {
-    const dir = path.join(base, RELATIVE_DIR);
-    if (fs.existsSync(path.join(dir, "current", "index.json")) || fs.existsSync(path.join(dir, ".bak", "index.json"))) {
-      const source: LockedRoomSnapshot["source"] =
-        base === process.cwd() ? "resources" : "development";
-      return { root: dir, source };
-    }
-  }
-  return null;
+  const located = resolveLibraryLocation(LIBRARY_ID);
+  if (!located) return null;
+  return { root: located.root, source: located.origin };
 }
 
 let cache: LockedRoomSnapshot | null = null;
+let cacheStamp = "";
+
+/** 内容库在客户端下载/启停后会换目录或改 mtime，据此让缓存自然失效。 */
+function currentStamp(): string {
+  const located = resolveLockedRoomRoot();
+  if (!located) return "missing";
+  const parts: string[] = [located.root, String(isLibraryEnabled(LIBRARY_ID))];
+  for (const dir of ["current", ".bak"]) {
+    try {
+      const stat = fs.statSync(path.join(located.root, dir, "index.json"));
+      parts.push(`${dir}:${stat.mtimeMs}:${stat.size}`);
+    } catch {
+      parts.push(`${dir}:-`);
+    }
+  }
+  return parts.join("|");
+}
 
 /** current 被写坏、或热更新只完成一半时，退到 .bak，保证创作链路不白屏。 */
 function readIndexFrom(root: string): { index: LockedRoomIndex; dir: "current" | ".bak" } | null {
@@ -92,16 +95,19 @@ function readIndexFrom(root: string): { index: LockedRoomIndex; dir: "current" |
 }
 
 export function loadLockedRoomLibrary(options: { force?: boolean } = {}): LockedRoomSnapshot {
-  if (cache && !options.force) return cache;
+  const stamp = options.force ? "" : currentStamp();
+  if (cache && !options.force && stamp === cacheStamp) return cache;
   const located = resolveLockedRoomRoot();
   if (!located) {
-    cache = { source: "missing", root: null, version: null, index: null };
+    cache = { source: "missing", root: null, version: null, index: null, enabled: true };
+    cacheStamp = currentStamp();
     return cache;
   }
   const loaded = readIndexFrom(located.root);
   if (!loaded) {
     console.warn("[locked-room] 样本库读取失败（current 与 .bak 均不可用），按缺失处理");
-    cache = { source: "missing", root: null, version: null, index: null };
+    cache = { source: "missing", root: null, version: null, index: null, enabled: true };
+    cacheStamp = currentStamp();
     return cache;
   }
   cache = {
@@ -109,7 +115,9 @@ export function loadLockedRoomLibrary(options: { force?: boolean } = {}): Locked
     root: located.root,
     version: loaded.index.version ?? null,
     index: loaded.index,
+    enabled: isLibraryEnabled(LIBRARY_ID),
   };
+  cacheStamp = currentStamp();
   if (loaded.dir !== "current") {
     console.warn("[locked-room] current 不可用，已回落到 .bak");
   }
@@ -213,5 +221,9 @@ export function isLockedRoomGenre(
 export function buildLockedRoomProductionBlock(
   genre?: { name?: string | null; description?: string | null; template?: string | null } | null,
 ): string {
-  return isLockedRoomGenre(genre) ? buildLockedRoomPromptBlock() : "";
+  if (!isLockedRoomGenre(genre)) return "";
+  // 用户在内容库里停用后，不再往提示词里塞这套约束
+  const snapshot = loadLockedRoomLibrary();
+  if (!snapshot.enabled) return "";
+  return buildLockedRoomPromptBlock();
 }

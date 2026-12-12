@@ -1,0 +1,119 @@
+{
+  "$schema": "./traces.manifest.schema.json",
+  "name": "密室痕迹轨迹库",
+  "library": "traces",
+  "version": "1.1.0",
+  "copy": {
+    "hook": "足迹能读出身高、体重、走姿和旧伤——44 条痕迹 + 13 张检验量表。",
+    "pain": "写到现场只会写“一片狼藉”；编了个脚印，结果读者一句“这脚印算出来的身高对不上”就崩了。",
+    "when": [
+      "开场设计现场，不知道放什么才算真实",
+      "要让警方先读错一条痕迹，做误导",
+      "用一处小痕迹推翻不在场证明",
+      "要给角色加旧伤、病症、职业习惯的伏笔"
+    ],
+    "inside": [
+      "44 条痕迹，足迹 22 条（含检验方法）、血迹 10、时间线 10、机关 8",
+      "13 张检验量表：身高四公式、步长/步宽/步角分级、病理步态对照",
+      "每条写清：怎么形成 / 怎么检验 / 什么时候不成立 / 怎么被误读",
+      "每个推算都标了误差区间与禁用情形"
+    ],
+    "how": "按场景注入对应痕迹和检验方法，并标注“这条不成立的条件”，避免写出物理不可能的现场。",
+    "stack": "配密室诡计库使用：诡计库选手法，痕迹库保证现场撑得住。"
+  },
+  "generatedAt": "2026-12-12T03:33:12.116Z",
+  "aggregate": "cb36a95a985440246ab360c3af45aea498c7ea4f32083f4ad9925f62b128a7e9",
+  "fileCount": 8,
+  "bytes": 98137,
+  "files": [
+    {
+      "path": "01-痕迹总纲.json",
+      "module": "overview",
+      "moduleVersion": "1.1.0",
+      "sha256": "1e3d77aa6339a3175220e705c19a6bedb7cecea383faa67981f84beda21a9910",
+      "size": 2460
+    },
+    {
+      "path": "02-足迹与地面.json",
+      "module": "footprints",
+      "moduleVersion": "1.1.0",
+      "sha256": "92836645bed323e8454de30ddc3375eb25159457577869dfce4b985ce4c55b59",
+      "size": 15150
+    },
+    {
+      "path": "03-血迹与体液.json",
+      "module": "blood",
+      "moduleVersion": "1.1.0",
+      "sha256": "07448a704e71f844a60ee1ea98f2deef4aa51288ce77ae762bf8bd5bc1285c65",
+      "size": 4549
+    },
+    {
+      "path": "04-时间线痕迹.json",
+      "module": "timeline",
+      "moduleVersion": "1.1.0",
+      "sha256": "463b4822c82b95ea78b96c9d75a48dd0f530fc92a4ee765bdb6f0da1b16603d6",
+      "size": 4453
+    },
+    {
+      "path": "05-机关痕迹.json",
+      "module": "device",
+      "moduleVersion": "1.1.0",
+      "sha256": "96287ac67e9aa2293e651f1d19ff42002fe21ed0ac8d5169effba82bc45f4cdc",
+      "size": 3697
+    },
+    {
+      "path": "06-检验量表.json",
+      "module": "metrics",
+      "moduleVersion": "1.1.0",
+      "sha256": "21666f62bca5f08e356f74e8e8756cfaf3016d38c8fd7d2985f31a22b34756f8",
+      "size": 5036
+    },
+    {
+      "path": "digest.json",
+      "sha256": "a9e1174cf9c73faf8c19a6ef42dba361c136552859cc5bb7b8edf7ba811ecb6f",
+      "size": 24130
+    },
+    {
+      "path": "index.json",
+      "sha256": "3d79cd5459a335ed2ce4a287e8152fd93fe7587fafc9588795a0154d9e5d08e4",
+      "size": 38662
+    }
+  ],
+  "modules": [
+    {
+      "module": "overview",
+      "moduleVersion": "1.1.0",
+      "path": "01-痕迹总纲.json"
+    },
+    {
+      "module": "footprints",
+      "moduleVersion": "1.1.0",
+      "path": "02-足迹与地面.json"
+    },
+    {
+      "module": "blood",
+      "moduleVersion": "1.1.0",
+      "path": "03-血迹与体液.json"
+    },
+    {
+      "module": "timeline",
+      "moduleVersion": "1.1.0",
+      "path": "04-时间线痕迹.json"
+    },
+    {
+      "module": "device",
+      "moduleVersion": "1.1.0",
+      "path": "05-机关痕迹.json"
+    },
+    {
+      "module": "metrics",
+      "moduleVersion": "1.1.0",
+      "path": "06-检验量表.json"
+    }
+  ],
+  "entry": "index.json",
+  "minAppVersion": "0.6.2",
+  "signature": null,
+  "rollout": 100,
+  "killSwitch": false
+}

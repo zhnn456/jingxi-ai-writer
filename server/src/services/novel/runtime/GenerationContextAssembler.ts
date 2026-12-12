@@ -27,6 +27,7 @@ import {
 } from "./runtimeContextBlocks";
 import { buildStoryModePromptBlock, normalizeStoryModeOutput } from "../../storyMode/storyModeProfile";
 import { buildLockedRoomProductionBlock } from "../../library/lockedRoomLibrary";
+import { buildContentPackProductionBlocks } from "../../library/contentPackPrompt";
 import { mapRowToPlan } from "../storyMacro/storyMacroPlanPersistence";
 import {
   buildBookContractContext,
@@ -333,6 +334,8 @@ export class GenerationContextAssembler {
     });
     const macroConstraints = buildMacroConstraintContext(storyMacroPlan);
     const lockedRoomBlock = buildLockedRoomProductionBlock(novel.genre);
+    // 内容包（痕迹检验库、古典推理案例库等）：装了才注入，没装不影响
+    const contentPackBlock = buildContentPackProductionBlocks(novel.genre);
     const productionFoundationPrompt = [
       novel.genre?.name ? `题材基底：${novel.genre.name}` : "",
       novel.genre?.description ? `题材定位：${novel.genre.description}` : "",
@@ -342,6 +345,7 @@ export class GenerationContextAssembler {
         secondary: novel.secondaryStoryMode ? normalizeStoryModeOutput(novel.secondaryStoryMode) : null,
       }),
       lockedRoomBlock,
+      contentPackBlock,
     ].filter(Boolean).join("\n\n");
     const mappedPlan = mapPlan(ensuredPlan);
     const mappedStateSnapshot = buildRuntimeStateSnapshotFromCanonical(canonicalState);
