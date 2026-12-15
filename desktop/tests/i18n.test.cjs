@@ -131,7 +131,7 @@ test("real native startup and dialogs follow the chosen language without changin
   await main.handles.get("desktop:import-legacy-database")(null,{});assert.equal(main.messages.at(-1).buttons.join("|"),"导入并重启|取消");
   assert.equal(main.updateSchedules(),schedules);
   await main.failure(new Error("中文原始诊断"));
-  assert.equal(main.messages.at(-1).title,"AI 小说创作工作台启动失败");
+  assert.equal(main.messages.at(-1).title,"鲸喜AI写作启动失败");
   assert.ok(main.messages.at(-1).detail.includes("中文原始诊断"));
   assert.equal(main.messages.at(-1).cancelId,2);
 });

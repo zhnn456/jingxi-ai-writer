@@ -1,45 +1,47 @@
-# AI 小说创作工作台英文命名与兼容边界
+# 品牌命名规范
 
-## Background
+## 唯一对外名称
 
-项目中文名为“AI 小说创作工作台”，早期英文展示使用 `AI Novel Production Engine`，仓库使用 `AI Novel Writing Assistant`。英文名称能说明品类，但缺少可被复述和持续积累的品牌识别；同时，产品能力已经从单次写作辅助扩展到自动导演、长篇规划、章节生产、状态回灌、质量修复和叙事资产管理。
+| 场景 | 名称 |
+| --- | --- |
+| 中文正式名 | **鲸喜AI写作** |
+| 英文正式名 | **Jingxi AI Writer** |
+| 组合展示 | 鲸喜AI写作 / Jingxi AI Writer |
 
-## Decision
+界面、桌面应用、安装包、公开介绍站、文档、仓库标题，全部使用这一组名称，不再使用其他品牌名。
 
-中文正式名继续使用 **AI 小说创作工作台**，英文正式名更新为 **Whale Novel Studio**。
+## 已废弃的名称
 
-命名分工如下：
+以下名称只允许作为**历史记录**或**搜索关键词**出现，不得再作为当前品牌展示：
 
-- “AI 小说创作工作台”保持现有中文认知与功能定位。
-- `Biz` 承载创作者身份与英文品牌记忆。
-- `Novel Studio` 让首次接触者立即理解产品服务小说创作。
-- `AI Novel Production Engine` 与 `AI Novel Writing Assistant` 作为旧英文展示名和仓库搜索词继续保留在公开元数据中。
+- `Whale Novel Studio` —— 上游过渡期英文名，已全面停用
+- `AI 小说创作工作台` —— 旧中文名，已全面停用
+- `AI Novel Writing Workspace`、`AI Novel Production Engine` —— 历史英文名
 
-## Current Rule
+## 必须保留的上游署名
 
-用户可见界面、桌面应用、公开介绍站和当前文档应优先组合显示：
+本项目基于 **Biz Novel Studio**（作者 ExplosiveCoderflome，AGPL-3.0）二次开发。以下位置**必须**保留 `Biz Novel Studio` 字样，不得替换或删除：
 
-> AI 小说创作工作台 / Whale Novel Studio
+- `NOTICE`、`LICENSE`、`UPSTREAM.md`、`README.md` 的来源与许可章节
+- 软件内「开源许可」卡片（`client/src/pages/settings/components/OpenSourceLicenseCard.tsx`）
+- 源文件头部的原始版权声明
 
-本次仅更新英文名，不应将“AI 小说创作工作台”描述为原名或旧名。空间有限的中文界面优先显示中文名，并在副标题或页面元数据中显示 `Whale Novel Studio`。
+这是 AGPL-3.0 第 5 条的强制要求，与品牌统一无关。
 
-GitHub 仓库名、Pages 路径、应用数据目录、环境变量、内部包名和旧数据库识别信息继续保留既有技术名称。这些标识承担链接、升级、数据和自动化兼容职责，不应仅为视觉统一而修改。
+## 保留的技术标识（不要改）
 
-仓库介绍、页面元数据和公开文档应继续保留 `AI Novel Writing Assistant`、`AI novel writing`、`长篇小说创作` 等品类关键词，让新品牌负责记忆，品类描述负责搜索发现。
+这些字符串承载链接、升级、数据兼容职责，仅为视觉统一而修改会导致老用户更新中断或数据失效：
 
-## Failure Modes
+| 标识 | 位置 | 原因 |
+| --- | --- | --- |
+| `debiaoai.com/whale/files/` | 客户端更新地址 | 已发布安装包写死了这个地址 |
+| `/var/www/homeshow/whale`、`/var/www/downloads/whale` | 服务器目录 | 站点与安装包存放路径 |
+| `whale_admin_token` | 授权后台 localStorage 键 | 改了会让已登录管理员掉线 |
+| `ai-novel-writing-assistant-v2` | 历史包名引用 | 数据库兼容识别 |
 
-- 只显示 `Biz Studio` 而不说明小说品类，首次访问者可能误解为商业咨询或通用设计工作室。
-- 把“AI 小说创作工作台”标成旧名，会让中文用户误以为产品连中文品牌也发生了迁移。
-- 为追求名称统一而修改本地数据目录或旧数据库标记，可能让升级后的用户看不到已有作品。
-- 立即修改 GitHub 仓库名会改变 Pages 地址，并削弱既有链接和关键词入口。
-- 把两个旧英文名长期放在导航主标题中，会削弱 `Whale Novel Studio` 的记忆度；旧名只用于兼容说明和搜索元数据。
+## 品牌位与关键词的区别
 
-## Related Modules
+搜索关键词（SEO）里保留旧名有助于老用户找到新站，但**页面主标题必须只出现当前品牌**：
 
-- `README.md`
-- `client/src/components/layout/`
-- `desktop/`
-- `site/`
-- `docs/public/`
-- `server/src/runtime/appPaths.ts`
+- 保留：`<meta name="keywords">`、`structuredData.alternateName`
+- 必须改：`<title>`、`og:title`、`twitter:title`、页面首屏标题

@@ -699,7 +699,7 @@ function registerDesktopIpcHandlers(): void {
     const bootstrap = desktopBootstrapStore.getSnapshot();
     const updater = desktopUpdaterStore.getSnapshot();
     const summary = [
-      "AI 小说创作工作台近期日志包摘要",
+      "鲸喜AI写作近期日志包摘要",
       `生成时间: ${new Date().toISOString()}`,
       `应用版本: ${app.getVersion()}`,
       `平台: ${process.platform} ${process.arch}`,

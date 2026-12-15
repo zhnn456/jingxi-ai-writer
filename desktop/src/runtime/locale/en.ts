@@ -18,7 +18,7 @@ export default {
   importingData: "Importing old local data",
   importingDataDetail: "Importing the selected old database into the desktop data directory.",
   startupFailed: "Desktop startup failed",
-  failureTitle: "AI Novel Writing Workspace could not start",
+  failureTitle: "Jingxi AI Writer could not start",
   failureMessage: "The desktop app could not finish initialization.",
   failureDetail: "{{error}}\n\nLog directory:\n{{logDir}}\n\nLog file:\n{{logFile}}",
   openLogs: "Open log directory",

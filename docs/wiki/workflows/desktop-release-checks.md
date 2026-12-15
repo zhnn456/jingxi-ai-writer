@@ -44,7 +44,7 @@
 
 构建 job 权限为 `contents: read`，不提供发布用 GH token。签名／打包字节在写入 `build-manifest.json` 之前固定；manifest 与 `latest*.yml` 的 sha512／size 必须一致。上传 job 只上传已校验字节，不得改写安装包后再传；先传安装包与 blockmap，再传更新元数据。Mac 双架构在上传前合并为完整 `latest-mac.yml`，并与两侧 manifest 摘要核对。各平台各自 `stage:desktop`，不得跨 OS／arch 共用 native stage 产物。
 
-安装包 `artifactName` 必须使用连字符 basename（如 `Biz-Novel-Studio-${version}-...`），不得用带空格的 `${productName}`：否则磁盘文件名与 `latest*.yml`／GitHub Release 资源名分叉，构建清单绑定会 fail-closed。应用显示名仍用 `productName: "Biz Novel Studio"`。
+安装包 `artifactName` 必须使用连字符 basename（如 `Jingxi-AI-Writer-${version}-...`），不得用带空格的 `${productName}`：否则磁盘文件名与 `latest*.yml`／GitHub Release 资源名分叉，构建清单绑定会 fail-closed。应用显示名用 `productName: "鲸喜AI写作"`。
 
 ### 平台专属保留
 
@@ -82,7 +82,7 @@ Windows 的 `.cmd` 批处理入口不能通过 `spawnSync(..., { shell: false })
 - 不得删除该测试或放宽断言来“变绿”；
 - 不得把它塞进桌面打包验收或 `Windows Publish Path Verify` 的阻塞清单；
 - 保留在常规 server 测试 CI；打包路径只验证生产 probe、`postgresMigrateDeployPath`、必要 quality/布局与平台产物。
-`Windows Publish Path Verify` 只覆盖生产 Prisma probe、`postgresMigrateDeployPath` 与 desktop build。可移植 `test:release-guards`（含 Mintlify 路径断言）由 Ubuntu `release-checks` 执行，避免把可移植测试的路径分隔符差异误判为 Windows 打包阻塞。
+`Windows Publish Path Verify` 只覆盖生产 Prisma probe、`postgresMigrateDeployPath` 与 desktop build。可移植 `test:release-guards` 由 Ubuntu `release-checks` 执行，避免把可移植测试的路径分隔符差异误判为 Windows 打包阻塞。
 
 ## Related Modules
 

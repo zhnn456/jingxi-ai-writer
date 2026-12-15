@@ -2,7 +2,7 @@
   "schema_version": 1,
   "diagram_type": "architecture",
   "meta": {
-    "title": "AI 小说创作工作台运行架构",
+    "title": "鲸喜AI写作运行架构",
     "locale": "zh-CN",
     "quality_profile": "showcase",
     "repository": {

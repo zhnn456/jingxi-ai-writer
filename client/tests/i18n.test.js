@@ -66,7 +66,7 @@ test('switching locale updates display metadata and the next non-component trans
   await setLocale('en');
   assert.equal(getLocale(), 'en');
   assert.equal(document.documentElement.lang, 'en');
-  assert.equal(document.title, 'AI Novel Writing Workspace | Biz Novel Studio');
+  assert.equal(document.title, 'Jingxi AI Writer');
   assert.equal(saved.get('ai-novel.ui.locale'), 'en');
   assert.equal(i18n.t('networkUnavailable', {ns: 'errors'}), 'Unable to connect. Check your network and try again.');
   await setLocale('zh-CN');
@@ -158,7 +158,7 @@ test('HTML startup uses the bundled English preference before React is mounted',
   const document = {documentElement: {lang: ''}, title: '', querySelectorAll: () => Object.entries(nodes).map(([key, node]) => ({getAttribute: () => key, set textContent(value) { node.textContent = value; }}))};
   vm.runInNewContext(createStartupLocaleScript(), {document, localStorage: {getItem: () => 'en'}});
   assert.equal(document.documentElement.lang, 'en');
-  assert.equal(document.title, 'AI Novel Writing Workspace | Biz Novel Studio');
+  assert.equal(document.title, 'Jingxi AI Writer');
   assert.equal(nodes.startupTitle.textContent, 'Loading your writing workspace');
   assert.equal(nodes.startupDescription.textContent, 'Your workspace will open when the interface and local writing service are ready.');
 });
@@ -168,7 +168,7 @@ test('HTML startup remains readable when browser storage is disabled', async () 
   const document = {documentElement: {lang: ''}, title: '', querySelectorAll: () => []};
   vm.runInNewContext(createStartupLocaleScript(), {document, get localStorage() { throw new Error('blocked'); }});
   assert.equal(document.documentElement.lang, 'zh-CN');
-  assert.equal(document.title, 'AI 小说创作工作台 | Biz Novel Studio');
+  assert.equal(document.title, '鲸喜AI写作');
 });
 
 test('HTML startup uses the native desktop preference with the same renderer override order', async () => {

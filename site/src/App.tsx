@@ -154,11 +154,11 @@ function SiteNav({ page }: { page: "home" | "docs" }) {
   const stars = useGithubStars("ExplosiveCoderflome", "AI-Novel-Writing-Assistant");
   return (
     <nav className="site-nav" aria-label="主导航">
-      <a className="brand" href={sitePath("/")} aria-label="AI 小说创作工作台首页">
+      <a className="brand" href={sitePath("/")} aria-label="鲸喜AI写作首页">
         <span className="brand-mark">
           <img src={appIcon} alt="" aria-hidden="true" />
         </span>
-        <span>AI 小说创作工作台</span>
+        <span>鲸喜AI写作</span>
       </a>
       <div className="nav-links">
         <a href={docsPath()}>文档</a>
@@ -192,7 +192,7 @@ function HomePage() {
     <>
       <section id="top" className="hero" aria-labelledby="hero-title">
         <div className="hero-content">
-          <p className="eyebrow">Whale Novel Studio · AI 驱动的长篇小说生产系统</p>
+          <p className="eyebrow">Jingxi AI Writer · AI 驱动的长篇小说生产系统</p>
           <h1 id="hero-title">说出你的故事</h1>
           <p className="hero-copy">
             从一个念头，到最后一章。<br />
