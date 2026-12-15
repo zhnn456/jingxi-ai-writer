@@ -7,6 +7,7 @@ import {
   ChevronLeft,
   ChevronRight,
   CircleHelp,
+  CircleUserRound,
   Database,
   Globe2,
   Headset,
@@ -15,6 +16,7 @@ import {
   LayoutDashboard,
   ListTodo,
   MonitorPlay,
+  PackageOpen,
   Radar,
   SquareStack,
   ScanSearch,
@@ -60,7 +62,7 @@ const navGroups: NavGroup[] = [
       { to: "/", label: "home", icon: House },
       { to: "/help", label: "guide", icon: CircleHelp },
       { to: "/market-radar", label: "marketRadar", icon: Radar },
-      { to: "/novels", label: "novels", icon: BookOpenText },
+      { to: "/novels", label: "writingCenter", icon: BookOpenText },
       { to: "/outlines", label: "outlines", icon: FileText },
       { to: "/drama", label: "drama", icon: MonitorPlay, disabled: true },
       { to: "/comic", label: "comic", icon: SquareStack },
@@ -76,6 +78,7 @@ const navGroups: NavGroup[] = [
       { to: "/titles", label: "titles", icon: SquarePen },
       { to: "/knowledge", label: "knowledge", icon: Database },
       { to: "/worlds", label: "worlds", icon: Globe2 },
+      { to: "/content-library", label: "contentLibrary", icon: PackageOpen },
       { to: "/style-engine", label: "styleEngine", icon: WandSparkles },
       { to: "/anti-ai-rules", label: "antiAiRules", icon: ShieldCheck },
       { to: "/base-characters", label: "characters", icon: UsersRound },
@@ -148,6 +151,21 @@ export function ProjectNavigation({ collapsed = false, className, onNavigate, on
   const failedIndexCount = knowledgeDocuments.filter((item) => item.latestIndexStatus === "failed").length;
 
   const renderBadge = (to: string) => {
+    if (to === "/novels") {
+      if (collapsed) {
+        return null;
+      }
+      return (
+        <Badge
+          variant="outline"
+          className="ml-auto h-5 shrink-0 border-amber-300 bg-amber-100/70 px-1.5 text-[10px] font-semibold text-amber-700"
+          title={t("novelEntryBadge")}
+        >
+          {t("novelEntryBadge")}
+        </Badge>
+      );
+    }
+
     if (to === "/comic") {
       if (collapsed) {
         return null;
@@ -276,7 +294,9 @@ export function ProjectNavigation({ collapsed = false, className, onNavigate, on
                         isActive
                           ? "bg-accent/90 font-semibold text-accent-foreground"
                           : "text-foreground/85 hover:bg-accent/70 hover:text-accent-foreground",
-                        isNovelEntry && !collapsed && isActive && "ring-1 ring-primary/20",
+                        isNovelEntry && !collapsed && (isActive
+                          ? "ring-1 ring-amber-400/60 bg-amber-500/10"
+                          : "bg-amber-500/5 hover:bg-amber-500/10"),
                       )}
                     >
                       <span
@@ -291,12 +311,12 @@ export function ProjectNavigation({ collapsed = false, className, onNavigate, on
                         className={cn(
                           "h-[18px] w-[18px] shrink-0 transition-transform duration-150 group-hover:scale-105",
                           collapsed ? "mx-auto" : "mr-3",
-                          isNovelEntry ? "text-primary" : isActive ? "text-foreground" : "text-muted-foreground group-hover:text-foreground",
+                          isNovelEntry ? "text-amber-600" : isActive ? "text-foreground" : "text-muted-foreground group-hover:text-foreground",
                         )}
                       />
 
                       {!collapsed ? (
-                        <span className={cn("truncate", isNovelEntry && "font-semibold")}>
+                        <span className={cn("truncate", isNovelEntry && "font-semibold text-amber-700")}>
                           {t(item.label)}
                         </span>
                       ) : null}
@@ -329,6 +349,35 @@ export default function Sidebar({ collapsed, onToggle }: SidebarProps) {
       </div>
       <ProjectNavigation collapsed={collapsed} className="min-h-0 flex-1 space-y-4 overflow-y-auto overscroll-contain pr-1"
         onOpenVisualAssets={() => setVisualAssetLibraryOpen(true)} />
+      <div className="mt-2 border-t border-border/60 pt-2">
+        <NavLink
+          to="/account"
+          title={collapsed ? t("account") : undefined}
+          className="block rounded-md"
+        >
+          {({ isActive }) => (
+            <div
+              className={cn(
+                "relative flex items-center rounded-md text-sm transition-colors",
+                collapsed ? "justify-center px-2 py-2.5" : "py-2 pl-4 pr-2",
+                isActive
+                  ? "bg-accent/90 font-semibold text-accent-foreground"
+                  : "text-foreground/85 hover:bg-accent/70 hover:text-accent-foreground",
+              )}
+            >
+              <span
+                className={cn(
+                  "absolute left-1 top-1/2 h-5 w-1 -translate-y-1/2 rounded-full bg-primary transition-all duration-200",
+                  isActive ? "scale-y-100 opacity-100" : "scale-y-0 opacity-0",
+                  collapsed && "left-0.5 h-6",
+                )}
+              />
+              <CircleUserRound className={cn("h-[18px] w-[18px] shrink-0", collapsed ? "mx-auto" : "mr-3")} />
+              {!collapsed ? <span className="truncate">{t("account")}</span> : null}
+            </div>
+          )}
+        </NavLink>
+      </div>
       <VisualAssetLibraryDialog open={visualAssetLibraryOpen} onOpenChange={setVisualAssetLibraryOpen} />
     </aside>
   );

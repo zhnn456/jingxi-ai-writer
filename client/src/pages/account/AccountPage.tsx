@@ -60,7 +60,7 @@ export default function AccountPage() {
   const [savingPwd, setSavingPwd] = useState(false);
   const [profileMsg, setProfileMsg] = useState("");
   const [pwdMsg, setPwdMsg] = useState("");
-  const [license, setLicense] = useState<{ plan: string; price?: number | null; expired?: boolean } | null>(null);
+  const [license, setLicense] = useState<{ plan: string; price?: number | null; expired?: boolean; activated?: boolean; campaignActive?: boolean; campaignDaysLeft?: number } | null>(null);
 
   const load = async () => {
     try {
@@ -76,7 +76,14 @@ export default function AccountPage() {
     try {
       const lr = await getLicenseStatus();
       if (lr.data) {
-        setLicense({ plan: lr.data.plan, price: lr.data.price, expired: lr.data.expired });
+        setLicense({
+          plan: lr.data.plan,
+          price: lr.data.price,
+          expired: lr.data.expired,
+          activated: lr.data.activated,
+          campaignActive: lr.data.campaign?.active,
+          campaignDaysLeft: lr.data.campaign?.daysLeft,
+        });
       }
     } catch {
       /* 授权服务器未连上则不显示 */
@@ -142,7 +149,9 @@ export default function AccountPage() {
   };
 
   const planLabel =
-    license?.plan === "premium" ? "高级版" : license?.plan === "standard" ? "标准版" : "试用版";
+    license?.campaignActive && !license.activated
+      ? "公测免费"
+      : license?.plan === "premium" ? "高级版" : license?.plan === "standard" ? "标准版" : "试用版";
 
   return (
     <div className="mx-auto w-full max-w-3xl px-4 py-6 sm:px-6 lg:px-8">
@@ -270,8 +279,10 @@ export default function AccountPage() {
               </Badge>
               {license.expired ? (
                 <span className="text-destructive">已过期</span>
+              ) : license.campaignActive && !license.activated ? (
+                <span className="text-muted-foreground">公测免费期内，全功能开放；还剩 {license.campaignDaysLeft} 天</span>
               ) : (
-                <span className="text-muted-foreground">{license.plan === "trial" ? "体验中，尚未激活授权" : `已激活${license.price ? `（¥${license.price}）` : ""}`}</span>
+                <span className="text-muted-foreground">{license.plan === "trial" ? "免费版：1 部作品 · 共 3 章，注册邮箱可领 7 天全功能" : `已激活${license.price ? `（¥${license.price}）` : ""}`}</span>
               )}
             </div>
           ) : (

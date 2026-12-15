@@ -1,4 +1,5 @@
 import UiText from "@/components/i18n/LocalizedText";
+import { useState } from "react";
 import { i18n as uiI18n, useTranslation as useUiTranslation, toUiText as uiTextValue } from "@/i18n";
 import { Link } from "react-router-dom";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
@@ -10,6 +11,7 @@ import { deleteWorld, getWorldList } from "@/api/world";
 import { queryKeys } from "@/api/queryKeys";
 import { featureFlags } from "@/config/featureFlags";
 import { toast } from "@/components/ui/toast";
+import LockedRoomLibraryView from "./LockedRoomLibraryView";
 
 interface WorldLibraryCardProjection {
   summary: string;
@@ -235,6 +237,7 @@ export default function WorldList() {
   });
 
   const worlds = worldListQuery.data?.data ?? [];
+  const [activeTab, setActiveTab] = useState<"worlds" | "locked-room">("worlds");
 
   const handleDelete = (worldId: string, worldName: string) => {
     const confirmed = window.confirm(uiI18n.t("presentation.confirmDeleteWorldSample",{ns:"worlds",name:worldName}));
@@ -265,6 +268,31 @@ export default function WorldList() {
         </div>
       </div>
 
+      <div className="flex flex-wrap items-center gap-1 border-b border-border/40 pb-1">
+        {([
+          { key: "worlds" as const, label: "世界样本库" },
+          { key: "locked-room" as const, label: "密室诡计库" },
+        ]).map((tab) => (
+          <button
+            key={tab.key}
+            type="button"
+            onClick={() => setActiveTab(tab.key)}
+            className={`rounded-full px-4 py-1.5 text-sm transition-colors ${
+              activeTab === tab.key
+                ? "bg-primary/10 font-medium text-primary"
+                : "text-muted-foreground hover:bg-muted/40 hover:text-foreground"
+            }`}
+            aria-pressed={activeTab === tab.key}
+          >
+            {tab.label}
+          </button>
+        ))}
+      </div>
+
+      {activeTab === "locked-room" ? (
+        <LockedRoomLibraryView />
+      ) : (
+        <>
       <details className="group rounded-2xl bg-muted/20 px-5 py-3">
         <summary className="flex cursor-pointer list-none items-center justify-between gap-3 text-sm marker:hidden">
           <span className="font-medium">{uiI18n.t("useASampleInANovel", {ns: "worlds"})}</span>
@@ -402,6 +430,8 @@ export default function WorldList() {
             );
           })}
         </div>
+      )}
+        </>
       )}
     </div>
   );

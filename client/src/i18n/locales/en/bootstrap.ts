@@ -1,5 +1,6 @@
 export default {
-  documentTitle: "AI Novel Writing Workspace | Biz Novel Studio",
+  documentTitle: "Jingxi AI Writer",
+  workspaceLabel: "Local writing workspace",
   startupTitle: "Loading your writing workspace",
   startupDescription: "Your workspace will open when the interface and local writing service are ready.",
   connecting: "Connecting to your local writing service",

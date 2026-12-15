@@ -1,0 +1,15 @@
+{
+  "accounts": [
+    {
+      "accountId": "af0e1aada60a",
+      "nickname": "",
+      "email": "",
+      "avatar": "",
+      "hasPassword": false,
+      "passwordHash": "",
+      "passwordSalt": "",
+      "createdAt": "2026-11-28T12:38:52.153Z",
+      "updatedAt": "2026-11-28T12:38:52.153Z"
+    }
+  ]
+}

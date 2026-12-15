@@ -77,7 +77,7 @@ function assertUpdaterFeed(targetPath) {
   if (!/provider:\s*generic/.test(source)) {
     throw new Error(`Updater feed must use the generic provider: ${targetPath}`);
   }
-  if (!source.includes("https://keygate.de5.net/whale/files/")) {
+  if (!source.includes("https://debiaoai.com/whale/files/")) {
     throw new Error(`Updater feed must point at the Hong Kong update source: ${targetPath}`);
   }
 }

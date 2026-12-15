@@ -66,8 +66,10 @@ export function useChapterExecutionActions({
     queryFn: getLicenseStatus,
   });
   const edition = licenseQuery.data?.data?.edition ?? "none";
+  // 服务端判定的实际可用范围：公测免费期与有效授权都是 full，不做功能分级。
+  const accessMode = licenseQuery.data?.data?.accessMode ?? "limited";
   const gateFeature = (feature: FeatureKey, message: string): boolean => {
-    if (!featureAvailable(edition, feature)) {
+    if (!featureAvailable(edition, feature, accessMode)) {
       onMessage(message);
       return false;
     }

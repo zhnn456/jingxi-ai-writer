@@ -4,6 +4,17 @@ import { apiClient } from "./client";
 export type LicensePlan = "trial" | "standard" | "premium";
 export type LicenseEdition = "none" | LicensePlan;
 
+/** 公测免费期：活动期内全功能开放，不要求激活。 */
+export interface FreeCampaign {
+  id: string;
+  active: boolean;
+  startsAt: string;
+  endsAt: string;
+  daysLeft: number;
+  label: string;
+  now: string;
+}
+
 export interface LicenseStatus {
   activated: boolean;
   /** 是否绑定到当前这台机器。 */
@@ -20,10 +31,14 @@ export interface LicenseStatus {
   expired: boolean;
   /** 售价（元）。 */
   price: number | null;
-  /** Keygate 套餐名（后台配置）。 */
+  /** 授权服务 套餐名（后台配置）。 */
   planName: string | null;
   /** 邮箱领取 7 天试用的公开入口。 */
   trialSignupUrl: string | null;
+  /** 公测免费期状态。 */
+  campaign: FreeCampaign;
+  /** full = 活动期或有效授权（章节不限）；limited = 全账号累计 3 章。 */
+  accessMode: "full" | "limited";
 }
 
 export async function getLicenseStatus(): Promise<ApiResponse<LicenseStatus>> {
@@ -73,17 +88,21 @@ export async function consumeLicenseQuota(): Promise<ApiResponse<LicenseQuota>> 
 
 /**
  * 授权权限：full = 正式授权（章节不限）；limited = 未激活/到期/吊销，
- * 基础功能保留，每本书可再生成 3 章。传 novelId 时返回该书的已用与剩余章数。
+ * 基础功能保留，全账号累计可再生成 3 章。传 novelId 时返回该书的已用与剩余章数。
  */
 export interface LicenseEntitlement {
   mode: "full" | "limited";
-  reason: "active" | "expired" | "inactive";
+  reason: "active" | "campaign" | "expired" | "inactive";
   chapterLimitPerBook: number | null;
   novelId: string | null;
   usedChapters: number | null;
   remainingChapters: number | null;
   planName: string | null;
   expiresAt: string | null;
+  /** 是否有有效授权（活动期 free 不等于已激活）。 */
+  activated: boolean;
+  /** 公测免费期状态。 */
+  campaign: FreeCampaign;
   /** 程序文件完整性校验失败（安装目录被改过）：提示条会明确告知。 */
   tampered?: boolean;
 }

@@ -63,8 +63,23 @@ function replaceDirectoryWithPhysicalCopy(targetDir) {
   const tempDir = `${targetDir}.__detached__`;
   fs.rmSync(tempDir, { recursive: true, force: true });
   robocopy(targetDir, tempDir);
+  const tempExists = fs.existsSync(tempDir);
+  console.log(`[stage] detach ${path.basename(targetDir)} temp=${tempExists}`);
   fs.rmSync(targetDir, { recursive: true, force: true });
-  fs.renameSync(tempDir, targetDir);
+  if (tempExists) {
+    try {
+      fs.renameSync(tempDir, targetDir);
+      return;
+    } catch (error) {
+      console.log(`[stage] rename failed (${error.code}), falling back to robocopy back`);
+    }
+  }
+  // 本机杀软会偶发清理临时目录：兜底改为重新复制回去，不再依赖 rename。
+  robocopy(tempDir, targetDir);
+  fs.rmSync(tempDir, { recursive: true, force: true });
+  if (!fs.existsSync(targetDir)) {
+    throw new Error(`无法为 ${targetDir} 生成物理副本`);
+  }
 }
 
 function replaceFileContents(targetPath, contents) {
@@ -74,7 +89,7 @@ function replaceFileContents(targetPath, contents) {
 
 function writeDesktopUpdaterConfig() {
   // 自建更新通道：桌面版统一从香港源拉清单，与 electron-builder.config.cjs 的 publish 保持一致。
-  const updateUrl = firstNonEmpty(process.env.AI_NOVEL_UPDATE_URL, "https://keygate.de5.net/whale/files/");
+  const updateUrl = firstNonEmpty(process.env.AI_NOVEL_UPDATE_URL, "https://debiaoai.com/whale/files/");
   const config = [
     "provider: generic",
     `url: ${updateUrl}`,

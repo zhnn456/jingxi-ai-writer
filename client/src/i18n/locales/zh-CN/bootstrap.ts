@@ -1,5 +1,6 @@
 export default {
-  documentTitle: "AI 小说创作工作台 | Biz Novel Studio",
+  documentTitle: "鲸喜AI写作",
+  workspaceLabel: "本地写作工作台",
   startupTitle: "正在加载创作工作台",
   startupDescription: "系统会在界面和本地创作服务准备好后自动进入。",
   connecting: "正在连接本地创作服务",

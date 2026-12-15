@@ -36,9 +36,9 @@ const PLAN_LABEL: Record<LicenseStatus["plan"], string> = {
   premium: "专业版",
 };
 
-/** 与 Keygate 后台 /admin/plans 一致的 4 档定价（价格固化到后台，此处仅展示用）。 */
+/** 与 授权服务 后台 /admin/plans 一致的 4 档定价（价格固化到后台，此处仅展示用）。 */
 const PLANS = [
-  { name: "试用版", price: "¥0", unit: "7 天体验", badge: "", desc: "邮箱领取 · 7 天全功能开放，不限章节、不限生成次数", highlight: false },
+  { name: "试用版", price: "¥0", unit: "注册起 7 天", badge: "", desc: "邮箱注册即开始计时 · 7 天全功能，不限章节、不限生成次数", highlight: false },
   { name: "标准版 · 半年引流", price: "¥99", unit: "半年", badge: "", desc: "不限章节 + 修复/摘要/任务单/场景卡/写作公式", highlight: false },
   { name: "标准版 · 年付", price: "¥199", unit: "1 年", badge: "最受欢迎", desc: "不限章节 + 修复/摘要/任务单/场景卡/写作公式/高级反AI味", highlight: true },
   { name: "专业版 · 买断", price: "¥399", unit: "永久", badge: "", desc: "在标准版之上再加导演模式/作品分析/短剧漫画/市场雷达/创意中心", highlight: false },
@@ -95,7 +95,7 @@ function TrialSignupDialog({
     <Dialog open={open} onOpenChange={handleClose}>
       <DialogContent className="sm:max-w-md">
         <DialogHeader>
-          <DialogTitle>领取 7 天免费试用</DialogTitle>
+          <DialogTitle>注册邮箱，领 7 天全功能</DialogTitle>
           <DialogDescription>
             {step === "email"
               ? "输入你的邮箱，我们会发送一个验证码。"
@@ -160,19 +160,49 @@ function StatusBlock({
   onOpenTrialDialog: () => void;
 }) {
   if (!status.activated) {
+    // 公测免费期：不催激活，先把「现在全免费、什么时候结束」讲清楚。
+    if (status.campaign?.active) {
+      const endsAt = new Date(status.campaign.endsAt);
+      return (
+        <Card className="min-w-0 border-emerald-200 bg-emerald-50/40">
+          <CardHeader>
+            <CardTitle className="flex items-center gap-2 text-base">
+              <Sparkles className="h-4 w-4" />公测免费期
+            </CardTitle>
+            <CardDescription>
+              现在起到 {endsAt.toLocaleDateString()}，全部功能免费开放：不限章节、不限生成次数，也无需激活。
+            </CardDescription>
+          </CardHeader>
+          <CardContent>
+            <div className="flex flex-wrap items-center gap-3">
+              <span className="rounded-full bg-emerald-100 px-2.5 py-1 text-xs font-medium text-emerald-800">
+                {status.campaign.label}
+              </span>
+              <span className="text-sm text-muted-foreground">
+                结束时间：{endsAt.toLocaleString()}
+              </span>
+            </div>
+            <p className="mt-3 text-sm text-muted-foreground">
+              免费期结束后，未购买用户自动转为免费版：保留 1 部作品、累计可生成 3 章，已写内容随时修改、随时导出；也可以注册邮箱领 7 天全功能试用，或购买激活码长期使用。
+            </p>
+          </CardContent>
+        </Card>
+      );
+    }
+
     return (
       <Card className="min-w-0">
         <CardHeader>
           <CardTitle className="flex items-center gap-2 text-base"><KeyRound className="h-4 w-4" />授权状态</CardTitle>
-          <CardDescription>当前未激活。7 天内全部功能可免费试用，无需注册账号。</CardDescription>
+          <CardDescription>当前为免费版：1 部作品、累计 3 章。注册邮箱起 7 天全功能开放；到期未购买会自动转回免费版，已写内容不受影响。</CardDescription>
         </CardHeader>
         <CardContent>
           <div className="flex flex-wrap items-center gap-3">
             <Button onClick={onOpenTrialDialog}>
-              免费领取 7 天试用
+              注册领取 7 天试用
             </Button>
             <span className="text-sm text-muted-foreground">
-              输入邮箱 → 收验证码 → 自动激活，一步完成
+              输入邮箱 → 收验证码 → 自动激活，7 天从验证通过时开始计时
             </span>
           </div>
           <p className="mt-3 text-sm text-muted-foreground">
@@ -350,9 +380,11 @@ export default function LicenseSettingsPage() {
         </CardHeader>
         <CardContent>
           <ul className="list-disc space-y-1 pl-5 text-sm text-muted-foreground">
-            <li>授权采用在线校验（Keygate 授权服务）：可随时吊销泄露的码、支持订阅到期、限制一台设备绑定数量。</li>
+            <li>公测免费期至 12 月 20 日：期间全功能开放、不限章节，无需注册；结束后转为「注册送 7 天 + 免费版」模式。</li>
+            <li>免费版：保留 1 部作品、累计可生成 3 章；阅读、修改、导出不受限，已有作品不会被删除。</li>
+            <li>授权采用在线校验（授权服务 授权服务）：可随时吊销泄露的码、支持订阅到期、限制一台设备绑定数量。</li>
             <li>激活码与设备绑定；换设备后需在新设备上重新激活。</li>
-            <li>试用版（7 天，邮箱领取）全功能开放、不限章节不限次数；到期后需购买激活码继续使用。</li>
+            <li>试用版（注册起 7 天）全功能开放、不限章节不限次数；到期未购买会自动转为免费版。</li>
             <li>领取试用：在弹窗里填邮箱收验证码即可，一个邮箱只发一次，自动绑定本机。</li>
             <li>购买与获取激活码请通过官方下载页 / 客服联系卖家。</li>
           </ul>

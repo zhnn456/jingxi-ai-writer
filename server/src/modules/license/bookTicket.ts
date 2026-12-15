@@ -1,11 +1,11 @@
-import { callKeygate, getLicenseIdentity, verifyKeygateSignedPayload } from "./licenseService";
+import { call授权服务, getLicenseIdentity, verify授权服务SignedPayload } from "./licenseService";
 
 /**
  * 章节生成票据（服务端短票据）。
  *
  * 本地账本和本地 3 章上限都是可以被改的——它们只是 JS 里的常量。
  * 票据的作用不是让本地判断变得不可绕过（绕过仍然可以：删掉调用就行），
- * 而是让「剩余几章」这个数字只能由 Keygate 用自己的私钥签出来：
+ * 而是让「剩余几章」这个数字只能由 授权服务 用自己的私钥签出来：
  * 攻击者即使把本地上限改成 99999，也伪造不出一个 remaining=99999 且签名正确的票据。
  *
  * 规则：
@@ -41,7 +41,7 @@ let cached: { novelId: string; at: number; ticket: BookTicket } | null = null;
 
 function normalize(raw: unknown, novelId: string, fingerprint: string): BookTicket | null {
   if (typeof raw !== "string" || !raw) return null;
-  const payload = verifyKeygateSignedPayload<TicketPayload>(raw);
+  const payload = verify授权服务SignedPayload<TicketPayload>(raw);
   if (!payload) return null;
   if (typeof payload.did !== "string" || payload.did !== fingerprint) return null;
   if (typeof payload.nid !== "string" || payload.nid !== novelId) return null;
@@ -65,7 +65,7 @@ export async function fetchBookTicket(novelId: string, force = false): Promise<B
   }
   try {
     const { data } = await withTimeout(
-      callKeygate("/api/v1/license/books/ticket", {
+      call授权服务("/api/v1/license/books/ticket", {
         license_key: identity.licenseKey,
         identifier: identity.fingerprint,
         novel_id: novelId,

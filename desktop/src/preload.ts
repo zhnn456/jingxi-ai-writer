@@ -3,6 +3,7 @@ import { contextBridge, ipcRenderer } from "electron";
 const BOOTSTRAP_CHANNEL = "desktop:bootstrap-state-changed";
 const UPDATER_CHANNEL = "desktop:updater-state-changed";
 const NOTICE_CHANNEL = "desktop:notice-state-changed";
+const LIBRARY_CHANNEL = "desktop:library-state-changed";
 
 function readRuntimeConfig(): unknown {
   const rawConfig = process.env.AI_NOVEL_DESKTOP_RUNTIME?.trim();
@@ -81,4 +82,19 @@ contextBridge.exposeInMainWorld("__AI_NOVEL_DESKTOP__", {
   restartApp: () => ipcRenderer.invoke("desktop:restart-app"),
   importLegacyDatabase: (options?: { preferSuggested?: boolean }) =>
     ipcRenderer.invoke("desktop:import-legacy-database", options),
+  getLibrarySnapshot: () => ipcRenderer.invoke("desktop:get-library-snapshot"),
+  checkLibraries: () => ipcRenderer.invoke("desktop:check-libraries"),
+  installLibrary: (libraryId: string) => ipcRenderer.invoke("desktop:install-library", libraryId),
+  uninstallLibrary: (libraryId: string) => ipcRenderer.invoke("desktop:uninstall-library", libraryId),
+  setLibraryEnabled: (payload: { id: string; enabled: boolean }) =>
+    ipcRenderer.invoke("desktop:set-library-enabled", payload),
+  subscribeLibraryState: (listener: (snapshot: unknown) => void) => {
+    const wrappedListener = (_event: unknown, snapshot: unknown) => {
+      listener(snapshot);
+    };
+    ipcRenderer.on(LIBRARY_CHANNEL, wrappedListener);
+    return () => {
+      ipcRenderer.removeListener(LIBRARY_CHANNEL, wrappedListener);
+    };
+  },
 });

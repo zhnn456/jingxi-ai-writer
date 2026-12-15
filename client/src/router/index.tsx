@@ -42,6 +42,7 @@ const MaintenanceSettingsPage = lazy(() => import("@/pages/settings/views/Mainte
 const AppearanceSettingsPage = lazy(() => import("@/pages/settings/views/AppearanceSettingsPage"));
 const LicenseSettingsPage = lazy(() => import("@/pages/settings/views/LicenseSettingsPage"));
 const WorldList = lazy(() => import("@/pages/worlds/WorldList"));
+const ContentLibrary = lazy(() => import("@/pages/library/ContentLibrary"));
 const WorldGenerator = lazy(() => import("@/pages/worlds/WorldGenerator"));
 const WorldWorkspace = lazy(() => import("@/pages/worlds/WorldWorkspace"));
 const WritingFormulaPage = lazy(() => import("@/pages/writingFormula/WritingFormulaPage"));
@@ -108,6 +109,7 @@ const routes: RouteObject[] = [
       { path: "settings/license", element: <LicenseSettingsPage /> },
       { path: "settings", element: <SettingsOverviewPage /> },
       { path: "worlds", element: <WorldList /> },
+      { path: "content-library", element: <ContentLibrary /> },
       {
         path: "worlds/generator",
         element: featureFlags.worldWizardEnabled ? <WorldGenerator /> : <Navigate to="/worlds" replace />,

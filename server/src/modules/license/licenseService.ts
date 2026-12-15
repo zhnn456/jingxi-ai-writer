@@ -3,6 +3,13 @@ import fs from "node:fs";
 import path from "node:path";
 import { AppError } from "../../middleware/errorHandler";
 import { resolveDataRoot } from "../../runtime/appPaths";
+import {
+  evaluateCampaign,
+  noteLocalProgress,
+  syncTrustedClock,
+  trustedNowMs,
+  type CampaignState,
+} from "./campaign";
 import { computeMachineFingerprint } from "./fingerprint";
 import { resolveLegacyLicenseSecrets, resolveLicenseSecret } from "./licenseSecrets";
 import {
@@ -32,25 +39,32 @@ export interface LicenseStatus {
   expired: boolean;
   /** 售价（元），卖家记录用。 */
   price: number | null;
-  /** Keygate 套餐名（后台配置），界面展示用。 */
+  /** 授权服务 套餐名（后台配置），界面展示用。 */
   planName: string | null;
   /** 邮箱领取 7 天试用授权的公开入口；未激活时界面据此引导。 */
   trialSignupUrl: string | null;
+  /** 公测免费期状态：活动期内不要求激活，直接全功能可用。 */
+  campaign: CampaignState;
+  /**
+   * 当前实际可用范围：full = 活动期或有效授权，功能全开、章节不限；
+   * limited = 全账号累计 3 章，浏览/改稿/导出不受限。
+   */
+  accessMode: "full" | "limited";
 }
 
 // ============================================================================
-// Keygate 授权服务器配置
+// 授权服务器配置
 // ----------------------------------------------------------------------------
-// 客户端激活/验证走本机 server 代理到 Keygate（Node fetch 无 CORS 限制）。
-// 授权裁决最终在 Keygate 服务端：激活码唯一性、设备数、吊销、到期都由它强制。
-// 桌面端本机无法绝对防破解，Keygate 的设备绑定 + 吊销 + 到期是真正的防线。
+// 客户端激活/验证走本机 server 代理到 授权服务（Node fetch 无 CORS 限制）。
+// 授权裁决最终在 授权服务 服务端：激活码唯一性、设备数、吊销、到期都由它强制。
+// 桌面端本机无法绝对防破解，授权服务 的设备绑定 + 吊销 + 到期是真正的防线。
 // ============================================================================
-const KEYGATE_BASE_URL = process.env.KEYGATE_BASE_URL || "https://keygate.de5.net";
+const LICENSE_BASE_URL = process.env.LICENSE_BASE_URL || "https://debiaoai.com";
 // 可从 GET /api/v1/license/pubkey 拉取，此处硬编码用于离线验签兜底（不含私钥）。
-const KEYGATE_PUBLIC_KEY_HEX =
+const LICENSE_PUBLIC_KEY_HEX =
   "5c345f515036ee78a1e4efe749edee4705a277acafe5e488c48bf042954e787b";
 
-// Keygate 后台定价套餐 id → 版本（与后台 /admin/plans 保持一致，改套餐需同步此处）。
+// 授权服务 后台定价套餐 id → 版本（与后台 /admin/plans 保持一致，改套餐需同步此处）。
 const PLAN_EDITION_MAP: Record<string, LicenseEdition> = {
   "76ed9d8a5394b2aea796d71a0b64178d": "trial", // 试用版 · ¥0（7天体验）
   "f53b0d7954a813c021eb881dc69cb3c3": "standard", // 标准版·半年引流 · ¥99/半年
@@ -63,16 +77,16 @@ const FILE_NAME = "license.json";
 const IDENTIFIER_TYPE = "device";
 
 /**
- * 邮箱领取 7 天试用的公开入口：Keygate 后台试用套餐开启了 self_signup，
+ * 邮箱领取 7 天试用的公开入口：授权服务 后台试用套餐开启了 self_signup，
  * 访客在这里填邮箱 → 收验证码 → 自动发一张 7 天试用授权码到邮箱。
- * 试用记在 Keygate 服务端（一个邮箱每产品只能领一次），删本地文件无效。
+ * 试用记在 授权服务 服务端（一个邮箱每产品只能领一次），删本地文件无效。
  */
 const TRIAL_SIGNUP_URL =
-  process.env.KEYGATE_TRIAL_SIGNUP_URL || "https://keygate.de5.net/signup/fcec613a";
+  process.env.LICENSE_TRIAL_SIGNUP_URL || "https://debiaoai.com/signup/fcec613a";
 
 /**
- * Keygate 离线可验证令牌（Ed25519 签名）的解码视图。
- * 仅含客户端需要判定的字段；签发/验签在 Keygate 服务端。
+ * 授权服务 离线可验证令牌（Ed25519 签名）的解码视图。
+ * 仅含客户端需要判定的字段；签发/验签在 授权服务 服务端。
  */
 interface VerifyToken {
   lid: string;
@@ -178,34 +192,34 @@ function writeCache(state: Omit<CachedState, "savedAt" | "signature">): void {
 }
 
 // ----------------------------------------------------------------------------
-// Keygate Ed25519 令牌验签
+// 授权服务 Ed25519 令牌验签
 // ----------------------------------------------------------------------------
 function publicKeyObject(): crypto.KeyObject {
   // ed25519 SPKI 前缀 + 32 字节原始公钥
   const spki = Buffer.concat([
     Buffer.from("302a300506032b6570032100", "hex"),
-    Buffer.from(KEYGATE_PUBLIC_KEY_HEX, "hex"),
+    Buffer.from(LICENSE_PUBLIC_KEY_HEX, "hex"),
   ]);
   return crypto.createPublicKey({ key: spki, format: "der", type: "spki" });
 }
 
 function verifyToken(raw: string, nowMs: number = Date.now()): VerifyToken | null {
-  const parsed = verifyKeygateSignedPayload<VerifyToken>(raw, nowMs);
+  const parsed = verify授权服务SignedPayload<VerifyToken>(raw, nowMs);
   if (!parsed || typeof parsed.pln !== "string" || typeof parsed.sts !== "string") return null;
   return parsed;
 }
 
 /**
- * 验证 Keygate 用同一把 Ed25519 私钥签发的任意载荷（授权令牌、章节票据）。
+ * 验证 授权服务 用同一把 Ed25519 私钥签发的任意载荷（授权令牌、章节票据）。
  * 只做验签与过期检查，不解释字段；调用方自己决定哪些字段是必需的。
  */
-export function verifyKeygateSignedPayload<T>(raw: string, nowMs: number = Date.now()): T | null {
+export function verify授权服务SignedPayload<T>(raw: string, nowMs: number = Date.now()): T | null {
   try {
     const idx = raw.lastIndexOf(".");
     if (idx < 0) return null;
     const payloadB64 = raw.slice(0, idx);
     const sigB64 = raw.slice(idx + 1);
-    // Keygate 对 base64url 字符串的 UTF-8 字节签名（见 token.go：ed25519.Sign(priv, []byte(b64))）
+    // 授权服务 对 base64url 字符串的 UTF-8 字节签名（见 token.go：ed25519.Sign(priv, []byte(b64))）
     const payloadMsg = Buffer.from(payloadB64, "utf8");
     const sig = Buffer.from(sigB64, "base64url");
     const ok = crypto.verify(null, payloadMsg, publicKeyObject(), sig);
@@ -227,7 +241,7 @@ function editionOfPlan(planId: string): LicenseEdition | "none" {
 function buildStatusFromToken(token: VerifyToken, planName: string | null, nowMs: number = Date.now()): LicenseStatus {
   const fingerprint = computeMachineFingerprint();
   const edition = editionOfPlan(token.pln);
-  // Keygate 的试用授权状态是 trialing，正式购买是 active，两者都算有效授权。
+  // 授权服务 的试用授权状态是 trialing，正式购买是 active，两者都算有效授权。
   const licenseLive = token.sts === "active" || token.sts === "trialing";
   const activated = edition !== "none" && licenseLive && token.did === fingerprint;
   const expiresAt = token.vun && token.vun > 0 ? new Date(token.vun * 1000).toISOString() : null;
@@ -235,6 +249,8 @@ function buildStatusFromToken(token: VerifyToken, planName: string | null, nowMs
     ? Math.max(0, Math.ceil((new Date(expiresAt).getTime() - nowMs) / 86_400_000))
     : null;
   const expired = Boolean(expiresAt && new Date(expiresAt).getTime() < nowMs);
+  // 活动期判定用「服务端时间与本机历史最大值」中较大的那个，避免时钟回拨蹭活动。
+  const campaign = evaluateCampaign(Math.max(nowMs, trustedNowMs(nowMs)));
   return {
     activated,
     bound: token.did === fingerprint,
@@ -248,11 +264,14 @@ function buildStatusFromToken(token: VerifyToken, planName: string | null, nowMs
     price: activated ? (DEFAULT_PRICE[edition] ?? null) : null,
     planName,
     trialSignupUrl: TRIAL_SIGNUP_URL,
+    campaign,
+    accessMode: activated || campaign.active ? "full" : "limited",
   };
 }
 
 function notActivatedStatus(): LicenseStatus {
   const fingerprint = computeMachineFingerprint();
+  const campaign = evaluateCampaign();
   return {
     activated: false,
     bound: false,
@@ -266,19 +285,21 @@ function notActivatedStatus(): LicenseStatus {
     price: null,
     planName: null,
     trialSignupUrl: TRIAL_SIGNUP_URL,
+    campaign,
+    accessMode: campaign.active ? "full" : "limited",
   };
 }
 
 // ----------------------------------------------------------------------------
-// 调用 Keygate
+// 调用 授权服务
 // ----------------------------------------------------------------------------
 
 /**
- * Keygate 返回的 error.message 是英文，直接甩到界面上客户看不懂。
+ * 授权服务 返回的 error.message 是英文，直接甩到界面上客户看不懂。
  * 这里按 error.code 翻成中文；英文原文只写日志，不给客户看。
  * 新增 code 时在这里补一条，兜底永远返回中文。
  */
-const KEYGATE_ERROR_ZH: Record<string, string> = {
+const LICENSE_ERROR_ZH: Record<string, string> = {
   LICENSE_NOT_FOUND: "激活码不存在，请检查是否输入完整、有没有多余空格。",
   ACTIVATION_LIMIT: "这个激活码已达可激活设备上限。如需换电脑，请先在旧电脑解绑，或联系客服。",
   DEVICE_HELD: "这个激活码已绑定到另一台设备，请联系客服处理换机。",
@@ -293,13 +314,13 @@ const KEYGATE_ERROR_ZH: Record<string, string> = {
   INTERNAL_ERROR: "授权服务器暂时不可用，请稍后再试。",
 };
 
-function keygateErrorToChinese(code: unknown, message: unknown): string {
-  if (typeof code === "string" && KEYGATE_ERROR_ZH[code]) return KEYGATE_ERROR_ZH[code];
-  console.warn("[license] Keygate 返回未映射的错误：", code, message);
+function licensingErrorToChinese(code: unknown, message: unknown): string {
+  if (typeof code === "string" && LICENSE_ERROR_ZH[code]) return LICENSE_ERROR_ZH[code];
+  console.warn("[license] 授权服务 返回未映射的错误：", code, message);
   return "激活失败，请确认激活码是否正确；多次失败可联系客服。";
 }
 
-async function postKeygate(
+async function post授权服务(
   pathname: string,
   payload: Record<string, unknown>,
 ): Promise<{ data: Record<string, unknown>; serverNow: number }> {
@@ -309,7 +330,7 @@ async function postKeygate(
   let res: Response | null = null;
   for (let attempt = 1; attempt <= 3 && !res; attempt += 1) {
     try {
-      res = await fetch(`${KEYGATE_BASE_URL}${pathname}`, {
+      res = await fetch(`${LICENSE_BASE_URL}${pathname}`, {
         method: "POST",
         headers: { "content-type": "application/json" },
         body: JSON.stringify(payload),
@@ -317,7 +338,7 @@ async function postKeygate(
       });
     } catch (error) {
       const reason = error instanceof Error ? error.message : String(error);
-      console.warn(`[license] Keygate 第 ${attempt} 次连接失败：`, reason);
+      console.warn(`[license] 授权服务 第 ${attempt} 次连接失败：`, reason);
       if (attempt < 3) await new Promise((resolve) => setTimeout(resolve, attempt * 1500));
     }
   }
@@ -334,7 +355,7 @@ async function postKeygate(
     if (res.status === 429 && !code) {
       throw new AppError("激活请求过于频繁，请等待约 1 分钟后再试。", 429);
     }
-    throw new AppError(keygateErrorToChinese(code, message), 400);
+    throw new AppError(licensingErrorToChinese(code, message), 400);
   }
   return { data: json.data as Record<string, unknown>, serverNow };
 }
@@ -353,12 +374,12 @@ export function getLicenseIdentity(): { licenseKey: string; fingerprint: string 
   return { licenseKey: cache.licenseKey, fingerprint: resolveCurrentFingerprint() };
 }
 
-/** 供额度对账等模块调用 Keygate 的公开接口（复用统一的超时与重试）。 */
-export async function callKeygate(
+/** 供额度对账等模块调用 授权服务 的公开接口（复用统一的超时与重试）。 */
+export async function call授权服务(
   pathname: string,
   payload: Record<string, unknown>,
 ): Promise<{ data: Record<string, unknown>; serverNow: number }> {
-  return postKeygate(pathname, payload);
+  return post授权服务(pathname, payload);
 }
 
 /** 让下一次 getLicenseStatus 真正联网（心跳想刷新「最后验证时间」时用）。 */
@@ -367,22 +388,22 @@ export function invalidateStatusCache(): void {
 }
 
 // ----------------------------------------------------------------------------
-// 试用：由 Keygate 邮箱领取，授权存在服务端
+// 试用：由 授权服务 邮箱领取，授权存在服务端
 // ----------------------------------------------------------------------------
 // 早期版本在本地写 trial.json 自动开通 7 天，删掉数据目录或卸载重装即可重置，
-// 等于白送。现在试用统一走 Keygate 的 self_signup：用户填邮箱拿到一张 7 天
+// 等于白送。现在试用统一走 授权服务 的 self_signup：用户填邮箱拿到一张 7 天
 // 试用授权码，一个邮箱每个产品只能领一次，本地只保存正常的激活缓存。
 // ----------------------------------------------------------------------------
 
 // ----------------------------------------------------------------------------
 // 对外接口
 // ----------------------------------------------------------------------------
-// 内存 TTL 缓存，避免每个业务请求都联网 verify Keygate。
+// 内存 TTL 缓存，避免每个业务请求都联网 verify 授权服务。
 let statusCache: { at: number; status: LicenseStatus } | null = null;
 const STATUS_TTL_MS = 60_000;
 
 /**
- * 读取授权状态。优先联网问 Keygate（能反映吊销/订阅到期）；
+ * 读取授权状态。优先联网问 授权服务（能反映吊销/订阅到期）；
  * 网络不可达时回退到本地缓存令牌的 Ed25519 验签判断。
  * 校验失败或令牌过期时明确返回"未激活"，绝不静默放行。
  */
@@ -402,6 +423,11 @@ function fallbackAfterInvalidLicense(): LicenseStatus {
 }
 
 async function computeLicenseStatus(): Promise<LicenseStatus> {
+  // 活动期要不要放行只看「可信时间」，所以每次查状态先推进本机进度，
+  // 再按 30 分钟一次的频率跟授权服务器对时（断网时静默跳过）。
+  noteLocalProgress();
+  // 对时不阻塞界面：首屏拿到的是本机单调时间，服务端时间落地后下一次查询生效。
+  void syncTrustedClock(`${LICENSE_BASE_URL}/health`);
   const cache = readCache();
   const state = readRuntimeState();
   if (!cache) {
@@ -410,7 +436,7 @@ async function computeLicenseStatus(): Promise<LicenseStatus> {
   }
   const fingerprint = resolveCurrentFingerprint();
   try {
-    const { data, serverNow } = await postKeygate("/api/v1/license/verify", {
+    const { data, serverNow } = await post授权服务("/api/v1/license/verify", {
       license_key: cache.licenseKey,
       identifier: fingerprint,
       identifier_type: IDENTIFIER_TYPE,
@@ -445,10 +471,10 @@ async function computeLicenseStatus(): Promise<LicenseStatus> {
   }
 }
 
-/** 用激活码（Keygate 发码）在本机激活。 */
+/** 用激活码（授权服务 发码）在本机激活。 */
 export async function activateWithCode(code: string): Promise<LicenseStatus> {
   const fingerprint = resolveCurrentFingerprint();
-  const { data, serverNow } = await postKeygate("/api/v1/license/activate", {
+  const { data, serverNow } = await post授权服务("/api/v1/license/activate", {
     license_key: code.trim(),
     identifier: fingerprint,
     identifier_type: IDENTIFIER_TYPE,
@@ -456,7 +482,7 @@ export async function activateWithCode(code: string): Promise<LicenseStatus> {
   });
   const status = typeof data.status === "string" ? data.status : "unknown";
   const tokenRaw = typeof data.token === "string" ? data.token : "";
-  // 同一台机器再点一次激活，Keygate 回 already_activated，同样算激活成功。
+  // 同一台机器再点一次激活，授权服务 回 already_activated，同样算激活成功。
   if ((status !== "activated" && status !== "already_activated") || !tokenRaw) {
     throw new AppError("激活失败，请检查激活码是否有效。", 400);
   }
@@ -473,14 +499,14 @@ export async function activateWithCode(code: string): Promise<LicenseStatus> {
 }
 
 /**
- * 升级/更换激活码。Keygate 无独立升级端点：升级等价于用更高版本的新激活码重新激活。
+ * 升级/更换激活码。授权服务 无独立升级端点：升级等价于用更高版本的新激活码重新激活。
  */
 export async function upgradeWithCode(code: string): Promise<LicenseStatus> {
   return activateWithCode(code);
 }
 
 // ----------------------------------------------------------------------------
-// 应用内试用弹窗：直接调 Keygate self-signup API，不跳浏览器
+// 应用内试用弹窗：直接调 授权服务 self-signup API，不跳浏览器
 // ----------------------------------------------------------------------------
 
 /** 从 TRIAL_SIGNUP_URL 提取 checkout_id（URL 末尾那 8 位）。 */
@@ -497,12 +523,12 @@ export async function trialSendOtp(email: string): Promise<{ sent: true }> {
   if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(normalized)) {
     throw new AppError("请输入有效的邮箱地址。", 400);
   }
-  await postKeygate(`/api/v1/signup/${checkoutId}/send`, { email: normalized });
+  await post授权服务(`/api/v1/signup/${checkoutId}/send`, { email: normalized });
   return { sent: true };
 }
 
 /**
- * 验证邮箱验证码。Keygate 返回 license_key 后立即用本机指纹激活，
+ * 验证邮箱验证码。授权服务 返回 license_key 后立即用本机指纹激活，
  * 用户全程不需要手动复制粘贴。
  */
 export async function trialVerifyOtp(email: string, code: string): Promise<LicenseStatus> {
@@ -512,8 +538,8 @@ export async function trialVerifyOtp(email: string, code: string): Promise<Licen
   const trimmedCode = code.trim();
   if (!trimmedCode) throw new AppError("请输入收到的验证码。", 400);
 
-  // 调 Keygate verify，成功后响应里带 license_key
-  const { data } = await postKeygate(`/api/v1/signup/${checkoutId}/verify`, {
+  // 调 授权服务 verify，成功后响应里带 license_key
+  const { data } = await post授权服务(`/api/v1/signup/${checkoutId}/verify`, {
     email: normalized,
     code: trimmedCode,
   });

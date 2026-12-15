@@ -313,3 +313,95 @@ export function useDesktopNotice(): DesktopNoticeSnapshot {
 
   return snapshot;
 }
+
+// ---------------- 内容库（会员知识包：下载 / 启用 / 更新） ----------------
+
+export type DesktopLibraryOrigin = "user" | "bundled" | "none";
+
+export interface DesktopLibraryItem {
+  id: string;
+  name: string;
+  description: string;
+  installedVersion: string | null;
+  availableVersion: string | null;
+  origin: DesktopLibraryOrigin;
+  enabled: boolean;
+  updateAvailable: boolean;
+  bytes: number | null;
+  status: "idle" | "checking" | "downloading" | "error";
+  message: string;
+  summary: string;
+}
+
+export interface DesktopLibrarySnapshot {
+  libraries: DesktopLibraryItem[];
+  lastCheckedAt: string | null;
+  sourceLabel: string;
+  isDesktop: boolean;
+}
+
+export const EMPTY_LIBRARY_SNAPSHOT: DesktopLibrarySnapshot = {
+  libraries: [],
+  lastCheckedAt: null,
+  sourceLabel: "",
+  isDesktop: false,
+};
+
+export function isContentLibraryAvailable(): boolean {
+  return Boolean(getDesktopBridge()?.getLibrarySnapshot);
+}
+
+/** 订阅内容库状态；桌面桥不可用时返回空快照。 */
+export function useDesktopLibraries(): DesktopLibrarySnapshot {
+  const [snapshot, setSnapshot] = useState<DesktopLibrarySnapshot>(EMPTY_LIBRARY_SNAPSHOT);
+
+  useEffect(() => {
+    const bridge = getDesktopBridge();
+    if (!bridge?.getLibrarySnapshot) {
+      setSnapshot({ ...EMPTY_LIBRARY_SNAPSHOT, isDesktop: false });
+      return undefined;
+    }
+
+    let cancelled = false;
+    void bridge.getLibrarySnapshot().then((next) => {
+      if (!cancelled && next) setSnapshot(next as DesktopLibrarySnapshot);
+    });
+    const unsubscribe = bridge.subscribeLibraryState?.((next) => {
+      if (!cancelled && next) setSnapshot(next as DesktopLibrarySnapshot);
+    });
+
+    return () => {
+      cancelled = true;
+      if (typeof unsubscribe === "function") unsubscribe();
+    };
+  }, []);
+
+  return snapshot;
+}
+
+export async function checkContentLibraries(): Promise<DesktopLibrarySnapshot | null> {
+  const bridge = getDesktopBridge();
+  if (!bridge?.checkLibraries) return null;
+  return (await bridge.checkLibraries()) as DesktopLibrarySnapshot;
+}
+
+export async function installContentLibrary(id: string): Promise<DesktopLibrarySnapshot | null> {
+  const bridge = getDesktopBridge();
+  if (!bridge?.installLibrary) return null;
+  return (await bridge.installLibrary(id)) as DesktopLibrarySnapshot;
+}
+
+export async function uninstallContentLibrary(id: string): Promise<DesktopLibrarySnapshot | null> {
+  const bridge = getDesktopBridge();
+  if (!bridge?.uninstallLibrary) return null;
+  return (await bridge.uninstallLibrary(id)) as DesktopLibrarySnapshot;
+}
+
+export async function setContentLibraryEnabled(
+  id: string,
+  enabled: boolean,
+): Promise<DesktopLibrarySnapshot | null> {
+  const bridge = getDesktopBridge();
+  if (!bridge?.setLibraryEnabled) return null;
+  return (await bridge.setLibraryEnabled({ id, enabled })) as DesktopLibrarySnapshot;
+}

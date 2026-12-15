@@ -63,7 +63,7 @@ test("服务器不可达且无缓存 → 回退试用态", async () => {
   }
 });
 
-test("非 Keygate 协议（无 status/token）的激活响应被拒绝且不落缓存", async () => {
+test("非 授权服务 协议（无 status/token）的激活响应被拒绝且不落缓存", async () => {
   // 上游时代的旧协议：{ success, data: { activated, plan… } }，没有 status/token 字段
   const restoreActivate = mockFetch(() =>
     Promise.resolve(jsonResponse({ success: true, data: ACTIVATED_STATUS })),

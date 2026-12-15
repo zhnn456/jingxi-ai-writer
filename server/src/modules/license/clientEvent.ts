@@ -1,8 +1,8 @@
-import { callKeygate, getLicenseIdentity } from "./licenseService";
+import { call授权服务, getLicenseIdentity } from "./licenseService";
 
 /**
  * 客户端埋点（E）：把「这台机器上的程序被改过」「票据拿不到」这类信号
- * 报到 Keygate，后台在许可证详情页能看到。它不参与任何授权判断，
+ * 报到 授权服务，后台在许可证详情页能看到。它不参与任何授权判断，
  * 只是留痕：破解版流传时能定位到是哪张许可证/哪台设备在异常运行。
  *
  * 本地限流：同一类型每小时最多 3 次，避免断网时反复重试把日志刷爆。
@@ -34,7 +34,7 @@ export function reportClientEvent(kind: ClientEventKind, detail: string, appVers
   if (!identity) return;
   if (!withinQuota(kind)) return;
   void withTimeout(
-    callKeygate("/api/v1/license/books/events", {
+    call授权服务("/api/v1/license/books/events", {
       license_key: identity.licenseKey,
       identifier: identity.fingerprint,
       kind,

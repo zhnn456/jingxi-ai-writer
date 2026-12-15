@@ -1,4 +1,33 @@
 const path = require("node:path");
+const fs = require("node:fs");
+
+// 从 docs/releases/release-notes.md 里取出当前版本的更新说明，写进 latest.yml 的
+// releaseNotes，让客户端「版本与更新」弹窗能显示「本次更新内容」。
+function readReleaseNotes() {
+  try {
+    const version = JSON.parse(fs.readFileSync(path.join(__dirname, "package.json"), "utf8")).version;
+    const notesPath = path.resolve(__dirname, "..", "docs", "releases", "release-notes.md");
+    if (!fs.existsSync(notesPath)) return "";
+    const lines = fs.readFileSync(notesPath, "utf8").split(/\r?\n/);
+    const start = lines.findIndex((line) => /^###\s/.test(line) && line.includes(version));
+    if (start < 0) return "";
+    const block = [];
+    for (let i = start + 1; i < lines.length; i += 1) {
+      if (/^###\s/.test(lines[i])) break;
+      const line = lines[i].trim();
+      if (!line || /^####\s/.test(line)) continue;
+      block.push(
+        line
+          .replace(/^[-*]\s+/, "")
+          .replace(/\*\*/g, "")
+          .trim(),
+      );
+    }
+    return block.join("\n");
+  } catch {
+    return "";
+  }
+}
 
 function firstNonEmpty(...values) {
   for (const value of values) {
@@ -78,19 +107,22 @@ module.exports = {
     "node_modules/sharp/**/*",
   ],
   npmRebuild: false,
+  releaseInfo: {
+    releaseNotes: readReleaseNotes(),
+  },
   beforePack: "./scripts/packaging/rebuild-native.cjs",
   afterPack: "./scripts/packaging/verify-native-runtime.cjs",
   extraMetadata: {
     main: "dist/main.js",
   },
   // 更新通道完整性优先（0.5.30 安全审查 P1）：明文 HTTP 可被中间人替换更新包。
-  // app-update.yml 默认写 HTTPS 主源（keygate.de5.net，Cloudflare 前置）；运行时主进程只允许在
+  // app-update.yml 默认写 HTTPS 主源（debiaoai.com，Cloudflare 前置）；运行时主进程只允许在
   // HTTPS 源之间切换并回填。国内 8.160.174.123 为裸 IP、无法部署有效 TLS 证书，已默认排除在
   // 自动更新链路之外（见 desktop/src/runtime/updateFeed.ts）。
-  // 发布流程：keygate.de5.net 与 8.160.174.123 各放一份 latest.yml + setup exe。
+  // 发布流程：debiaoai.com 与 8.160.174.123 各放一份 latest.yml + setup exe。
   publish: {
     provider: "generic",
-    url: "https://keygate.de5.net/whale/files/",
+    url: "https://debiaoai.com/whale/files/",
   },
   electronUpdaterCompatibility: ">=2.16",
   generateUpdatesFilesForAllChannels: false,

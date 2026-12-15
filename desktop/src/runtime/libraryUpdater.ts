@@ -20,7 +20,7 @@ import { compareVersions, type UpdateFeedSource } from "./updateFeed";
  *
  * 不换 exe，只换 resources/assets/locked-room 下的数据：
  * - 复用 updateFeed 的 HTTPS 主源 / 明文备源顺序；
- * - manifest 必须带 Keygate Ed25519 签名，验签失败不落盘；
+ * - manifest 必须带 授权服务 Ed25519 签名，验签失败不落盘；
  * - 先下载到 `.next` 并逐文件校验 sha256，再两步换目录，失败只清 `.next`；
  * - 灰度 rollout / killSwitch / 连续 3 次失败停手 24 小时；
  * - 全程静默：不弹窗、不阻塞启动，失败只写日志。

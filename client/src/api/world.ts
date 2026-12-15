@@ -520,7 +520,7 @@ export interface LockedRoomLibraryModules {
 
 export interface LockedRoomLibraryData {
   version: string | null;
-  source: "resources" | "development" | "missing";
+  source: "user" | "resources" | "development" | "missing";
   modules: LockedRoomLibraryModules;
 }
 

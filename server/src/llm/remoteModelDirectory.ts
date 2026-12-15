@@ -5,7 +5,7 @@
  * 用户看到的一直是出厂那年的名字。要改必须重新打包 + 全量发版，太重。
  *
  * 做法：把推荐清单做成服务器上的一个 JSON（与 notice.json 同一套静态分发）：
- *   https://keygate.de5.net/whale/files/models.json
+ *   https://debiaoai.com/whale/files/models.json
  * 启动时先用本地缓存（上次成功的快照）秒级生效，随后联网刷新；之后每 6 小时再刷，
  * 设置页也提供「立即同步」。改服务器上这一个文件 → 全量用户下次启动就换新模型，
  * 不用出包、不用让用户重下安装包。
@@ -51,7 +51,7 @@ export interface ModelDirectoryMeta {
 }
 
 const DIRECTORY_URL =
-  process.env.AI_NOVEL_MODEL_DIRECTORY_URL || "https://keygate.de5.net/whale/files/models.json";
+  process.env.AI_NOVEL_MODEL_DIRECTORY_URL || "https://debiaoai.com/whale/files/models.json";
 const CACHE_FILE = "model-directory.json";
 const REFRESH_INTERVAL_MS = 6 * 60 * 60 * 1000;
 /** 单厂商最多接受多少可选模型，防止写错把界面撑爆。 */

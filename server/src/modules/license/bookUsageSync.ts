@@ -1,5 +1,5 @@
 import {
-  callKeygate,
+  call授权服务,
   getLicenseIdentity,
   getLicenseStatus,
   invalidateStatusCache,
@@ -7,7 +7,7 @@ import {
 import { listBooks, mergeFromServer } from "./usageLedger";
 
 /**
- * 与服务端（Keygate book_usage 表）的额度对账。
+ * 与服务端（授权服务 book_usage 表）的额度对账。
  *
  * 三条规则：
  *  1. 只增不减：服务端存的是「历史上用掉的最大章数」，重装/改本地文件都拿不回额度。
@@ -67,7 +67,7 @@ export async function pullBookUsage(force = false): Promise<boolean> {
   if (!force && Date.now() - lastPullAt < PULL_THROTTLE_MS) return true;
   try {
     const { data } = await withTimeout(
-      callKeygate("/api/v1/license/books/status", {
+      call授权服务("/api/v1/license/books/status", {
         license_key: identity.licenseKey,
         identifier: identity.fingerprint,
       }),
@@ -89,7 +89,7 @@ export async function reportBookUsage(): Promise<void> {
   if (!identity || books.length === 0) return;
   try {
     const { data } = await withTimeout(
-      callKeygate("/api/v1/license/books/report", {
+      call授权服务("/api/v1/license/books/report", {
         license_key: identity.licenseKey,
         identifier: identity.fingerprint,
         books: books.map((book) => ({ novel_id: book.novelId, used: book.used })),
@@ -103,7 +103,7 @@ export async function reportBookUsage(): Promise<void> {
 }
 
 /**
- * 心跳：定期联网 verify（顺带刷新 Keygate 后台的「最后验证时间」）并做一次额度对账。
+ * 心跳：定期联网 verify（顺带刷新 授权服务 后台的「最后验证时间」）并做一次额度对账。
  * 这样吊销/解绑在半小时内生效，用户重装后也能立刻看到真实剩余章数。
  */
 export function startLicenseHeartbeat(intervalMs: number = HEARTBEAT_INTERVAL_MS): () => void {

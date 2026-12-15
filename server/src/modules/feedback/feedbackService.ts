@@ -7,14 +7,14 @@ import { computeMachineFingerprint } from "../license/fingerprint";
 
 /**
  * 客服反馈（双向留言，服务端持久化）
- * 用户发建议/反馈/意见 → 本地存一份 + 同步上报 Keygate 中央服务器 → 管理员在 Keygate 后台查看。
+ * 用户发建议/反馈/意见 → 本地存一份 + 同步上报 授权服务 中央服务器 → 管理员在 授权服务 后台查看。
  */
 
 const DATA_DIR = process.env.DATA_DIR || resolveDataRoot();
 const FEEDBACK_FILE = path.join(DATA_DIR, "feedback.json");
 
-/** Keygate 中央反馈上报地址（与 licenseService 共用同一个授权服务器）。 */
-const KEYGATE_BASE_URL = process.env.KEYGATE_BASE_URL || "https://keygate.de5.net";
+/** 授权服务 中央反馈上报地址（与 licenseService 共用同一个授权服务器）。 */
+const LICENSE_BASE_URL = process.env.LICENSE_BASE_URL || "https://debiaoai.com";
 
 export interface FeedbackMessage {
   id: string;
@@ -72,16 +72,16 @@ export function addFeedback(
   store.messages.push(message);
   writeStore(store);
 
-  // 同步上报到 Keygate 中央服务器（fire-and-forget，失败不影响用户体验）
-  void uploadToKeygate(message);
+  // 同步上报到 授权服务 中央服务器（fire-and-forget，失败不影响用户体验）
+  void uploadTo授权服务(message);
 
   return { ...message };
 }
 
-/** 把留言转发到 Keygate，让管理员在后台能看到。 */
-async function uploadToKeygate(message: FeedbackMessage): Promise<void> {
+/** 把留言转发到 授权服务，让管理员在后台能看到。 */
+async function uploadTo授权服务(message: FeedbackMessage): Promise<void> {
   try {
-    await fetch(`${KEYGATE_BASE_URL}/api/v1/feedback`, {
+    await fetch(`${LICENSE_BASE_URL}/api/v1/feedback`, {
       method: "POST",
       headers: { "content-type": "application/json" },
       body: JSON.stringify({
@@ -96,7 +96,7 @@ async function uploadToKeygate(message: FeedbackMessage): Promise<void> {
       signal: AbortSignal.timeout(8_000),
     });
   } catch (error) {
-    console.warn("[feedback] 上报 Keygate 失败（不影响本地保存）：", (error as Error).message);
+    console.warn("[feedback] 上报 授权服务 失败（不影响本地保存）：", (error as Error).message);
   }
 }
 
@@ -122,7 +122,7 @@ export function replyTo(id: string, reply: string): FeedbackMessage {
   return { ...message };
 }
 
-interface KeygateReply {
+interface 授权服务Reply {
   id: string;
   content: string;
   reply: string;
@@ -131,19 +131,19 @@ interface KeygateReply {
 }
 
 /**
- * 从 Keygate 拉取本设备的新回复，匹配到本地留言并更新。
+ * 从 授权服务 拉取本设备的新回复，匹配到本地留言并更新。
  * 返回本次新收到的回复数量（用于红点提醒）。
  */
 export async function syncRemoteReplies(): Promise<{ newReplies: number; messages: FeedbackMessage[] }> {
   const deviceFp = computeMachineFingerprint();
-  let remoteReplies: KeygateReply[] = [];
+  let remoteReplies: 授权服务Reply[] = [];
   try {
     const resp = await fetch(
-      `${KEYGATE_BASE_URL}/api/v1/feedback/check?device_fingerprint=${encodeURIComponent(deviceFp)}`,
+      `${LICENSE_BASE_URL}/api/v1/feedback/check?device_fingerprint=${encodeURIComponent(deviceFp)}`,
       { signal: AbortSignal.timeout(8_000) },
     );
     if (!resp.ok) return { newReplies: 0, messages: listByAccount() };
-    const body = (await resp.json()) as { success?: boolean; data?: { replies?: KeygateReply[] } };
+    const body = (await resp.json()) as { success?: boolean; data?: { replies?: 授权服务Reply[] } };
     remoteReplies = body.data?.replies || [];
   } catch {
     return { newReplies: 0, messages: listByAccount() };

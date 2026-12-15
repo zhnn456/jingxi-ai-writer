@@ -44,7 +44,7 @@ router.post("/", validate({ body: submitSchema }), (req, res) => {
 
 /** 用户查看自己的留言与回复 */
 router.get("/", async (_req, res) => {
-  // 进页面时自动同步一次 Keygate 的新回复
+  // 进页面时自动同步一次 授权服务 的新回复
   try {
     await syncRemoteReplies();
   } catch { /* 静默失败 */ }

@@ -5,7 +5,7 @@ import { resolveDataRoot } from "../../runtime/appPaths";
 /**
  * 体验额度账本（本地副本）。
  *
- * 服务端（Keygate 的 book_usage 表）才是权威值；这里只是为了让「生成前判断」
+ * 服务端（授权服务 的 book_usage 表）才是权威值；这里只是为了让「生成前判断」
  * 不依赖网络、不拖慢生成。启动、心跳和每次受限模式生成之前，会用服务端值覆盖
  * 这份副本，所以删数据目录重装也拿不回新的 3 章。
  */
@@ -62,6 +62,14 @@ export function readBookUsage(state: UsageState, novelId: string): BookUsageEntr
 /** 读取某本书已用掉的章数（没有记录返回 0）。 */
 export function readUsedChapters(novelId: string): number {
   return readBookUsage(readUsage(), novelId).used;
+}
+
+/** 全账号累计用掉的章数：受限用户的 3 章是跨书合计，不是每本各 3 章。 */
+export function totalUsedChapters(state: UsageState = readUsage()): number {
+  return Object.values(state.books).reduce((sum, entry) => {
+    const used = entry && typeof entry.used === "number" && entry.used > 0 ? entry.used : 0;
+    return sum + used;
+  }, 0);
 }
 
 /** 本地账本里的全部书（按已用章数倒序），供上报使用。 */

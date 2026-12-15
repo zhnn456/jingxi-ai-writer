@@ -108,7 +108,7 @@ export function presentApiError(status: number | undefined, body: Partial<ApiRes
   }
   if (licenseCode === "LICENSE_CHAPTER_LIMIT") {
     return {
-      title: "本书的体验额度已用完",
+      title: "免费体验额度已用完",
       description: "到「设置 → 授权与激活」激活后可继续生成；已写的章节仍可正常修改和导出。",
       isGenericServerError: false,
     };

@@ -6,7 +6,7 @@ import { SnapshotStore } from "./state";
 
 // 运营弹窗：内容与客户端版本解耦，放在与更新源同域的静态文件里，
 // 换一份文件即可上线或下架，不需要重新打包、不需要用户升级。
-const DEFAULT_NOTICE_URL = "https://keygate.de5.net/whale/files/notice.json";
+const DEFAULT_NOTICE_URL = "https://debiaoai.com/whale/files/notice.json";
 const FETCH_TIMEOUT_MS = 5_000;
 const NOTICE_DIR = "notice";
 const CACHE_FILE = "cache.json";

@@ -135,5 +135,11 @@ interface Window {
     refreshNotice?: () => Promise<unknown>;
     subscribeNoticeState?: (listener: (snapshot: unknown) => void) => (() => void) | void;
     interactWithNotice?: (payload: { id: string; action: string }) => Promise<unknown>;
+    getLibrarySnapshot?: () => Promise<unknown>;
+    checkLibraries?: () => Promise<unknown>;
+    installLibrary?: (libraryId: string) => Promise<unknown>;
+    uninstallLibrary?: (libraryId: string) => Promise<unknown>;
+    setLibraryEnabled?: (payload: { id: string; enabled: boolean }) => Promise<unknown>;
+    subscribeLibraryState?: (listener: (snapshot: unknown) => void) => (() => void) | void;
   };
 }

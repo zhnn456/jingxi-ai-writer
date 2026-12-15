@@ -11,11 +11,18 @@ process.env.AI_NOVEL_RUNTIME = "desktop";
 
 const {
   LIMITED_CHAPTER_LIMIT,
+  LIMITED_NOVEL_LIMIT,
   LicenseLimitError,
   beginChapterGenerationWithStatus,
+  canCreateNovel,
   isFullLicenseStatus,
   readUsedChapters,
 } = require("../dist/modules/license/entitlement.js");
+
+function resetLedger() {
+  const { resolveUsagePath } = require("../dist/modules/license/usageLedger.js");
+  fs.rmSync(resolveUsagePath(), { force: true });
+}
 
 function makeStatus(overrides = {}) {
   return {
@@ -44,7 +51,8 @@ test("正式授权：不限章节，也不写额度账本", () => {
   assert.equal(readUsedChapters("novel-full"), 0);
 });
 
-test("到期授权：每本书只放行 3 章，第 4 章抛 LICENSE_CHAPTER_LIMIT", () => {
+test("到期授权：全账号共 3 章，第 4 章抛 LICENSE_CHAPTER_LIMIT", () => {
+  resetLedger();
   const status = makeStatus({ expired: true, expiresAt: "2026-01-01T00:00:00.000Z" });
   assert.equal(isFullLicenseStatus(status), false);
   const novelId = "novel-expired";
@@ -60,26 +68,21 @@ test("到期授权：每本书只放行 3 章，第 4 章抛 LICENSE_CHAPTER_LIM
   );
 });
 
-test("未激活：额度与到期用户一致，换一本书重新拥有 3 章", () => {
+test("未激活：3 章是全账号额度，换一本书也不会重新拥有 3 章", () => {
+  resetLedger();
   const status = makeStatus({ activated: false, bound: false, edition: "none", plan: "trial" });
   assert.equal(isFullLicenseStatus(status), false);
-  for (let i = 0; i < LIMITED_CHAPTER_LIMIT; i += 1) {
-    beginChapterGenerationWithStatus(status, "novel-a").commit();
-  }
-  assert.throws(() => beginChapterGenerationWithStatus(status, "novel-a"), LicenseLimitError);
-  // 新书仍有 3 章，符合「每本书 3 章」口径。
-  assert.equal(readUsedChapters("novel-b"), 0);
+  beginChapterGenerationWithStatus(status, "novel-a").commit();
+  beginChapterGenerationWithStatus(status, "novel-a").commit();
   beginChapterGenerationWithStatus(status, "novel-b").commit();
-  assert.equal(readUsedChapters("novel-b"), 1);
+  // 两本书合计已用掉 3 章，第 4 章无论挂在哪本书上都要拒绝。
+  assert.throws(() => beginChapterGenerationWithStatus(status, "novel-b"), LicenseLimitError);
+  assert.throws(() => beginChapterGenerationWithStatus(status, "novel-c"), LicenseLimitError);
 });
 
 test("只有产出成功才记 1 章：失败不扣，重复 commit 幂等", () => {
+  resetLedger();
   const status = makeStatus({ activated: false, bound: false, edition: "none", plan: "trial" });
-  const novelId = "novel-refund";
-  for (let i = 0; i < LIMITED_CHAPTER_LIMIT; i += 1) {
-    beginChapterGenerationWithStatus(status, novelId).commit();
-  }
-  assert.throws(() => beginChapterGenerationWithStatus(status, novelId), LicenseLimitError);
 
   const failed = beginChapterGenerationWithStatus(status, "novel-failed");
   assert.equal(readUsedChapters("novel-failed"), 0);
@@ -91,9 +94,23 @@ test("只有产出成功才记 1 章：失败不扣，重复 commit 幂等", () 
   ok.commit();
   ok.commit(); // 二次 commit 不得重复 +1。
   assert.equal(readUsedChapters("novel-once"), 1);
+
+  // 再写 2 章用满 3 章，第 4 章被拒。
+  beginChapterGenerationWithStatus(status, "novel-once").commit();
+  beginChapterGenerationWithStatus(status, "novel-once").commit();
+  assert.throws(() => beginChapterGenerationWithStatus(status, "novel-once"), LicenseLimitError);
+});
+
+test("免费版只允许 1 部作品：已有作品时不能再新建", () => {
+  assert.equal(LIMITED_NOVEL_LIMIT, 1);
+  assert.equal(canCreateNovel("full", 0), true);
+  assert.equal(canCreateNovel("full", 9), true);
+  assert.equal(canCreateNovel("limited", 0), true);
+  assert.equal(canCreateNovel("limited", 1), false);
 });
 
 test("提交后立刻落盘：进程重启后额度仍在", () => {
+  resetLedger();
   const status = makeStatus({ activated: false, bound: false, edition: "none", plan: "trial" });
   beginChapterGenerationWithStatus(status, "novel-persist").commit();
   const ledgerPath = path.join(dataRoot, "data", "license-usage.json");

@@ -22,7 +22,27 @@ import {
 import { queueRagDelete, queueRagUpsert } from "./novelCoreSupport";
 import { novelEventBus } from "../../events/publisher";
 import { readActiveManuscriptChapters, rejectLegacyManuscriptWrite } from "../../modules/novel/manuscript/application/ManuscriptIsolation";
+import {
+  getEntitlement,
+  LicenseNovelLimitError,
+  LIMITED_NOVEL_LIMIT,
+} from "../../modules/license/entitlement";
 import * as novelDeletion from "./lifecycle";
+
+/**
+ * 免费版只能保留 1 部作品。放在 createNovel 里而不是只放路由里，
+ * 是因为开书入口不止一个（普通新建、导演开书、大纲开书都会走到这里）。
+ */
+async function assertNovelQuota(): Promise<void> {
+  const entitlement = await getEntitlement(null);
+  if (entitlement.mode === "full") return;
+  const existing = await prisma.novel.count();
+  if (existing >= LIMITED_NOVEL_LIMIT) {
+    throw new LicenseNovelLimitError(
+      "免费体验已结束：免费版可保留 1 部作品、共 3 章。购买后可创建多部小说并无限生成，已写内容仍可阅读、修改和导出。",
+    );
+  }
+}
 
 export class NovelCoreCrudService {
   private readonly novelContinuationService = new NovelContinuationService();
@@ -54,6 +74,7 @@ export class NovelCoreCrudService {
   }
 
   async createNovel(input: CreateNovelInput, tx?: Prisma.TransactionClient) {
+    await assertNovelQuota();
     const writingMode = input.writingMode ?? "original";
     const sourceNovelId = input.sourceNovelId ?? null;
     const sourceKnowledgeDocumentId = input.sourceKnowledgeDocumentId ?? null;

@@ -1,5 +1,5 @@
 {
-  "name": "ai-novel-writing-assistant-v2",
+  "name": "jingxi-ai-writer",
   "private": true,
   "license": "AGPL-3.0-only",
   "packageManager": "pnpm@10.6.0",
@@ -41,7 +41,9 @@
     "stage:desktop": "pnpm run build:desktop:all && node desktop/scripts/stage-desktop.cjs",
     "dist:desktop:nsis": "pnpm run stage:desktop && node desktop/scripts/run-electron-builder.cjs --win nsis --x64",
     "dist:desktop:nsis:reuse-stage": "node desktop/scripts/run-electron-builder.cjs --win nsis --x64",
-    "dist:desktop": "pnpm run stage:desktop && node desktop/scripts/run-electron-builder.cjs --win --x64",
+    "dist:desktop": "pnpm run stage:desktop && node desktop/scripts/run-electron-builder.cjs --win --x64 && node scripts/release-postbuild.cjs",
+    "release:check": "python scripts/release-sync.py --check-only",
+    "release:sync": "python scripts/release-sync.py",
     "dist:desktop:reuse-stage": "node desktop/scripts/run-electron-builder.cjs --win --x64",
     "dist:desktop:portable": "pnpm run stage:desktop && node desktop/scripts/run-electron-builder.cjs --win portable --x64",
     "dist:desktop:portable:reuse-stage": "node desktop/scripts/run-electron-builder.cjs --win portable --x64",

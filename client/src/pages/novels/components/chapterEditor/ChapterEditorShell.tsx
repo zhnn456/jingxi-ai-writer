@@ -106,10 +106,20 @@ function toSelectionFromRange(
 }
 
 export default function ChapterEditorShell(props: ChapterEditorShellProps) {
+  if (!props.chapter) {
+    return (
+      <div className="rounded-3xl border border-dashed border-border/70 bg-muted/10 p-10 text-center text-sm text-muted-foreground">{uiI18n.t("selectAChapterToStartEditingItsManuscript", {ns: "chapterEditor"})}</div>
+    );
+  }
+
+  return <ChapterEditorShellBody {...props} />;
+}
+
+function ChapterEditorShellBody(props: ChapterEditorShellProps) {
   const { t } = useUiTranslation(["chapterEditor", "directorNext", "common"]);
+  const chapter = props.chapter!;
   const {
     novelId,
-    chapter,
     workspace,
     workspaceStatus,
     onBack,
@@ -602,12 +612,6 @@ export default function ChapterEditorShell(props: ChapterEditorShellProps) {
         candidateText: activeCandidate.content,
       }
       : null;
-
-  if (!chapter) {
-    return (
-      <div className="rounded-3xl border border-dashed border-border/70 bg-muted/10 p-10 text-center text-sm text-muted-foreground">{uiI18n.t("selectAChapterToStartEditingItsManuscript", {ns: "chapterEditor"})}</div>
-    );
-  }
 
   const getSelectionTarget = (
     overrideSelection?: ChapterEditorSelectionRange | null,

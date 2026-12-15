@@ -6,12 +6,12 @@ import { compareVersions, UPDATE_FEED_SOURCES, type UpdateFeedSource } from "./u
 /**
  * 密室诡计样本库 · 清单校验（纯函数，不依赖 Electron）
  *
- * 与 Keygate `internal/handler/internal_sign.go` 的签名格式严格一致：
+ * 与 授权服务 `internal/handler/internal_sign.go` 的签名格式严格一致：
  *   message = "v2\n{appVersion}\n{buildId}\n{aggregate}"
  * 这样样本库清单和 exe 清单用同一把 Ed25519 公钥，不再引入第二套密钥。
  */
 
-export const KEYGATE_PUBLIC_KEY_HEX =
+export const LICENSE_PUBLIC_KEY_HEX =
   "5c345f515036ee78a1e4efe749edee4705a277acafe5e488c48bf042954e787b";
 
 /** 样本库公钥表：kid → 32 字节原始 Ed25519 公钥（hex）。 */

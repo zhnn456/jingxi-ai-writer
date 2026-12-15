@@ -33,7 +33,7 @@ router.get("/quota", (_req, res) => {
 });
 
 /**
- * 授权权限：正式授权 full（不限章），未激活/已到期/已吊销 limited（每本书 3 章）。
+ * 授权权限：正式授权 full（不限章），未激活/已到期/已吊销 limited（全账号累计 3 章）。
  * 前端传 novelId 时一并拿到这本书的已用与剩余额度，用于按钮置灰与提示文案。
  */
 router.get("/entitlement", async (req, res, next) => {

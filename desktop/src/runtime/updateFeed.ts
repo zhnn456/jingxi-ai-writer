@@ -14,7 +14,7 @@ export const UPDATE_FEED_SOURCES: UpdateFeedSource[] = [
   {
     id: "hk",
     label: "HTTPS 主源",
-    url: (process.env.AI_NOVEL_UPDATE_FEED_HK || "https://keygate.de5.net/whale/files/").replace(/\/?$/, "/"),
+    url: (process.env.AI_NOVEL_UPDATE_FEED_HK || "https://debiaoai.com/whale/files/").replace(/\/?$/, "/"),
   },
   {
     id: "cn",

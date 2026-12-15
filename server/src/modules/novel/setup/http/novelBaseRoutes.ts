@@ -227,6 +227,8 @@ export function registerNovelBaseRoutes(input: RegisterNovelBaseRoutesInput): vo
 
   router.post("/", validate({ body: createNovelSchema }), async (req, res, next) => {
     try {
+      // 免费版作品数上限在 NovelCoreCrudService.createNovel 里统一校验，
+      // 普通新建、导演开书、大纲开书都走同一条规则。
       const {manualWorkflowTaskId, ...createInput} = createNovelSchema.parse(req.body);
       const directorVersion = createInput.narrativeForm === "short_story" ? undefined
         : createInput.directorVersion ?? (directorV2Available() ? "v2" : "v1");

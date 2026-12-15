@@ -41,6 +41,20 @@ function WorkspaceNotice(props: { title: string; description: string }) {
 }
 
 export default function ChapterExecutionResultPanel(props: ChapterExecutionResultPanelProps) {
+  if (!props.selectedChapter) {
+    return (
+      <div className="rounded-xl border border-dashed p-8 text-sm leading-7 text-muted-foreground">{uiI18n.t("selectAChapterToViewItsTextTaskSheet", {ns: "novelChapterExecution"})}</div>
+    );
+  }
+
+  return <ChapterExecutionResultPanelContent {...props} selectedChapter={props.selectedChapter} />;
+}
+
+interface ChapterExecutionResultPanelContentProps extends ChapterExecutionResultPanelProps {
+  selectedChapter: Chapter;
+}
+
+function ChapterExecutionResultPanelContent(props: ChapterExecutionResultPanelContentProps) {
   useUiTranslation("novelChapterExecution");
   const {
     selectedChapter,
@@ -58,12 +72,6 @@ export default function ChapterExecutionResultPanel(props: ChapterExecutionResul
     isRepairStreaming,
     repairStreamingChapterId,
   } = props;
-
-  if (!selectedChapter) {
-    return (
-      <div className="rounded-xl border border-dashed p-8 text-sm leading-7 text-muted-foreground">{uiI18n.t("selectAChapterToViewItsTextTaskSheet", {ns: "novelChapterExecution"})}</div>
-    );
-  }
 
   const chapterLabel = uiI18n.t("presentation.chapterNumber",{ns:"novelChapterExecution",order:selectedChapter.order});
   const chapterTitle = selectedChapter.title || uiI18n.t("presentation.untitledChapter", {ns: "novelChapterExecution"});

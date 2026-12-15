@@ -2,7 +2,7 @@ import type { LicenseEdition } from "@/api/license";
 
 /**
  * 功能 → 最低授权版本 映射。
- * 与 Keygate 后台套餐定价及卖家确认的功能边界保持一致：
+ * 与 授权服务 后台套餐定价及卖家确认的功能边界保持一致：
  *  - 试用版（¥0，7 天，邮箱领取）：全部功能开放，不限章节、不限次数
  *  - 标准版（¥199/年、¥99/半年）：试用期结束后继续使用标准功能
  *  - 专业版（¥399/买断）：全部功能，永久
@@ -41,8 +41,19 @@ const EDITION_RANK: Record<LicenseEdition, number> = {
   premium: 3,
 };
 
-/** 当前版本是否可用某功能。试用期内全部功能开放，由授权有效期兜底。 */
-export function featureAvailable(edition: LicenseEdition, feature: FeatureKey): boolean {
+/**
+ * 当前版本是否可用某功能。
+ * accessMode 来自服务端权限判定：full（公测免费期 / 有效授权 / 试用）直接全开；
+ * limited（活动结束且未激活）才按档位做功能分级。
+ */
+export function featureAvailable(
+  edition: LicenseEdition,
+  feature: FeatureKey,
+  accessMode: "full" | "limited" = "limited",
+): boolean {
+  if (accessMode === "full") {
+    return true;
+  }
   if (edition === "trial") {
     return true;
   }

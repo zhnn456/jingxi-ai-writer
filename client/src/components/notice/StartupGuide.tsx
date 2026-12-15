@@ -16,7 +16,8 @@ export const STARTUP_GUIDE_OPEN_SETUP_EVENT = "ai-novel:open-quick-setup";
 // 清单里读不到本版说明时的兜底文案。
 // 口径：用户可见的版本说明只讲「得到什么好处」，不提授权码、防破解、内部修复内容。
 const FALLBACK_RELEASE_NOTES = [
-  "没激活也能先写：每本书免费体验 3 章，写好的章节随时修改、随时导出。",
+  "12 月 20 日前公测全免费：不限章节、不用激活，写完直接导出。",
+  "注册邮箱即送 7 天全功能；到期后免费版可保留 1 部作品、共 3 章。",
   "顶部只留一个小状态标签，页面空间全部还给正文和操作区。",
   "检查更新更稳了，网络不好也能顺利下载新版本。",
   "换电脑或重装之后，授权状态自动同步，不用重新折腾。",
@@ -25,10 +26,10 @@ const FALLBACK_RELEASE_NOTES = [
 
 const STEPS: Array<{ title: string; lines: Array<React.ReactNode> }> = [
   {
-    title: "第 1 步・领一张 7 天试用授权码",
+    title: "第 1 步・注册邮箱，免费写 7 天",
     lines: [
-      "点「免费领取 7 天试用」，先填邮箱收邮箱验证码，随后收取授权码；回到「设置 → 授权与激活」粘贴即可。",
-      "同一个邮箱只能领一次，换电脑也能用同一张码。",
+      "12 月 20 日前是公测免费期：全部功能开放、不限章节，不用填邮箱也不用激活码。",
+      "公测结束后：在「设置 → 授权与激活」填邮箱收验证码，7 天全功能从验证通过那一刻开始算。到期未购买会自动转为免费版：1 部作品、共 3 章，已写内容随时导出。",
     ],
   },
   {
@@ -130,7 +131,7 @@ export function StartupGuide() {
           </span>
           <DialogTitle className="text-left text-xl">欢迎使用鲸喜AI写作</DialogTitle>
           <DialogDescription className="text-left text-sm leading-relaxed">
-            三步就能开始写第一本书，试用期功能全开，不限章节。
+            三步就能开始写第一本书，公测期功能全开、不限章节。
           </DialogDescription>
         </DialogHeader>
 

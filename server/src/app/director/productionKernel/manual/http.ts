@@ -44,7 +44,7 @@ export function createManualChapterRouter(entry: ReturnType<typeof createManualC
           const result = await entry.waitForResult(id, chapterId, runId, abort.signal);
           res.json({success: true, data: result.review, message: "Chapter review completed."});
         }
-        // 正文真正产出后才记 1 章，并上报 Keygate 作为服务端权威账本。
+        // 正文真正产出后才记 1 章，并上报 授权服务 作为服务端权威账本。
         ticket?.commit();
       } catch (error) {
         ticket?.refund();
