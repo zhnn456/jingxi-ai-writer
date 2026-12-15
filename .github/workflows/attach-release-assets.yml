@@ -1,0 +1,89 @@
+name: Attach Release Assets From Mirror
+
+# 用途：当你本机到 GitHub 的上传速度太慢（常见于国内网络），
+# 可以先把安装包发布到官网镜像，再用这个工作流从镜像拉取并挂到 GitHub Release。
+# 触发方式：Actions 页面手动运行，或 gh workflow run attach-release-assets.yml -f tag=v0.9.2
+
+on:
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: "要挂包的 Release 标签，例如 v0.9.2"
+        required: true
+        type: string
+      base_url:
+        description: "镜像目录（以 / 结尾）"
+        required: false
+        default: "https://debiaoai.com/whale/files/"
+        type: string
+
+permissions:
+  contents: write
+
+jobs:
+  attach:
+    runs-on: ubuntu-latest
+    steps:
+      - name: 下载镜像资产
+        env:
+          TAG: ${{ inputs.tag }}
+          BASE_URL: ${{ inputs.base_url }}
+        run: |
+          set -euo pipefail
+          mkdir -p assets
+          cd assets
+          wget -q --tries=3 --timeout=60 "${BASE_URL}latest.yml"
+          VERSION=$(grep -m1 '^version:' latest.yml | awk '{print $2}')
+          echo "镜像版本: ${VERSION}"
+          for name in $(grep -oE 'url: [^ ]+' latest.yml | awk '{print $2}'); do
+            echo "下载 $name"
+            wget -q --tries=3 --timeout=120 "${BASE_URL}${name}"
+          done
+          # 便携版与校验文件一起带上（存在才下）
+          wget -q --tries=2 --timeout=120 "${BASE_URL}Jingxi-AI-Writer-${VERSION}-setup-x64.exe.blockmap" || true
+          wget -q --tries=2 --timeout=180 "${BASE_URL}Jingxi-AI-Writer-${VERSION}-portable-x64.exe" || true
+          ls -lh
+
+      - name: 校验文件完整性
+        env:
+          TAG: ${{ inputs.tag }}
+        run: |
+          set -euo pipefail
+          cd assets
+          echo "下载文件清单："
+          ls -l | awk '{print $5, $9}'
+          # latest.yml 里声明的每个文件都必须真实存在且大小匹配
+          python3 - <<'PY'
+          import hashlib, os, re, sys
+          text = open("latest.yml", encoding="utf-8").read()
+          pairs = re.findall(r"url:\s*(\S+)\s*\n\s*sha512:\s*(\S+)\s*\n\s*size:\s*(\d+)", text)
+          if not pairs:
+              sys.exit("latest.yml 中未解析到文件条目")
+          ok = True
+          for url, sha, size in pairs:
+              if not os.path.exists(url):
+                  print(f"缺失: {url}"); ok = False; continue
+              real = os.path.getsize(url)
+              if real != int(size):
+                  print(f"大小不符: {url} 本地 {real} 期望 {size}"); ok = False; continue
+              print(f"OK: {url} {real} 字节")
+          sys.exit(0 if ok else 1)
+          PY
+
+      - name: 挂到 GitHub Release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GH_REPO: ${{ github.repository }}
+          TAG: ${{ inputs.tag }}
+        run: |
+          set -euo pipefail
+          cd assets
+          if ! gh release view "$TAG" >/dev/null 2>&1; then
+            echo "Release $TAG 不存在，先创建"
+            gh release create "$TAG" --title "鲸喜AI写作 ${TAG#v}" --notes ""
+          fi
+          for f in *; do
+            echo "上传 $f"
+            gh release upload "$TAG" "$f" --clobber
+          done
+          echo "完成：https://github.com/${GH_REPO}/releases/tag/${TAG}"
